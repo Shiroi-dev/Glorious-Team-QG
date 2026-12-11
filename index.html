@@ -62,7 +62,7 @@ input[type=range]{width:90px;accent-color:var(--or)}
 </svg><b class="cond">Glorious Team <em>QG</em></b></div>
  <div class="hb"><button class="btn ghost" id="b-mis" type="button"><span>Missions</span></button><button class="btn ghost" id="b-set" type="button"><span>Réglages</span></button><button class="btn ghost" id="qm" type="button" aria-label="Couper ou remettre le son" aria-pressed="false"><span>Son</span></button></div>
 
-</div><nav class="snav" aria-label="Sections"><a href="#lecteur" data-s="lecteur"><i class="cond">01</i>Guide</a><a href="#missions" data-s="missions"><i class="cond">02</i>Missions</a><a href="#dico" data-s="dico"><i class="cond">03</i>Mots-clés</a><a href="#warm" data-s="warm"><i class="cond">04</i>Échauffement</a><a href="#duels" data-s="duels"><i class="cond">05</i>Scrims</a><a href="#training" data-s="training"><i class="cond">06</i>Entraînement</a><a href="#videos" data-s="videos"><i class="cond">07</i>Vidéos</a><a href="#about" data-s="about"><i class="cond">08</i>Musique</a><button id="b-gift" type="button">Cadeaux <b id="coins2">0</b></button></nav></header>
+</div><nav class="snav" aria-label="Sections"><a href="#lecteur" data-s="lecteur"><i class="cond">01</i>Guide</a><a href="#missions" data-s="missions"><i class="cond">02</i>Missions</a><a href="#dico" data-s="dico"><i class="cond">03</i>Mots-clés</a><a href="#warm" data-s="warm"><i class="cond">04</i>Échauffement</a><a href="#duels" data-s="duels"><i class="cond">05</i>Scrims</a><a href="#training" data-s="training"><i class="cond">06</i>Entraînement</a><a href="#videos" data-s="videos"><i class="cond">07</i>Vidéos</a><a href="#about" data-s="about"><i class="cond">08</i>Musique</a><button id="b-gift" type="button"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M3 9h18v4H3zM5 13h14v8H5z" fill="#ffd27a"/><path d="M12 9v12M12 9c-2-4-6-4-6-1.5S10 9 12 9zm0 0c2-4 6-4 6-1.5S14 9 12 9z" fill="none" stroke="#7a1f1f" stroke-width="1.6"/></svg><span>Cadeaux</span><b id="coins2">0</b></button></nav></header>
 
 <main class="wrap">
 <style>
@@ -79,8 +79,9 @@ input[type=range]{width:90px;accent-color:var(--or)}
 </style>
 <section class="hero">
  <button class="prebtn" id="b-pre" type="button"><span class="pi">▶</span><span><b class="cond">Avant de jouer</b><small>Échauffement des poignets, puis quoi faire avant de lancer</small></span></button>
- <div class="kick"><i></i>Glorious Team · Le QG de la progression</div>
+ <div class="kick"><i></i>Le QG de la progression</div>
  <h1><span>La Glorious Team</span><span>n'attend plus que <em>vous</em></span></h1>
+ <div class="sig">— Le manager</div>
  <p>Ici, on avance par missions courtes : une idée, un test, une case cochée. Le guide complet de 80 pages est lisible juste en dessous, puis les missions ; cette page te dit quoi faire ce soir. Pas de patch notes de 40 pages : promis.</p>
   <div class="note">Les missions résument les chapitres du guide. Les détails, les sources et les [À VÉRIFIER] sont dans le guide complet. Ici, tout ce qui est incertain est signalé.</div>
 </section>
@@ -820,6 +821,20 @@ header.hud .snav a.gf{letter-spacing:.1em}header.hud .snav a{white-space:nowrap}
 .hero h1{font-size:clamp(26px,5.2vw,56px)!important;line-height:1!important;padding-left:14px;letter-spacing:.01em;text-transform:uppercase;text-shadow:0 3px 0 #0008,0 0 36px rgba(249,158,26,.25)}
 .hero h1 span{display:block}.hero h1 span:first-child{font-size:.62em;letter-spacing:.14em;color:#c9d6f2;margin-bottom:2px}
 .hero h1 em{background:linear-gradient(180deg,#ffd27a,#f99e1a 60%,#e07a00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(249,158,26,.55))}
+
+/* v9 */
+.hero .sig{margin:8px 0 0;font:italic 600 15px/1 Roboto,Arial,sans-serif;color:#8ea2c8;letter-spacing:.04em;padding-left:14px}
+.snav #b-gift{display:inline-flex!important;align-items:center;gap:7px;border-radius:0!important;border:0!important;border-left:1px solid rgba(255,255,255,.12)!important;border-bottom:3px solid transparent!important;background:linear-gradient(180deg,rgba(168,50,50,.85),rgba(122,31,31,.9))!important;margin:0!important;padding:6px 16px 7px!important;font-size:14px!important;letter-spacing:.1em}
+.snav #b-gift b{background:rgba(0,0,0,.35);padding:3px 8px;border-radius:999px;font-size:12px;margin:0;color:#ffd27a}
+.snav #b-gift.rdy{animation:none!important;box-shadow:inset 0 0 0 2px rgba(255,210,122,.8)!important;background:linear-gradient(180deg,#c43c3c,#8f2626)!important}
+.snav #b-gift.rdy svg{animation:gfw 1.6s ease-in-out infinite;transform-origin:50% 80%}@keyframes gfw{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(-14deg)}86%{transform:rotate(12deg)}94%{transform:rotate(-6deg)}}
+html.fm .snav #b-gift.rdy svg{animation:none}
+.hi{flex:none;width:34px;height:34px;margin-right:2px;align-self:center;border-radius:50%;display:grid;place-items:center;background:rgba(249,158,26,.16);border:1px solid rgba(249,158,26,.6);color:var(--or);font:800 16px/1 'Roboto Condensed',Arial,sans-serif;text-align:center}.hi.red{background:rgba(255,90,90,.18);border-color:#ff5a5a;color:#ff8484}
+@media(max-width:600px){.hi{width:28px;height:28px;font-size:13px}}
+.tile{position:relative;padding-left:58px!important}
+.tile::before{content:'◎';position:absolute;left:14px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.07);border:1px solid var(--c,var(--or));color:var(--c,var(--or));font:800 15px/32px 'Roboto Condensed',Arial,sans-serif;text-align:center}
+.tile[data-g*=flick]::before{content:'⌖'}.tile[data-g*=multi]::before{content:'∷'}.tile[data-g*=kick]::before{content:'➤'}.tile[data-g*=track]::before{content:'〰'}.tile[data-g*=proj]::before{content:'➶'}.tile[data-g*=reac]::before{content:'⚡'}.tile[data-g*=g-rs]::before{content:'?'}.tile[data-g*=g-sm]::before{content:'▦'}.tile[data-g*=voc]::before{content:'Aa';font-size:12px}.tile[data-g*=quiz]::before{content:'✓'}.tile[data-g*=draft]::before{content:'♟'}.tile[data-g*=deb]::before{content:'✎'}.tile[data-g*=g-jr]::before{content:'▤'}
+.dtabs .vtabs button,.dtabs button{letter-spacing:.06em}
 </style>
 <div id="flash"></div><div id="lvlup" aria-live="polite"></div><div id="rev"><div class="rays"></div><div class="halo"></div><div class="rcard"><em></em><div class="stars"></div><b></b><small></small><i></i><button class="btn" type="button"><span>Continuer</span></button></div></div>
 <section class="blk" id="training">
@@ -5049,7 +5064,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
  function sel(c,i){cat=c;var L=CAT[c][2];i=Math.max(0,Math.min(L.length-1,i|0));idx[CAT[c][0]]=i;
   Array.prototype.forEach.call(bar.children,function(b,k){b.setAttribute('aria-pressed',k===c?'true':'false')});
   pick.innerHTML='';pick.hidden=L.length<2;
-  L.forEach(function(t,k){var b=document.createElement('button');b.type='button';b.className='tile';b.setAttribute('aria-pressed',k===i?'true':'false');var g=document.getElementById(t[0][0]);if(g)b.style.setProperty('--c',g.style.getPropertyValue('--c')||'var(--or)');b.innerHTML='<b></b><small></small>';b.firstChild.textContent=t[1];b.lastChild.textContent=t[2];b.addEventListener('click',function(){if(window.blip)blip(620);sel(c,k)});pick.appendChild(b)});
+  L.forEach(function(t,k){var b=document.createElement('button');b.type='button';b.className='tile';b.dataset.g=t[0][0];b.setAttribute('aria-pressed',k===i?'true':'false');var g=document.getElementById(t[0][0]);if(g)b.style.setProperty('--c',g.style.getPropertyValue('--c')||'var(--or)');b.innerHTML='<b></b><small></small>';b.firstChild.textContent=t[1];b.lastChild.textContent=t[2];b.addEventListener('click',function(){if(window.blip)blip(620);sel(c,k)});pick.appendChild(b)});
   var ids=L[i][0];if(ids.indexOf('g-jr')>=0&&window.cgJrBack)cgJrBack();Array.prototype.forEach.call(tr.querySelectorAll('.gm[id]'),function(g){g.classList.toggle('off',ids.indexOf(g.id)<0)});
   Array.prototype.forEach.call(tr.querySelectorAll('.tgrp'),function(t){t.classList.toggle('empty',!t.querySelector('.gm:not(.off)'))});
   if(bb)bb.hidden=false;var cb=document.getElementById('chainb');if(cb)cb.hidden=false;
@@ -5117,6 +5132,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
  if(read)document.documentElement.classList.add('impread');
  var ib=q('.impbox');if(ib&&!read&&window.IntersectionObserver){var tm=null;new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){tm=setTimeout(function(){document.documentElement.classList.add('impread');try{localStorage.setItem('cg-impread','1')}catch(e){}},1500)}else{clearTimeout(tm)}})},{threshold:.6}).observe(ib)}
 })();
+
+(function(){var M={lecteur:'▤',missions:'★',dico:'Aa',warm:'⚡',duels:'⚑',training:'◎',videos:'▶',about:'♪',pl:'♫'};
+ Object.keys(M).forEach(function(id){var s=document.getElementById(id),h=s&&s.querySelector(':scope>h2');if(!h||h.querySelector('.hi'))return;var i=document.createElement('span');i.className='hi'+(id==='duels'?' red':'');i.setAttribute('aria-hidden','true');i.textContent=M[id];h.insertBefore(i,h.firstChild)})})();
 
 })();
 </script>
