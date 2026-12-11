@@ -78,6 +78,7 @@ input[type=range]{width:90px;accent-color:var(--or)}
 .note{font-size:14px;color:var(--mut);background:rgba(249,158,26,.08);border:1px dashed rgba(249,158,26,.7);padding:10px 12px;border-radius:3px}
 </style>
 <section class="hero">
+ <button class="prebtn" id="b-pre" type="button"><span class="pi">▶</span><span><b class="cond">Avant une scrim ou une ranked</b><small>Échauffement des poignets, puis quoi faire avant de lancer</small></span></button>
  <h1>Le QG de la <em>progression</em></h1>
  <p>Ici, on avance par missions courtes : une idée, un test, une case cochée. Le guide complet de 80 pages est lisible juste en dessous ; cette page te dit quoi faire ce soir. Pas de patch notes de 40 pages : promis.</p>
  <nav class="toc" aria-label="Sommaire"><div class="toc-h"><b class="cond">Sommaire</b><span>8 étapes, clique pour y aller</span></div><ol><li><a href="#missions"><i class="cond">01</i><span><b class="cond">Ce soir en scrim</b><small>3 minutes pour savoir quoi viser</small></span><em>›</em></a></li><li><a href="#lecteur"><i class="cond">02</i><span><b class="cond">Le guide complet</b><small>80 pages, comme le PDF</small></span><em>›</em></a></li><li><a href="#dico"><i class="cond">03</i><span><b class="cond">Mots-clés</b><small>Go in, Go out, Push, Back...</small></span><em>›</em></a></li><li><a href="#warm"><i class="cond">04</i><span><b class="cond">Échauffement</b><small>Codes Workshop à copier</small></span><em>›</em></a></li><li><a href="#duels"><i class="cond">05</i><span><b class="cond">Scrims et duels</b><small>Codes de scrim, TXCXX, fun</small></span><em>›</em></a></li><li><a href="#training"><i class="cond">06</i><span><b class="cond">Salle d'entraînement</b><small>Réflexes, aim, tracking, quiz de calls</small></span><em>›</em></a></li><li><a href="#videos"><i class="cond">07</i><span><b class="cond">Vidéos et replays</b><small>Matchs marquants, Poko, POV par rôle</small></span><em>›</em></a></li><li><a href="#" data-open="dr-gift"><i class="cond">08</i><span><b class="cond">Cadeaux de Noël</b><small>Calendrier, coffres, inventaire</small></span><em>›</em></a></li></ol></nav>
@@ -593,6 +594,15 @@ header.hud .xp .xpf{font-size:11px;color:#6f84ad}
 .coach ul{margin:0;padding:0;list-style:none}.coach li{position:relative;margin:6px 0;padding-left:22px}
 .coach li.good::before{content:"✓";position:absolute;left:0;color:#6ff0b6;font-weight:700}.coach li.bad::before{content:"→";position:absolute;left:0;color:#ffb27a;font-weight:700}
 .coach .cn{margin:10px 0 0;color:#9fb0d0}
+.prebtn{display:flex;align-items:center;gap:14px;width:100%;max-width:560px;margin:0 0 18px;padding:12px 16px;text-align:left;cursor:pointer;color:#fff;border:1px solid var(--or);border-radius:10px;background:linear-gradient(90deg,rgba(249,158,26,.22),rgba(249,158,26,.06));transition:transform .12s,box-shadow .12s}
+.prebtn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(249,158,26,.25)}
+.prebtn .pi{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--or);color:#1a1000;font-size:15px}
+.prebtn b{display:block;font-size:20px;line-height:1.1}.prebtn small{display:block;margin-top:2px;color:#c4d2f0;font-size:13px}
+.prebtn.on{box-shadow:0 0 0 2px var(--or)}
+.presub{margin:0 0 4px;font-size:14px;color:#c4d2f0}
+.prel{margin:6px 0 4px;padding-left:20px;font-size:14px;line-height:1.5;color:#dbe6ff}.prel li{margin:7px 0}.prel b{color:var(--or)}
+.prenote{margin:6px 0 0;padding:8px 10px;border-radius:6px;background:rgba(255,154,90,.1);color:#ffcfae;font-size:13px}
+.prego{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 </style>
 <div id="flash"></div><div id="lvlup" aria-live="polite"></div><div id="rev"><div class="rays"></div><div class="halo"></div><div class="rcard"><em></em><div class="stars"></div><b></b><small></small><i></i><button class="btn" type="button"><span>Continuer</span></button></div></div>
 <section class="blk" id="training">
@@ -648,7 +658,28 @@ header.hud .xp .xpf{font-size:11px;color:#6f84ad}
 </section>
 
 <aside class="dr dr-l" id="dr-mis" hidden aria-label="Missions"><div class="drh"><b class="cond">Missions</b><button class="x" type="button" data-close aria-label="Fermer">✕</button></div><div id="mlist"></div><div class="mh">Badges</div><div class="bdg" id="bdg"></div></aside>
-<div id="drdock"><aside class="dr" id="dr-gift" hidden aria-label="Cadeaux de Noël"><div class="drh"><b class="cond">Cadeaux de Noël</b><span class="coin">Pièces : <b id="coins">0</b></span><button class="x" type="button" data-close aria-label="Fermer">✕</button></div>
+<div id="drdock"><aside class="dr" id="dr-pre" hidden aria-label="Avant de jouer"><div class="drh"><b class="cond">Avant de jouer</b><button class="x" type="button" data-close aria-label="Fermer">✕</button></div>
+<p class="presub">5 minutes en tout. Tu peux faire la partie 1 seule avant une scrim, et les deux avant une ranked.</p>
+<h4 class="setsec">1. Échauffement du corps (2 min)</h4>
+<ol class="prel">
+<li><b>Poignets</b> : 10 cercles lents dans chaque sens, puis bras tendu paume vers le haut, tire doucement les doigts vers toi (15 s), puis paume vers le bas (15 s). Même chose de l'autre côté.</li>
+<li><b>Doigts et mains</b> : ferme et ouvre le poing 10 fois, puis étire chaque doigt sans forcer.</li>
+<li><b>Avant-bras et coudes</b> : secoue les bras 10 secondes, tourne les avant-bras dans les deux sens.</li>
+<li><b>Épaules et nuque</b> : 10 cercles d'épaules vers l'arrière, puis incline la tête de chaque côté, lentement.</li>
+<li><b>Dos</b> : redresse-toi, ramène les omoplates l'une vers l'autre 5 fois. Bois un verre d'eau.</li>
+</ol>
+<p class="prenote">Rien ne doit faire mal : si tu ressens une douleur qui revient, arrête et parles-en à un professionnel de santé.</p>
+<h4 class="setsec">2. Avant de lancer (3 min)</h4>
+<ol class="prel">
+<li><b>Installation</b> : assis droit, écran à hauteur des yeux, avant-bras posés, poignet dans le prolongement du bras.</li>
+<li><b>Réglages</b> : vérifie ta sensibilité habituelle. On ne la change pas juste avant une ranked.</li>
+<li><b>Visée</b> : lance l'échauffement enchaîné du terrain d'entraînement (environ 1 minute), puis un essai de réflexes.</li>
+<li><b>Comms</b> : micro et casque testés, calls de base en tête (Go in, Hold, Peel, Dry).</li>
+<li><b>Plan</b> : composition prévue, style probable de l'adversaire, et un seul objectif pour la séance.</li>
+<li><b>Tête</b> : trois respirations lentes. Pas de reproche en vocal : on parle de calls, pas de fautes.</li>
+</ol>
+<div class="prego"><button class="btn" type="button" data-pre-go="training"><span>Aller au terrain d'entraînement</span></button><button class="btn ghost" type="button" data-pre-go="warm"><span>Voir l'échauffement détaillé</span></button></div>
+</aside><aside class="dr" id="dr-gift" hidden aria-label="Cadeaux de Noël"><div class="drh"><b class="cond">Cadeaux de Noël</b><span class="coin">Pièces : <b id="coins">0</b></span><button class="x" type="button" data-close aria-label="Fermer">✕</button></div>
  <div class="vtabs" role="tablist"><button class="vt" type="button" data-gt="g-cal" aria-selected="true"><span>Calendrier</span></button><button class="vt" type="button" data-gt="g-box" aria-selected="false"><span>Coffre</span></button><button class="vt" type="button" data-gt="g-inv" aria-selected="false"><span>Inventaire</span></button></div>
  <div class="gp" id="g-cal"><p class="sub">Une case par jour jusqu'au 24 décembre : un défi, une astuce ou une blague, de l'XP et 10 pièces.</p><div class="advg"><button type="button" class="adv" data-day="1" data-xp="3" data-g="Défi : « Aim normal » en Facile dans la salle d'entraînement. 20 secondes, vise 90 % de précision."><span class="n">1</span></button><button type="button" class="adv" data-day="2" data-xp="3" data-g="Bien-être : bois un verre d'eau avant le scrim. Les gamers hydratés sont des gamers fiers."><span class="n">2</span></button><button type="button" class="adv" data-day="3" data-xp="3" data-g="Blague : pourquoi le support est-il invité à toutes les fêtes ? Parce qu'il soigne l'ambiance."><span class="n">3</span></button><button type="button" class="adv" data-day="4" data-xp="3" data-g="Défi : test de réflexes. Bats ta moyenne d'hier."><span class="n">4</span></button><button type="button" class="adv" data-day="5" data-xp="3" data-g="Mot du jour : relis « Reset » dans le dictionnaire (tout le monde se replie pour se regrouper)."><span class="n">5</span></button><button type="button" class="adv" data-day="6" data-xp="3" data-g="Blague : le coach nous crie dessus pour nous conseiller, et le pire, c'est qu'il a raison."><span class="n">6</span></button><button type="button" class="adv" data-day="7" data-xp="3" data-g="Défi : tracking Moyen. Vise 50 % de temps sur cible."><span class="n">7</span></button><button type="button" class="adv" data-day="8" data-xp="3" data-g="Bien-être : cinq minutes d'étirements des poignets avant de jouer."><span class="n">8</span></button><button type="button" class="adv" data-day="9" data-xp="3" data-g="Blague : où est le coach ? Il a dit « j'arrive » avant le début du scrim. On l'attend toujours."><span class="n">9</span></button><button type="button" class="adv" data-day="10" data-xp="3" data-g="Défi : quiz situationnel. Vise au moins A sur la moitié des questions."><span class="n">10</span></button><button type="button" class="adv" data-day="11" data-xp="3" data-g="Équipe : note une chose que ton équipe fait bien, et dis-la à voix haute."><span class="n">11</span></button><button type="button" class="adv" data-day="12" data-xp="3" data-g="Blague : le Père Noël joue Mercy. Il ressuscite tout le monde à minuit."><span class="n">12</span></button><button type="button" class="adv" data-day="13" data-xp="3" data-g="Débrief : tire une carte de débrief et réponds en 20 secondes."><span class="n">13</span></button><button type="button" class="adv" data-day="14" data-xp="3" data-g="Défi : « Aim normal » en Moyen. Bats ton record."><span class="n">14</span></button><button type="button" class="adv" data-day="15" data-xp="3" data-g="Étude : regarde 10 minutes d'un POV pro en notant seulement les replis (quand l'équipe recule)."><span class="n">15</span></button><button type="button" class="adv" data-day="16" data-xp="3" data-g="Blague : le tank dit « je suis seul en front ». Les DPS répondent « on est avec toi ! », depuis le mur du fond."><span class="n">16</span></button><button type="button" class="adv" data-day="17" data-xp="3" data-g="Bien-être : dors 7 heures cette nuit, comme un vieux. Ton aim te dira merci."><span class="n">17</span></button><button type="button" class="adv" data-day="18" data-xp="3" data-g="Défi : tracking Difficile. Même 30 % est une victoire."><span class="n">18</span></button><button type="button" class="adv" data-day="19" data-xp="3" data-g="Équipe : demande à un coéquipier quel call l'aide le plus."><span class="n">19</span></button><button type="button" class="adv" data-day="20" data-xp="3" data-g="Blague : le manager a rallumé sa caméra. Il nous montre fièrement son plafond. Mais en scrim, c'est le meilleur manager qui soit."><span class="n">20</span></button><button type="button" class="adv" data-day="21" data-xp="3" data-g="Scrim : prépare un seul objectif pour le prochain scrim, par exemple « on ne meurt plus seuls »."><span class="n">21</span></button><button type="button" class="adv" data-day="22" data-xp="3" data-g="Défi : test de réflexes. Trois essais sous 300 ms."><span class="n">22</span></button><button type="button" class="adv" data-day="23" data-xp="3" data-g="Équipe : dis merci à ton coach ou à ton manager aujourd'hui."><span class="n">23</span></button><button type="button" class="adv" data-day="24" data-xp="10" data-g="Cadeau de fin : un high five à ton équipe. Et 10 XP bonus."><span class="n">24</span></button></div>
 <div class="gift" id="advmsg" aria-live="polite">Clique sur une case ouverte.</div><div class="fld" style="margin-top:10px"><button class="btn ghost" id="snowbtn" type="button"><span>Neige : oui</span></button></div></div>
@@ -4163,8 +4194,8 @@ function bull(c,x,y,r,col){c.save();c.shadowColor=col;c.shadowBlur=10;c.beginPat
 
 /* menus, missions, cadeaux */
 (function(){
- var drs=['dr-mis','dr-set','dr-gift'];
- function sync(){[['dr-mis','b-mis'],['dr-set','b-set'],['dr-gift','b-gift']].forEach(function(p){var o=!document.getElementById(p[0]).hidden,b=document.getElementById(p[1]);b.classList.toggle('on',o);b.setAttribute('aria-expanded',o?'true':'false')});var g=document.querySelector('.snav .gf');if(g)g.classList.toggle('on',!document.getElementById('dr-gift').hidden)}
+ var drs=['dr-mis','dr-set','dr-gift','dr-pre'];
+ function sync(){[['dr-mis','b-mis'],['dr-set','b-set'],['dr-gift','b-gift'],['dr-pre','b-pre']].forEach(function(p){var o=!document.getElementById(p[0]).hidden,b=document.getElementById(p[1]);b.classList.toggle('on',o);b.setAttribute('aria-expanded',o?'true':'false')});var g=document.querySelector('.snav .gf');if(g)g.classList.toggle('on',!document.getElementById('dr-gift').hidden)}
  var ORD=[];
  function openDr(id){var e=document.getElementById(id),open=e.hidden;e.hidden=!open;ORD=ORD.filter(function(x){return x!==id});if(open)ORD.push(id);
   var cap=Math.max(1,Math.floor((window.innerWidth-24)/420));while(ORD.length>cap){var o=ORD.shift();document.getElementById(o).hidden=true}
@@ -4173,6 +4204,8 @@ function bull(c,x,y,r,col){c.save();c.shadowColor=col;c.shadowBlur=10;c.beginPat
  $('#b-mis').addEventListener('click',function(){renderMis();openDr('dr-mis')});
  $('#b-set').addEventListener('click',function(){openDr('dr-set')});
  $('#b-gift').addEventListener('click',function(){openDr('dr-gift')});
+ $('#b-pre').addEventListener('click',function(){openDr('dr-pre')});
+ $$('[data-pre-go]').forEach(function(b){b.addEventListener('click',function(){closeAll();var t=document.getElementById(b.dataset.preGo);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})})});
  $$('[data-open]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();openDr(a.dataset.open)})});
  $$('[data-close]').forEach(function(b){b.addEventListener('click',closeAll)});
  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll()});
