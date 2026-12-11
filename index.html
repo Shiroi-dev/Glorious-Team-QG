@@ -62,7 +62,7 @@ input[type=range]{width:90px;accent-color:var(--or)}
 </svg><b class="cond">Glorious Team <em>QG</em></b></div>
  <div class="hb"><button class="btn ghost" id="b-mis" type="button"><span>Missions</span></button><button class="btn ghost" id="b-set" type="button"><span>Réglages</span></button><button class="btn ghost" id="qm" type="button" aria-label="Couper ou remettre le son" aria-pressed="false"><span>Son</span></button></div>
 
-</div><nav class="snav" aria-label="Sections"><a href="#missions" data-s="missions"><i class="cond">01</i>Missions</a><a href="#lecteur" data-s="lecteur"><i class="cond">02</i>Guide</a><a href="#dico" data-s="dico"><i class="cond">03</i>Mots-clés</a><a href="#warm" data-s="warm"><i class="cond">04</i>Échauffement</a><a href="#duels" data-s="duels"><i class="cond">05</i>Scrims</a><a href="#training" data-s="training"><i class="cond">06</i>Entraînement</a><a href="#videos" data-s="videos"><i class="cond">07</i>Vidéos</a><a href="#about" data-s="about"><i class="cond">08</i>Musique</a><button id="b-gift" type="button">Cadeaux <b id="coins2">0</b></button></nav></header>
+</div><nav class="snav" aria-label="Sections"><a href="#lecteur" data-s="lecteur"><i class="cond">01</i>Guide</a><a href="#missions" data-s="missions"><i class="cond">02</i>Missions</a><a href="#dico" data-s="dico"><i class="cond">03</i>Mots-clés</a><a href="#warm" data-s="warm"><i class="cond">04</i>Échauffement</a><a href="#duels" data-s="duels"><i class="cond">05</i>Scrims</a><a href="#training" data-s="training"><i class="cond">06</i>Entraînement</a><a href="#videos" data-s="videos"><i class="cond">07</i>Vidéos</a><a href="#about" data-s="about"><i class="cond">08</i>Musique</a><button id="b-gift" type="button">Cadeaux <b id="coins2">0</b></button></nav></header>
 
 <main class="wrap">
 <style>
@@ -80,9 +80,8 @@ input[type=range]{width:90px;accent-color:var(--or)}
 <section class="hero">
  <button class="prebtn" id="b-pre" type="button"><span class="pi">▶</span><span><b class="cond">Avant de jouer</b><small>Échauffement des poignets, puis quoi faire avant de lancer</small></span></button>
  <h1>Le QG de la <em>progression</em></h1>
- <p>Ici, on avance par missions courtes : une idée, un test, une case cochée. Le guide complet de 80 pages est lisible juste en dessous ; cette page te dit quoi faire ce soir. Pas de patch notes de 40 pages : promis.</p>
- <nav class="toc" aria-label="Sommaire"><div class="toc-h"><b class="cond">Sommaire</b><span>8 étapes, clique pour y aller</span></div><ol><li><a href="#missions"><i class="cond">01</i><span><b class="cond">Ce soir en scrim</b><small>3 minutes pour savoir quoi viser</small></span><em>›</em></a></li><li><a href="#lecteur"><i class="cond">02</i><span><b class="cond">Le guide complet</b><small>80 pages, comme le PDF</small></span><em>›</em></a></li><li><a href="#dico"><i class="cond">03</i><span><b class="cond">Mots-clés</b><small>Go in, Go out, Push, Back...</small></span><em>›</em></a></li><li><a href="#warm"><i class="cond">04</i><span><b class="cond">Échauffement</b><small>Codes Workshop à copier</small></span><em>›</em></a></li><li><a href="#duels"><i class="cond">05</i><span><b class="cond">Scrims et duels</b><small>Codes de scrim, TXCXX, fun</small></span><em>›</em></a></li><li><a href="#training"><i class="cond">06</i><span><b class="cond">Salle d'entraînement</b><small>Réflexes, aim, tracking, quiz de calls</small></span><em>›</em></a></li><li><a href="#videos"><i class="cond">07</i><span><b class="cond">Vidéos et replays</b><small>Matchs marquants, Poko, POV par rôle</small></span><em>›</em></a></li><li><a href="#" data-open="dr-gift"><i class="cond">08</i><span><b class="cond">Cadeaux de Noël</b><small>Calendrier, coffres, inventaire</small></span><em>›</em></a></li></ol></nav>
- <div class="note">Les missions résument les chapitres du guide. Les détails, les sources et les [À VÉRIFIER] sont dans le lecteur juste après. Ici, tout ce qui est incertain est signalé.</div>
+ <p>Ici, on avance par missions courtes : une idée, un test, une case cochée. Le guide complet de 80 pages est lisible juste en dessous, puis les missions ; cette page te dit quoi faire ce soir. Pas de patch notes de 40 pages : promis.</p>
+  <div class="note">Les missions résument les chapitres du guide. Les détails, les sources et les [À VÉRIFIER] sont dans le guide complet. Ici, tout ce qui est incertain est signalé.</div>
 </section>
 
 <style>
@@ -106,8 +105,31 @@ section.blk>h2::after{content:attr(data-n);font-size:13px;color:var(--or);letter
 .key{background:rgba(249,158,26,.08);border:1px dashed rgba(249,158,26,.7);border-radius:3px;padding:8px 12px;margin:10px 0;font-weight:500}
 .key b{color:var(--or);text-transform:uppercase;font-size:12px;letter-spacing:.1em;display:block}
 </style>
+<style>
+.rd{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:3px;padding:10px}
+.tb{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.tb input[type=number]{width:64px;padding:5px 6px;background:#060a14;border:1px solid var(--line);color:var(--tx);border-radius:3px;font:inherit}
+.tb .pg{color:var(--mut);font-size:14px}
+#stage{outline:none;overflow:hidden;border-radius:2px;background:#000}
+#bookhost{display:block;transform-origin:0 0;width:793.7px}
+</style>
+<section class="blk" id="lecteur">
+ <h2 class="cond" data-n="01">Le guide complet</h2>
+ <p class="sub">Les 80 pages, avec le même design que le PDF. Clique sur une ligne du sommaire pour y aller, utilise les flèches du clavier, ou tape un numéro de page. Les liens vers YouTube et les codes Workshop sont cliquables.</p>
+ <div class="rd">
+  <div class="tb">
+   <button class="btn" id="bprev" type="button"><span>Précédent</span></button>
+   <button class="btn" id="bnext" type="button"><span>Suivant</span></button>
+   <label class="pg" for="bnum">Page</label><input id="bnum" type="number" min="1" value="1"><span class="pg" id="btot">/ 79</span>
+   <button class="btn ghost" id="btoc" type="button">Sommaire</button>
+  </div>
+  <div id="stage" tabindex="0" aria-label="Lecteur du guide, flèches gauche et droite pour tourner les pages"><div id="bookhost"></div></div>
+ </div>
+ <div class="note" style="margin-top:10px">Le PDF reste disponible dans la conversation pour l'imprimer ou l'avoir hors ligne : cette page ne peut pas héberger de PDF, alors elle affiche le guide lui-même.</div>
+</section>
+
 <section class="blk" id="missions">
- <h2 class="cond" data-n="01">Missions du guide</h2>
+ <h2 class="cond" data-n="02">Missions du guide</h2>
  <p class="sub">Les missions du jour et de la semaine sont dans le bouton Missions en haut. Ici, les missions du guide : ouvres-en une, lis l'essentiel, coche ce que tu as fait. Chaque case rapporte de l'XP.</p>
 
  <details class="mg"><summary>Afficher les missions du guide (A à H)</summary><details class="mis" style="--c:var(--or)"><summary><span class="badge">A</span><div><h3>Fondations</h3><div class="one">Mental, rythme, règles d'équipe</div></div><span class="chev">▶</span></summary><div class="body">
@@ -160,30 +182,6 @@ section.blk>h2::after{content:attr(data-n);font-size:13px;color:var(--or);letter
   <label class="chk"><input type="checkbox" data-xp="10"><span>Les fiches sont imprimées ou copiées dans notre outil</span></label>
  </div></details>
 </details>
-</section>
-
-
-<style>
-.rd{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:3px;padding:10px}
-.tb{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
-.tb input[type=number]{width:64px;padding:5px 6px;background:#060a14;border:1px solid var(--line);color:var(--tx);border-radius:3px;font:inherit}
-.tb .pg{color:var(--mut);font-size:14px}
-#stage{outline:none;overflow:hidden;border-radius:2px;background:#000}
-#bookhost{display:block;transform-origin:0 0;width:793.7px}
-</style>
-<section class="blk" id="lecteur">
- <h2 class="cond" data-n="02">Le guide complet</h2>
- <p class="sub">Les 80 pages, avec le même design que le PDF. Clique sur une ligne du sommaire pour y aller, utilise les flèches du clavier, ou tape un numéro de page. Les liens vers YouTube et les codes Workshop sont cliquables.</p>
- <div class="rd">
-  <div class="tb">
-   <button class="btn" id="bprev" type="button"><span>Précédent</span></button>
-   <button class="btn" id="bnext" type="button"><span>Suivant</span></button>
-   <label class="pg" for="bnum">Page</label><input id="bnum" type="number" min="1" value="1"><span class="pg" id="btot">/ 79</span>
-   <button class="btn ghost" id="btoc" type="button">Sommaire</button>
-  </div>
-  <div id="stage" tabindex="0" aria-label="Lecteur du guide, flèches gauche et droite pour tourner les pages"><div id="bookhost"></div></div>
- </div>
- <div class="note" style="margin-top:10px">Le PDF reste disponible dans la conversation pour l'imprimer ou l'avoir hors ligne : cette page ne peut pas héberger de PDF, alors elle affiche le guide lui-même.</div>
 </section>
 
 <style>
@@ -697,6 +695,24 @@ details.inf>.key,details.inf>.note{background:none;border:0;border-left:2px soli
 #videos .mtags{margin:0 0 2px}#videos .mms{margin-bottom:0}
 @media(max-width:700px){#videos .mmb{grid-template-columns:1fr}#videos .mmb>.mmact{grid-column:1;grid-row:auto;margin-top:6px}}
 @media(max-width:600px){#videos .vt{flex:0 1 auto;padding:7px 11px;font-size:12.5px;gap:6px}#videos .vtabs{gap:6px}}
+
+.cotd{margin:6px 0 16px;padding:10px 16px;border:1px solid rgba(249,158,26,.45);border-left:5px solid var(--or);border-radius:10px;background:linear-gradient(90deg,rgba(249,158,26,.16),rgba(10,16,34,.7));display:grid;grid-template-columns:auto 1fr auto;column-gap:16px;row-gap:2px;align-items:center}
+.cotd small{grid-column:1;grid-row:1/3;letter-spacing:.2em;text-transform:uppercase;color:var(--or);font-size:11px;writing-mode:horizontal-tb;padding-right:16px;border-right:1px solid rgba(249,158,26,.35);align-self:stretch;display:flex;align-items:center}
+.cotd b{grid-column:2;font-size:22px;color:#fff;line-height:1.1}.cotd span{grid-column:2;color:#dbe6ff;font-size:14.5px}
+.cotd i{grid-column:2;font-style:normal;color:#ffd27a;font-size:14px}.cotd a{grid-column:3;grid-row:1/4;align-self:center;font-size:12.5px;color:var(--bl);white-space:nowrap}
+.hero{padding-top:18px}
+@media(max-width:700px){.cotd{grid-template-columns:1fr}.cotd small{grid-row:auto;border:0;padding:0}.cotd b,.cotd span,.cotd i,.cotd a{grid-column:1;grid-row:auto}}
+#lecteur .rd{border:1px solid #243558;border-radius:16px;background:linear-gradient(180deg,rgba(16,26,52,.9),rgba(6,10,22,.9));padding:14px;box-shadow:0 14px 40px #0007}
+#lecteur .tb{gap:10px;margin-bottom:10px;padding:8px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid #1d2a4a}
+#lecteur .tb .btn{border-radius:999px;min-height:40px;padding:8px 20px;font-size:14px}
+#lecteur #bprev::before{content:"‹";margin-right:8px;font-size:18px;line-height:1}#lecteur #bnext::after{content:"›";margin-left:8px;font-size:18px;line-height:1}
+#lecteur #btoc{margin-left:auto}#lecteur #btoc::before{content:"☰";margin-right:8px}
+#lecteur .tb .pg{color:#8ea2c8;font-size:13px}
+#lecteur #bnum{width:64px;text-align:center;padding:8px 6px;border-radius:999px;border:1px solid #2c3f6b;background:#0c1630;color:#fff;font:600 15px 'Roboto Condensed',Arial,sans-serif}
+#lecteur #stage{border-radius:12px;border:1px solid #243558;box-shadow:0 10px 30px #000a}
+.rdprog{height:4px;border-radius:4px;background:#1d2a4a;margin:0 2px 12px;overflow:hidden}.rdprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--or),#ffd27a);border-radius:4px;transition:width .25s}
+@media(max-width:600px){#lecteur .tb .btn{padding:8px 14px}#lecteur #btoc{margin-left:0}}
+.hero h1{margin-top:4px}.hero>details.inf{margin:10px 0 0}
 </style>
 <div id="flash"></div><div id="lvlup" aria-live="polite"></div><div id="rev"><div class="rays"></div><div class="halo"></div><div class="rcard"><em></em><div class="stars"></div><b></b><small></small><i></i><button class="btn" type="button"><span>Continuer</span></button></div></div>
 <section class="blk" id="training">
@@ -4627,8 +4643,8 @@ window.cgCoach=function(g,s){var bad=[],good=[];
  var o2=window.cgHist;window.cgHist=function(el,rank,txt,xp){o2(el,rank,txt,xp);setTimeout(best,120);(JG[rank]||[]).forEach(function(f,i){setTimeout(function(){blip(f)},180+i*90)});if(chain!==null&&el.id===['fres','tres','mres'][chain]){var c=chain;setTimeout(function(){if(chain===c)step(c+1)},3200)}};
  if(tr){var f2=tr.querySelector('.tgrp');if(f2){var cb=document.createElement('div');cb.className='fld chainw';cb.innerHTML='<button class="btn go" id="chainb" type="button"><span>Échauffement enchaîné : Aim normal, Tracking, Aim multiple (environ 1 minute)</span></button>';f2.parentNode.insertBefore(cb,f2);cb.querySelector('button').onclick=function(){step(0)}}}
  /* call du jour */
- var kws=window.cgKw||[];if(kws.length){var d=new Date(),doy=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),k=kws[doy%kws.length],h=document.querySelector('.hero'),n=h&&h.querySelector('.toc');
-  if(n){var c=document.createElement('div');c.className='cotd';c.innerHTML='<small>Call du jour</small><b class="cond"></b><span></span><i></i><a href="#dico">Voir tout le dictionnaire</a>';c.querySelector('b').textContent=k.mot+(k.fr?' · '+k.fr:'');c.querySelector('span').textContent=k.sens;c.querySelector('i').textContent=k.ex||'';n.before(c)}}
+ var kws=window.cgKw||[];if(kws.length){var d=new Date(),doy=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),k=kws[doy%kws.length],h=document.querySelector('.hero'),n=h;
+  if(n){var c=document.createElement('div');c.className='cotd';c.innerHTML='<small>Call du jour</small><b class="cond"></b><span></span><i></i><a href="#dico">Voir tout le dictionnaire</a>';c.querySelector('b').textContent=k.mot+(k.fr?' · '+k.fr:'');c.querySelector('span').textContent=k.sens;c.querySelector('i').textContent=k.ex||'';n.insertBefore(c,n.firstChild)}}
  /* liens de section */
  $$('section.blk').forEach(function(sec){var h2=sec.querySelector(':scope>h2');if(!h2||!sec.id)return;var b=document.createElement('button');b.type='button';b.className='seclink';b.title='Copier le lien de cette section';b.textContent='Copier le lien';b.addEventListener('click',function(){var t='Glorious Team QG, section « '+h2.firstChild.textContent.trim()+' » : https://claude.ai/artifact/V1t1he3rjcazDfhLw435Hw';var ok=false;try{if(navigator.clipboard){navigator.clipboard.writeText(t);ok=true}}catch(e){}if(!ok){try{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();ok=true}catch(e){}}toast(ok?'Lien copié.':'Copie impossible ici.');blip(800)});h2.appendChild(b)});
 })();
@@ -4866,6 +4882,17 @@ window.cgCoach=function(g,s){var bad=[],good=[];
  qa('#videos .vp').forEach(function(p){qa(':scope>h3.grp',p).forEach(function(h,i){var g=h.nextElementSibling;if(!g||!g.classList.contains('vgrid'))return;
   var d=document.createElement('details');d.className='vg';if(i===0)d.open=true;var s=document.createElement('summary');s.innerHTML='<h3 class="cond">'+h.innerHTML+'</h3><span class="kn">'+g.children.length+'</span>';d.appendChild(s);h.parentNode.insertBefore(d,h);d.appendChild(g);h.remove()})});
  qa('#videos .v').forEach(function(a){var s=a.querySelector('small');if(s)a.title=s.textContent});
+})();
+
+/* accueil et guide : intros dans « Info », barre de progression */
+(function(){
+ function fold(e){if(!e||e.closest('details.inf'))return;var d=document.createElement('details');d.className='inf';d.innerHTML='<summary>Info</summary>';e.parentNode.insertBefore(d,e);d.appendChild(e)}
+ Array.prototype.forEach.call(document.querySelectorAll('#lecteur>p.sub,#lecteur>.note,#missions>p.sub,.hero>p,.hero>.note'),fold);
+ var hd=document.querySelectorAll('.hero>details.inf');if(hd.length>1){while(hd[1].children.length>1)hd[0].appendChild(hd[1].children[1]);hd[1].remove()}
+ var rd=document.querySelector('#lecteur .rd'),n=document.getElementById('bnum'),t=document.getElementById('btot');
+ if(rd&&n&&t){var pr=document.createElement('div');pr.className='rdprog';pr.innerHTML='<i></i>';rd.insertBefore(pr,document.getElementById('stage'));
+  function up(){var a=+n.value||1,m=parseInt(t.textContent.replace(/\D/g,''),10)||1;pr.firstChild.style.width=Math.min(100,a/m*100)+'%'}
+  n.addEventListener('input',up);document.addEventListener('click',function(){setTimeout(up,60)});document.addEventListener('keyup',function(){setTimeout(up,60)});setInterval(up,500);up()}
 })();
 
 })();
