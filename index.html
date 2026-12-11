@@ -855,17 +855,17 @@ html.fm .pop2,html.fm .hud .xp.gl{animation-duration:.01s}
 /* v12 */
 .nb{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#ff3b3b;color:#fff;font:900 12px/20px 'Roboto Condensed',Arial,sans-serif;text-align:center;box-shadow:0 0 0 2px #0a1020,0 0 12px rgba(255,59,59,.8);pointer-events:none}.nb.bp{animation:nbp .5s}@keyframes nbp{0%{transform:scale(2.2)}100%{transform:scale(1)}}
 #b-gift,#b-mis,[data-gt=g-cal]{position:relative}#b-gift .nb{position:static;order:5;margin-left:2px;min-width:18px;height:18px;line-height:18px;font-size:11px;box-shadow:0 0 10px rgba(255,59,59,.8)}
-.adv.lk{filter:grayscale(.7) brightness(.7);cursor:not-allowed}.adv.lk::before{content:'🔒';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:18px;z-index:2}
+.adv.lk{filter:grayscale(.7) brightness(.7);cursor:not-allowed}.adv.lk::before{content:'🔒';position:absolute;top:3px;right:4px;left:auto;transform:none;font-size:12px;z-index:2}
 .adv.nope{animation:nope .4s}@keyframes nope{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
 .advo{position:fixed;inset:0;z-index:140;display:grid;place-items:center;background:radial-gradient(circle,rgba(20,30,60,.97),rgba(2,4,10,.99));animation:aoin .25s}.advo.out{opacity:0;transition:opacity .25s}@keyframes aoin{from{opacity:0}}
 .adbx{position:absolute;left:50%;top:50%;width:0;height:0}
-.gift{position:absolute;left:-80px;top:-70px;width:160px;height:140px;animation:gshk .13s infinite}.advo.open .gift,.advo.card .gift{animation:none}
+.agf{position:absolute;left:-80px;top:-70px;width:160px;height:140px;animation:gshk .13s infinite}.advo.open .agf,.advo.card .agf{animation:none}
 @keyframes gshk{0%{transform:rotate(-5deg) scale(1.03)}50%{transform:rotate(5deg) scale(1.08)}100%{transform:rotate(-5deg) scale(1.03)}}
 .gbody{position:absolute;left:10px;right:10px;bottom:0;height:90px;border-radius:6px;background:linear-gradient(180deg,#b83a3a,#7a1f1f);border:3px solid #f6d37a}.gbody::after{content:'';position:absolute;left:50%;top:0;bottom:0;width:22px;margin-left:-11px;background:#f6d37a}
 .glid{position:absolute;left:0;right:0;bottom:84px;height:38px;border-radius:6px;background:linear-gradient(180deg,#c84545,#8f2626);border:3px solid #f6d37a;transition:transform .5s cubic-bezier(.2,1.5,.4,1),opacity .5s}.glid::after{content:'';position:absolute;left:50%;top:0;bottom:0;width:22px;margin-left:-11px;background:#f6d37a}
 .gbow{position:absolute;left:50%;bottom:118px;width:50px;height:30px;margin-left:-25px;z-index:2;background:radial-gradient(circle at 25% 50%,#ffd27a 0 10px,transparent 11px),radial-gradient(circle at 75% 50%,#ffd27a 0 10px,transparent 11px);transition:transform .5s,opacity .5s}
 .advo.open .glid{transform:translateY(-150px) rotate(-22deg);opacity:0}.advo.open .gbow{transform:translateY(-170px) rotate(25deg);opacity:0}
-.advo.card .gift{transform:translateY(120px) scale(.6);opacity:0;transition:all .4s}
+.advo.card .agf{transform:translateY(120px) scale(.6);opacity:0;transition:all .4s}
 .sp{position:absolute;left:0;top:0;font-style:normal;opacity:0;animation:spf 1.4s ease-out forwards;text-shadow:0 0 10px currentColor}@keyframes spf{0%{opacity:0;transform:translate(0,0) scale(.3)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(260deg) scale(1)}}
 .adcard{position:relative;max-width:min(420px,88vw);padding:26px 26px 22px;text-align:center;border:2px solid #4be3a0;border-radius:18px;background:linear-gradient(180deg,#10223a,#08101f);box-shadow:0 20px 60px #000a,0 0 40px rgba(75,227,160,.3);opacity:0;transform:scale(.5) translateY(30px);pointer-events:none}
 .advo.card .adcard{opacity:1;transform:none;pointer-events:auto;transition:all .45s cubic-bezier(.2,1.4,.4,1)}
@@ -885,6 +885,7 @@ html.fm .pop2,html.fm .hud .xp.gl{animation-duration:.01s}
 .kcard.rbad{animation:nope .4s;outline:2px solid #ff5a5a}.kcard.rgood{outline:3px solid #4be3a0;box-shadow:0 0 18px rgba(75,227,160,.6)}
 .race{display:grid!important;grid-template-columns:44px 1fr auto;gap:6px 14px}.race .btn{width:auto!important;flex:none!important;margin:0!important;min-height:0!important;height:auto!important;padding:11px 18px!important;white-space:nowrap}.race .rt b{white-space:normal}@media(max-width:600px){.race{grid-template-columns:44px 1fr}.race .btn{grid-column:1/-1;width:100%!important}}
 #rstb{width:100%}
+.advrw{margin-top:8px;font:800 15px 'Roboto Condensed',Arial,sans-serif;letter-spacing:.06em;color:#ffd27a}
 </style>
 <div id="flash"></div><div id="lvlup" aria-live="polite"></div><div id="rev"><div class="rays"></div><div class="halo"></div><div class="rcard"><em></em><div class="stars"></div><b></b><small></small><i></i><button class="btn" type="button"><span>Continuer</span></button></div></div>
 <section class="blk" id="training">
@@ -5209,9 +5210,9 @@ window.cgPop=function(k,n){var a=document.getElementById(k==='x'?'xpn':'coins2')
  if(cal){cal.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.adv');if(b&&b.classList.contains('lk')){e.stopPropagation();e.preventDefault();toast('Ouvre d\'abord la case '+(+b.dataset.day-1)+'.');tone(170,.22,'sawtooth',.1,90);b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope')}},true);
   cal.addEventListener('click',function(){setTimeout(function(){lockAdv();nb()},30)})}
  /* animation d'ouverture */
- window.cgAdvAnim=function(n,body,label,xp){var o=document.createElement('div');o.className='advo';o.innerHTML='<div class="adbx"><div class="gift"><i class="gbow"></i><i class="glid"></i><i class="gbody"></i></div></div><div class="adcard"><em></em><b></b><p></p><div class="adrw"><span class="x"></span><span class="c">+10 pièces</span></div><button class="btn" type="button"><span>Continuer</span></button></div>';
+ window.cgAdvAnim=function(n,body,label,xp){var o=document.createElement('div');o.className='advo';o.innerHTML='<div class="adbx"><div class="agf"><i class="gbow"></i><i class="glid"></i><i class="gbody"></i></div></div><div class="adcard"><em></em><b></b><p></p><div class="adrw"><span class="x"></span><span class="c">+10 pièces</span></div><button class="btn" type="button"><span>Continuer</span></button></div>';
   o.querySelector('em').textContent='CASE '+n+' · '+label.toUpperCase();o.querySelector('b').textContent=n<24?'Ouverte !':'Joyeux Noël !';o.querySelector('p').textContent=body;o.querySelector('.x').textContent='+'+xp+' XP';
-  document.body.appendChild(o);var T=[],closed=false;function at(ms,f){T.push(setTimeout(f,ms))}
+  var am=document.getElementById('advmsg');if(am){var rw=document.createElement('div');rw.className='advrw';rw.innerHTML='<span class="xi x"></span>+'+xp+' XP · <span class="xi c"></span>+10 pièces';am.appendChild(rw)}document.body.appendChild(o);var T=[],closed=false;function at(ms,f){T.push(setTimeout(f,ms))}
   [0,230,420,570,690,790,870].forEach(function(ms,i){at(ms,function(){tone(200+i*55,.08,'square',.08);if(i>2)tone(100,.15,'sine',.22,45)})});
   at(920,function(){o.classList.add('open');tone(75,.7,'sine',.32,26);[784,988,1175,1568,1976].forEach(function(f,i){at(60+i*90,function(){tone(f,.4,'triangle',.1)})});sparks(o.querySelector('.adbx'),34,['#fff','#ffd27a','#bfe3ff','#ff8484']);if(navigator.vibrate)try{navigator.vibrate([30,40,60])}catch(e){}});
   at(1150,function(){o.classList.add('card')});
