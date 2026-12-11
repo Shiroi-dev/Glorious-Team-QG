@@ -894,10 +894,10 @@ html.fm .pop2,html.fm .hud .xp.gl{animation-duration:.01s}
 .cn{position:absolute;left:-12px;top:-12px;width:24px;height:24px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='10' fill='%23ffd27a' stroke='%23b8741a' stroke-width='2'/><circle cx='12' cy='12' r='6.3' fill='none' stroke='%23b8741a' stroke-width='1.6'/><path d='M12 8.6v6.8M10.2 10.2h2.6c.9 0 1.5.5 1.5 1.1s-.6 1.1-1.5 1.1h-1.6' fill='none' stroke='%23b8741a' stroke-width='1.5' stroke-linecap='round'/></svg>") center/contain no-repeat;opacity:0;animation:cnf 1.3s cubic-bezier(.2,.7,.4,1) forwards}@keyframes cnf{0%{opacity:0;transform:translate(0,0) scale(.4)}12%{opacity:1}60%{transform:translate(var(--dx),var(--dy)) scale(1)}100%{opacity:0;transform:translate(var(--dx),calc(var(--dy) + 220px)) scale(.9) rotate(540deg)}}
 .advo.rd .adcard{transition:none}.advo.rd .agf{display:none}
 .adcard p{font-size:19px}.adcard b{font-size:34px}.adrw span{font-size:18px;padding:9px 18px}
-.lb::before{content:'';position:absolute;left:50%;top:50%;width:420px;height:420px;margin:-210px;border-radius:50%;background:repeating-conic-gradient(from 0deg,var(--rc,#f99e1a) 0 8deg,transparent 8deg 24deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 68%);mask:radial-gradient(circle,#000 0,transparent 68%);opacity:calc(var(--k,0)*.65);animation:lbspin 3s linear infinite;pointer-events:none;z-index:-1}@keyframes lbspin{to{transform:rotate(360deg)}}
-.lb{isolation:isolate}.lb.shake{scale:calc(1 + var(--k,0)*.35)}
+.lb::before{content:'';position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px;border-radius:50%;background:repeating-conic-gradient(from 0deg,var(--rc,#f99e1a) 0 8deg,transparent 8deg 24deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 68%);mask:radial-gradient(circle,#000 0,transparent 68%);opacity:calc(var(--k,0)*.45);animation:lbspin 3s linear infinite;pointer-events:none;z-index:-1}@keyframes lbspin{to{transform:rotate(360deg)}}
+.lb{isolation:isolate}.lb.shake{scale:calc(1 + var(--k,0)*.1)}
 .cfx{position:fixed;inset:0;z-index:75;pointer-events:none;overflow:hidden}
-.cfx .dim{position:absolute;inset:0;background:radial-gradient(circle at var(--cx) var(--cy),transparent 0,rgba(0,0,0,.65) 60%);animation:cdim 1.6s ease-out forwards}@keyframes cdim{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
+.cfx .dim{position:absolute;inset:0;background:radial-gradient(circle at var(--cx) var(--cy),transparent 0,rgba(0,0,0,.45) 60%);animation:cdim 1s ease-out forwards}@keyframes cdim{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
 .cfx .beam{position:absolute;left:calc(var(--cx) - 40px);width:80px;top:0;bottom:calc(100vh - var(--cy));background:linear-gradient(0deg,var(--rc),transparent);filter:blur(6px);opacity:0;transform-origin:50% 100%;animation:cbm 1.4s ease-out forwards}@keyframes cbm{0%{opacity:0;transform:scaleX(.1)}15%{opacity:.95;transform:scaleX(1.6)}100%{opacity:0;transform:scaleX(.3)}}
 .cfx .ring{position:absolute;left:var(--cx);top:var(--cy);width:40px;height:40px;margin:-20px;border-radius:50%;border:5px solid var(--rc);opacity:.9;animation:crg .9s ease-out forwards}@keyframes crg{to{transform:scale(var(--rs,14));opacity:0;border-width:1px}}
 .cfx .wf{position:absolute;inset:0;background:#fff;opacity:0;animation:cwf .5s ease-out}@keyframes cwf{0%{opacity:.85}100%{opacity:0}}
@@ -4573,7 +4573,7 @@ var busy=false;
 $('#lbgo').addEventListener('click',function(e){if(busy)return;if(coins<25){$('#lr').innerHTML='Pas assez de pièces.<small>Joue pour gagner de l\'XP : chaque point d\'XP donne une pièce.</small>';blip(200);return}
   busy=true;addCoins(-25);var lb=$('#lb'),lr=$('#lr');lr.className='lr';lr.style.borderColor='';lr.textContent='Le coffre vibre...';lb.classList.remove('open');lb.querySelector('.st').textContent='';lb.style.filter='';
   var it=roll(),rr=it[0],n=it[1],dup=!!INV[n],dur=1300+rr*500;lb.classList.add('shake','s'+rr);
-  var iv=0,nt=5+rr*2,gp=[],tt=0,k0;for(k0=0;k0<nt;k0++){tt+=125+Math.pow(k0,1.7)*17;gp.push(tt)}dur=tt+(rr>=2?800:rr===1?450:220);
+  var iv=0,nt=4+rr,gp=[],tt=0,k0;for(k0=0;k0<nt;k0++){tt+=105+Math.pow(k0,1.5)*14;gp.push(tt)}dur=tt+(rr>=2?450:rr===1?300:180);
   gp.forEach(function(at,k){setTimeout(function(){var last=k===nt-1,col=RC[last?rr:(k+1+rr)%4];tone(170+k*(32+rr*9),.09,'square',.07+k*.006);if(k>=nt-3||rr>=1)tone(105,.18,'sine',.2+rr*.04,42);lb.style.filter='drop-shadow(0 0 '+(8+k*2+rr*3)+'px '+col+') brightness('+(1+k*.04)+')';lb.style.setProperty('--rc',col);lb.style.setProperty('--k',((k+1)/nt).toFixed(2));if(navigator.vibrate&&!document.documentElement.classList.contains('fm'))try{navigator.vibrate(12+k*3)}catch(e){}},at)});
   if(rr>=1)setTimeout(function(){tone(180,(dur-tt)/1000+.1,'sawtooth',.05+rr*.015,900+rr*500)},tt);
   setTimeout(function(){clearInterval(iv);lb.classList.remove('shake','s0','s1','s2','s3');lb.classList.add('open');
@@ -5285,8 +5285,8 @@ window.cgPop=function(k,n){var a=document.getElementById(k==='x'?'xpn':'coins2')
 
 /* effets coffre */
 window.cgChestFx=function(rr,col,lb){var r=lb.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,f=document.createElement('div');f.className='cfx';f.style.setProperty('--cx',cx+'px');f.style.setProperty('--cy',cy+'px');f.style.setProperty('--rc',col);
- var h='';if(rr>=1)h+='<i class="dim"></i>';if(rr>=2)h+='<i class="wf"></i>';h+='<i class="beam"></i><i class="ring"></i>';if(rr>=2)h+='<i class="ring" style="animation-delay:.15s;--rs:22"></i>';if(rr>=3)h+='<i class="ring" style="animation-delay:.3s;--rs:30"></i>';f.innerHTML=h;document.body.appendChild(f);
- if(window.cgSparks)cgSparks(f,16+rr*20,[col,'#fff','#ffd27a']);setTimeout(function(){f.remove()},2000)};
+ var h='';if(rr>=1)h+='<i class="dim"></i>';if(rr>=2)h+='<i class="wf"></i>';h+='<i class="beam"></i><i class="ring"></i>';if(rr>=2)h+='<i class="ring" style="animation-delay:.15s;--rs:22"></i>';f.innerHTML=h;document.body.appendChild(f);
+ if(window.cgSparks)cgSparks(f,12+rr*12,[col,'#fff','#ffd27a']);setTimeout(function(){f.remove()},2000)};
 
 })();
 </script>
