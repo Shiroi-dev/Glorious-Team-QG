@@ -80,8 +80,7 @@ input[type=range]{width:90px;accent-color:var(--or)}
 <section class="hero">
  <button class="prebtn" id="b-pre" type="button"><span class="pi">▶</span><span><b class="cond">Avant de jouer</b><small>Échauffement des poignets, puis quoi faire avant de lancer</small></span></button>
  <div class="kick"><i></i>Le QG de la progression</div>
- <h1><span>La Glorious Team</span><span>n'attend plus que <em>vous</em></span></h1>
- <div class="sig">— Le manager</div>
+ <h1><span>La Glorious Team</span><span>n'attend plus que <em>vous</em></span><small class="sig">— Le manager</small></h1>
  <p>Ici, on avance par missions courtes : une idée, un test, une case cochée. Le guide complet de 80 pages est lisible juste en dessous, puis les missions ; cette page te dit quoi faire ce soir. Pas de patch notes de 40 pages : promis.</p>
   <div class="note">Les missions résument les chapitres du guide. Les détails, les sources et les [À VÉRIFIER] sont dans le guide complet. Ici, tout ce qui est incertain est signalé.</div>
 </section>
@@ -835,6 +834,16 @@ html.fm .snav #b-gift.rdy svg{animation:none}
 .tile::before{content:'◎';position:absolute;left:14px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.07);border:1px solid var(--c,var(--or));color:var(--c,var(--or));font:800 15px/32px 'Roboto Condensed',Arial,sans-serif;text-align:center}
 .tile[data-g*=flick]::before{content:'⌖'}.tile[data-g*=multi]::before{content:'∷'}.tile[data-g*=kick]::before{content:'➤'}.tile[data-g*=track]::before{content:'〰'}.tile[data-g*=proj]::before{content:'➶'}.tile[data-g*=reac]::before{content:'⚡'}.tile[data-g*=g-rs]::before{content:'?'}.tile[data-g*=g-sm]::before{content:'▦'}.tile[data-g*=voc]::before{content:'Aa';font-size:12px}.tile[data-g*=quiz]::before{content:'✓'}.tile[data-g*=draft]::before{content:'♟'}.tile[data-g*=deb]::before{content:'✎'}.tile[data-g*=g-jr]::before{content:'▤'}
 .dtabs .vtabs button,.dtabs button{letter-spacing:.06em}
+
+/* v10 icônes XP et pièces */
+.xi{display:inline-block;width:1.05em;height:1.05em;margin:0 .22em 0 .05em;vertical-align:-.17em;background:center/contain no-repeat}
+.xi.x{background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 1.5l3 6.2 6.8.9-5 4.7 1.3 6.7L12 16.6 5.9 20l1.3-6.7-5-4.7 6.8-.9z' fill='%23f99e1a' stroke='%23ffd27a' stroke-width='1.3' stroke-linejoin='round'/></svg>")}.xi.c{background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='10' fill='%23ffd27a' stroke='%23b8741a' stroke-width='2'/><circle cx='12' cy='12' r='6.3' fill='none' stroke='%23b8741a' stroke-width='1.6'/><path d='M12 8.6v6.8M10.2 10.2h2.6c.9 0 1.5.5 1.5 1.1s-.6 1.1-1.5 1.1h-1.6' fill='none' stroke='%23b8741a' stroke-width='1.5' stroke-linecap='round'/></svg>")}
+#xpn::before,.gain::before{content:'';display:inline-block;width:1.05em;height:1.05em;margin-right:.25em;vertical-align:-.17em;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 1.5l3 6.2 6.8.9-5 4.7 1.3 6.7L12 16.6 5.9 20l1.3-6.7-5-4.7 6.8-.9z' fill='%23f99e1a' stroke='%23ffd27a' stroke-width='1.3' stroke-linejoin='round'/></svg>") center/contain no-repeat}
+#coins2::before,#coins::before{content:'';display:inline-block;width:1.15em;height:1.15em;margin-right:.3em;vertical-align:-.2em;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='10' fill='%23ffd27a' stroke='%23b8741a' stroke-width='2'/><circle cx='12' cy='12' r='6.3' fill='none' stroke='%23b8741a' stroke-width='1.6'/><path d='M12 8.6v6.8M10.2 10.2h2.6c.9 0 1.5.5 1.5 1.1s-.6 1.1-1.5 1.1h-1.6' fill='none' stroke='%23b8741a' stroke-width='1.5' stroke-linecap='round'/></svg>") center/contain no-repeat}
+.snav #b-gift b{display:inline-flex;align-items:center}
+.hero h1 small.sig{display:block;margin-top:10px;font:italic 600 15px/1 Roboto,Arial,sans-serif;text-transform:none;letter-spacing:.04em;color:#8ea2c8;text-shadow:none}
+.dk-rw span::before{content:'';display:inline-block;width:1.1em;height:1.1em;margin-right:.35em;vertical-align:-.2em;background:center/contain no-repeat}
+.dk-rw span:first-child::before{background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 1.5l3 6.2 6.8.9-5 4.7 1.3 6.7L12 16.6 5.9 20l1.3-6.7-5-4.7 6.8-.9z' fill='%23f99e1a' stroke='%23ffd27a' stroke-width='1.3' stroke-linejoin='round'/></svg>")}.dk-rw span:last-child::before{background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='10' fill='%23ffd27a' stroke='%23b8741a' stroke-width='2'/><circle cx='12' cy='12' r='6.3' fill='none' stroke='%23b8741a' stroke-width='1.6'/><path d='M12 8.6v6.8M10.2 10.2h2.6c.9 0 1.5.5 1.5 1.1s-.6 1.1-1.5 1.1h-1.6' fill='none' stroke='%23b8741a' stroke-width='1.5' stroke-linecap='round'/></svg>")}
 </style>
 <div id="flash"></div><div id="lvlup" aria-live="polite"></div><div id="rev"><div class="rays"></div><div class="halo"></div><div class="rcard"><em></em><div class="stars"></div><b></b><small></small><i></i><button class="btn" type="button"><span>Continuer</span></button></div></div>
 <section class="blk" id="training">
@@ -5135,6 +5144,11 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 
 (function(){var M={lecteur:'▤',missions:'★',dico:'Aa',warm:'⚡',duels:'⚑',training:'◎',videos:'▶',about:'♪',pl:'♫'};
  Object.keys(M).forEach(function(id){var s=document.getElementById(id),h=s&&s.querySelector(':scope>h2');if(!h||h.querySelector('.hi'))return;var i=document.createElement('span');i.className='hi'+(id==='duels'?' red':'');i.setAttribute('aria-hidden','true');i.textContent=M[id];h.insertBefore(i,h.firstChild)})})();
+
+/* icônes XP / pièces dans les textes */
+(function(){function walk(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode;if(!p||!/(\bXP\b|pièces?\b)/.test(n.nodeValue))return 3;if(p.closest('script,style,textarea,input,button,#xpn,#xpfly,.xi,.gain,.dk-rw,#dr-set,[contenteditable]'))return 3;return 1}}),L=[],n;while(n=w.nextNode())L.push(n);
+  L.forEach(function(n){var f=document.createDocumentFragment();n.nodeValue.split(/(\bXP\b|pièces?\b)/).forEach(function(t){if(!t)return;if(t==='XP'){var i=document.createElement('span');i.className='xi x';f.appendChild(i);f.appendChild(document.createTextNode('XP'))}else if(/^pièces?$/.test(t)){var c=document.createElement('span');c.className='xi c';f.appendChild(c);f.appendChild(document.createTextNode(t))}else f.appendChild(document.createTextNode(t))});n.parentNode.replaceChild(f,n)})}
+ ['section.blk','#dr-gift','#dr-mis','#dr-pre','#tuto'].forEach(function(s){$$(s).forEach(walk)})})();
 
 })();
 </script>
