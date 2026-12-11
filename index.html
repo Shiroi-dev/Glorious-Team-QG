@@ -585,6 +585,14 @@ header.hud .xp .xpf{font-size:11px;color:#6f84ad}
 .snav #b-gift b{color:#ffd27a;margin-left:4px}.snav #b-gift:hover{filter:brightness(1.12)}.snav #b-gift.on{border-bottom-color:#ffd27a;box-shadow:0 0 12px rgba(255,208,100,.4)}
 .hud .hb .btn.on{background:var(--or);color:#101010}
 @media(max-width:1060px){.snav #b-gift{order:-1;margin:0 8px 0 0}}
+.coach{margin-top:12px;border:1px solid rgba(255,255,255,.16);border-left:4px solid var(--or);border-radius:8px;background:rgba(8,14,30,.7);padding:14px 16px;font-size:15px;line-height:1.55;color:#dbe6ff}
+.coach>b{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--or);margin-bottom:8px}
+.coach .cq{margin:0 0 12px;padding:10px 12px;border-radius:6px;background:rgba(249,158,26,.1);font-style:italic;color:#ffe3ad}
+.coach .cg{margin:10px 0 0}.coach .ct{display:inline-block;font:700 11px/1 'Roboto Condensed',Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;border-radius:999px;margin-bottom:6px}
+.coach .ct.ok{background:rgba(75,227,160,.16);color:#6ff0b6}.coach .ct.no{background:rgba(255,154,90,.16);color:#ffb27a}
+.coach ul{margin:0;padding:0;list-style:none}.coach li{position:relative;margin:6px 0;padding-left:22px}
+.coach li.good::before{content:"✓";position:absolute;left:0;color:#6ff0b6;font-weight:700}.coach li.bad::before{content:"→";position:absolute;left:0;color:#ffb27a;font-weight:700}
+.coach .cn{margin:10px 0 0;color:#9fb0d0}
 </style>
 <div id="flash"></div><div id="lvlup" aria-live="polite"></div><div id="rev"><div class="rays"></div><div class="halo"></div><div class="rcard"><em></em><div class="stars"></div><b></b><small></small><i></i><button class="btn" type="button"><span>Continuer</span></button></div></div>
 <section class="blk" id="training">
@@ -3885,6 +3893,13 @@ $('#vol').addEventListener('input',function(){vol=this.value/100;setGain()});
 $('#style').addEventListener('click',function(){mode=(mode+1)%3;this.textContent='Style : '+['normal','épique','Noël'][mode];BPM=BPMS[mode];SP=60/BPM/2;step=0;if(ctx)nextT=ctx.currentTime+.05;blip(700)});
 $('#sfx').addEventListener('click',function(){sfxOn=!sfxOn;this.setAttribute('aria-pressed',sfxOn);this.textContent=sfxOn?'Sons : oui':'Sons : non';blip(520)});
 $$('.q,.v,.mis summary').forEach(function(e){e.addEventListener('mouseenter',function(){blip(1200)})});
+window.cgCoachHtml=function(bad,good){var h='<b>Le coach dit</b><p class="cq"><!--Q--></p>';
+ if(good.length){h+='<div class="cg"><span class="ct ok">Ce qui va bien</span><ul>';good.forEach(function(x){h+='<li class="good">'+x+'</li>'});h+='</ul></div>'}
+ if(bad.length){h+='<div class="cg"><span class="ct no">À travailler</span><ul>';bad.forEach(function(x){h+='<li class="bad">'+x+'</li>'});h+='</ul></div>'}
+ else if(good.length)h+='<p class="cn">Rien de grave à corriger : monte la difficulté.</p>';
+ else h+='<p class="cn">Pas assez de données pour te conseiller. Rejoue une partie.</p>';
+ return h};
+window.cgCoachQ={"S": ["Là, c'est du travail de pro. Frime un peu, tu l'as mérité.", "Si tu joues comme ça en scrim, le coach peut partir en vacances.", "Rang S ! Je préviens l'équipe adverse : qu'ils préparent déjà leurs excuses.", "Aucun reproche à te faire. C'est inquiétant, je vais devoir t'en trouver un."], "A": ["Très bon. Il te manque un petit détail pour passer S, et tu sais déjà lequel.", "Solide. Encore un peu de précision et on en reparle au prochain débrief.", "Presque parfait, ce qui est la pire des notes pour un perfectionniste.", "Beau score. Ton futur toi te remercie, et il réclame le rang S."], "B": ["Ça passe : ni honte, ni trophée. On refait une partie.", "Correct et honnête. Le rang S commence par l'envie de rejouer.", "Il y a de la base. Maintenant, remets un peu de rythme.", "Pas mal : un score qui dit « peut mieux faire », mais sans méchanceté."], "C": ["Aïe. Respire, bois un verre d'eau et relance : ça ne peut que monter.", "Rang C : tout le monde y passe. Les pros aussi, ils ne le crient juste pas.", "Ce n'est pas ta meilleure partie, mais une partie ratée apprend plus qu'un échauffement.", "Le premier essai sert à casser la glace. Le deuxième est pour de vrai."]};
 function bull(c,x,y,r,col){c.save();c.shadowColor=col;c.shadowBlur=10;c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=col;c.fill();c.restore();[[.74,'#fff'],[.5,col],[.24,'#fff']].forEach(function(q){c.beginPath();c.arc(x,y,r*q[0],0,7);c.fillStyle=q[1];c.fill()});c.beginPath();c.arc(x,y,r,0,7);c.strokeStyle='rgba(0,0,0,.55)';c.lineWidth=1.5;c.stroke()}
 
 /* lecteur du guide (Shadow DOM : le CSS du guide reste isolé) */
@@ -4395,9 +4410,8 @@ window.cgCoach=function(g,s){var bad=[],good=[];
   else bad.push('Tu touches surtout sur les bords ('+cp+' % de centrage). Ça passe ici car la cible est grosse, mais contre un vrai joueur tu raterais : vise le centre, même si tu vas plus lentement.');
   if(pv&&typeof pv.c==='number'){var df=cp-pv.c;if(df>=6)good.push('Plus précis qu\'à la partie d\'avant : centrage '+pv.c+' % → '+cp+' %. Continue.');else if(df<=-6)bad.push('Moins centré qu\'à la partie d\'avant ('+pv.c+' % → '+cp+' %). Reviens à ton rythme précis.')}
   try{localStorage.setItem(K,JSON.stringify({c:cp}))}catch(x){}}
- var TT=['« C\'est tout ? Recommence, avec tes yeux cette fois. »','« J\'ai vu mieux. J\'ai aussi vu pire, mais c\'était toi hier. »','« Respire. Puis arrête de rater. »','« Ton aim est comme mon planning : il y a de l\'idée, mais personne ne le suit. »','« Même mon chat tracke mieux, et il dort. »','« Tu as visé quoi ? Le ciel ? La cible a eu pitié de toi. »','« Beau score. Maintenant, refais-le sans pleurer. »','« Si tes ratés comptaient pour des kills, tu serais Top 500. »','« Je suis seul en front » : le message que tu envoies quand tes alliés tapissent les murs.']; 
- var h='<b>Le coach dit</b><ul>';bad.forEach(function(x){h+='<li class="bad">'+x+'</li>'});good.forEach(function(x){h+='<li class="good">'+x+'</li>'});if(!bad.length&&!good.length)h+='<li>Pas assez de données. Rejoue.</li>';if(!bad.length)h+='<li>Rien de grave à corriger : monte la difficulté.</li>';return h+'<li class="tt">'+TT[Math.floor(Math.random()*TT.length)]+'</li></ul>'};
-(function(){var o=window.cgHist;window.cgHist=function(el,rank,txt,xp){var c=window._coach;window._coach=null;o(el,rank,txt,xp);setTimeout(function(){var h=el.parentNode.querySelector('.coach');if(!c){if(h)h.remove();return}if(!h){h=document.createElement('div');h.className='coach';var hs=el.parentNode.querySelector('.hist');(hs||el).after(h)}h.innerHTML=c},60)}})();
+ return window.cgCoachHtml(bad,good)};
+(function(){var o=window.cgHist;window.cgHist=function(el,rank,txt,xp){var c=window._coach;window._coach=null;o(el,rank,txt,xp);setTimeout(function(){var h=el.parentNode.querySelector('.coach');if(!c){if(h)h.remove();return}if(!h){h=document.createElement('div');h.className='coach';var hs=el.parentNode.querySelector('.hist');(hs||el).after(h)}var qs=(window.cgCoachQ||{})[rank]||window.cgCoachQ.B;h.innerHTML=c.replace('<!--Q-->','« '+qs[Math.floor(Math.random()*qs.length)]+' »')},60)}})();
 /* boutons de lancement + navigation */
 ['tgo','fgo','mgo','pgo','rsgo','smgo','kgo','vgo','qgo','dgo2','dgo'].forEach(function(id){var b=document.getElementById(id);if(b)b.classList.add('go')});
 (function(){var L=$$('.snav a[data-s]'),S=L.map(function(a){return document.getElementById(a.dataset.s)}),lock=0;
@@ -4605,9 +4619,9 @@ window.cgCoach=function(g,s){var bad=[],good=[];
   else if(mo<-12)bad.push('Tu t\'arrêtes avant la cible ('+Math.round(-mo)+' px en moyenne). Va au bout du mouvement, puis corrige à peine.');
   else if(K0.over.length)good.push('Ton arrêt est bien dosé : tu ne dépasses presque pas la cible.');
   if(acc<60)bad.push('Plus d\'un tir sur trois à côté : pose la visée avant de cliquer, la vitesse viendra.');
-  else if(acc>=90)good.push('Très bonne précision ('+acc+' %). Tu peux monter la difficulté.');
+  else if(acc>=90)good.push('Très bonne précision ('+acc+' %).');
   if(avg&&avg<=D[d].t[0])good.push('Temps moyen très rapide ('+avg+' ms).');else if(avg>D[d].t[1])bad.push('Temps moyen lent ('+avg+' ms) : décide dès que la cible apparaît, ne cherche pas.');
-  var h='<b>Le coach dit</b><ul>';bad.forEach(function(t){h+='<li class="bad">'+t+'</li>'});good.forEach(function(t){h+='<li class="good">'+t+'</li>'});if(!bad.length&&!good.length)h+='<li>Pas assez de données. Rejoue.</li>';h+='</ul>';
+  var h=window.cgCoachHtml(bad,good);
   window._coach=h;
   G.finish(res,rk,Math.round(G.BASE[rk]*G.MUL[d]),K0.h+' cibles sur '+N+(avg?', temps moyen '+avg+' ms':'')+', précision '+acc+' %.')}
  var K0=null;
