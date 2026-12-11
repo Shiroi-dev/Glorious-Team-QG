@@ -78,7 +78,7 @@ input[type=range]{width:90px;accent-color:var(--or)}
 .note{font-size:14px;color:var(--mut);background:rgba(249,158,26,.08);border:1px dashed rgba(249,158,26,.7);padding:10px 12px;border-radius:3px}
 </style>
 <section class="hero">
- <button class="prebtn" id="b-pre" type="button"><span class="pi">▶</span><span><b class="cond">Avant une scrim ou une ranked</b><small>Échauffement des poignets, puis quoi faire avant de lancer</small></span></button>
+ <button class="prebtn" id="b-pre" type="button"><span class="pi">▶</span><span><b class="cond">Avant de jouer</b><small>Échauffement des poignets, puis quoi faire avant de lancer</small></span></button>
  <h1>Le QG de la <em>progression</em></h1>
  <p>Ici, on avance par missions courtes : une idée, un test, une case cochée. Le guide complet de 80 pages est lisible juste en dessous ; cette page te dit quoi faire ce soir. Pas de patch notes de 40 pages : promis.</p>
  <nav class="toc" aria-label="Sommaire"><div class="toc-h"><b class="cond">Sommaire</b><span>8 étapes, clique pour y aller</span></div><ol><li><a href="#missions"><i class="cond">01</i><span><b class="cond">Ce soir en scrim</b><small>3 minutes pour savoir quoi viser</small></span><em>›</em></a></li><li><a href="#lecteur"><i class="cond">02</i><span><b class="cond">Le guide complet</b><small>80 pages, comme le PDF</small></span><em>›</em></a></li><li><a href="#dico"><i class="cond">03</i><span><b class="cond">Mots-clés</b><small>Go in, Go out, Push, Back...</small></span><em>›</em></a></li><li><a href="#warm"><i class="cond">04</i><span><b class="cond">Échauffement</b><small>Codes Workshop à copier</small></span><em>›</em></a></li><li><a href="#duels"><i class="cond">05</i><span><b class="cond">Scrims et duels</b><small>Codes de scrim, TXCXX, fun</small></span><em>›</em></a></li><li><a href="#training"><i class="cond">06</i><span><b class="cond">Salle d'entraînement</b><small>Réflexes, aim, tracking, quiz de calls</small></span><em>›</em></a></li><li><a href="#videos"><i class="cond">07</i><span><b class="cond">Vidéos et replays</b><small>Matchs marquants, Poko, POV par rôle</small></span><em>›</em></a></li><li><a href="#" data-open="dr-gift"><i class="cond">08</i><span><b class="cond">Cadeaux de Noël</b><small>Calendrier, coffres, inventaire</small></span><em>›</em></a></li></ol></nav>
@@ -603,6 +603,13 @@ header.hud .xp .xpf{font-size:11px;color:#6f84ad}
 .prel{margin:6px 0 4px;padding-left:20px;font-size:14px;line-height:1.5;color:#dbe6ff}.prel li{margin:7px 0}.prel b{color:var(--or)}
 .prenote{margin:6px 0 0;padding:8px 10px;border-radius:6px;background:rgba(255,154,90,.1);color:#ffcfae;font-size:13px}
 .prego{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.prebtn{position:fixed;left:14px;bottom:14px;z-index:8;width:auto;max-width:calc(100vw - 80px);margin:0;padding:8px 16px 8px 10px;gap:10px;border-radius:999px;background:linear-gradient(180deg,#f5a22a,#d9840a);border:2px solid #ffd27a;box-shadow:0 6px 18px rgba(0,0,0,.45);color:#1a1000}
+.prebtn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(249,158,26,.45)}
+.prebtn .pi{width:30px;height:30px;font-size:12px;background:#1a1000;color:#ffd27a}
+.prebtn b{font-size:16px;color:#1a1000;white-space:nowrap}.prebtn small{display:none}
+.prebtn.on{box-shadow:0 0 0 3px #fff6,0 6px 18px rgba(0,0,0,.45)}
+#totop{left:auto;right:14px}
+@media(max-width:700px){.prebtn b{font-size:14px}}
 </style>
 <div id="flash"></div><div id="lvlup" aria-live="polite"></div><div id="rev"><div class="rays"></div><div class="halo"></div><div class="rcard"><em></em><div class="stars"></div><b></b><small></small><i></i><button class="btn" type="button"><span>Continuer</span></button></div></div>
 <section class="blk" id="training">
@@ -4721,6 +4728,11 @@ window.cgCoach=function(g,s){var bad=[],good=[];
  var q=document.getElementById('qm'),m=document.getElementById('mute');if(q&&m){q.addEventListener('click',function(){m.click()});
   function mir(){var p=m.getAttribute('aria-pressed')==='true';q.setAttribute('aria-pressed',p?'true':'false');q.firstChild.textContent=p?'Son coupé':'Son'}
   new MutationObserver(mir).observe(m,{attributes:true,attributeFilter:['aria-pressed']});mir()}})();
+/* flèche : retour en haut */
+(function(){var t=document.getElementById('totop');if(!t)return;
+ function chk(){t.classList.toggle('on',window.scrollY>500)}
+ window.addEventListener('scroll',chk,{passive:true});chk();
+ t.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})})})();
 
 })();
 </script>
