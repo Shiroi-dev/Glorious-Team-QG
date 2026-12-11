@@ -79,7 +79,8 @@ input[type=range]{width:90px;accent-color:var(--or)}
 </style>
 <section class="hero">
  <button class="prebtn" id="b-pre" type="button"><span class="pi">▶</span><span><b class="cond">Avant de jouer</b><small>Échauffement des poignets, puis quoi faire avant de lancer</small></span></button>
- <h1>Le QG de la <em>progression</em></h1>
+ <div class="kick"><i></i>Glorious Team · Le QG de la progression</div>
+ <h1><span>La Glorious Team</span><span>n'attend plus que <em>vous</em></span></h1>
  <p>Ici, on avance par missions courtes : une idée, un test, une case cochée. Le guide complet de 80 pages est lisible juste en dessous, puis les missions ; cette page te dit quoi faire ce soir. Pas de patch notes de 40 pages : promis.</p>
   <div class="note">Les missions résument les chapitres du guide. Les détails, les sources et les [À VÉRIFIER] sont dans le guide complet. Ici, tout ce qui est incertain est signalé.</div>
 </section>
@@ -813,6 +814,12 @@ header.hud .snav a[href="#duels"]{color:#ff8484}header.hud .snav a[href="#duels"
 header.hud .snav a.gf{letter-spacing:.1em}header.hud .snav a{white-space:nowrap}
 .navimp{top:5px!important;right:6px!important}
 @media(max-width:720px){header.hud .snav a{padding:7px 10px 8px!important;gap:6px!important;font-size:13px!important}}
+
+.hero .kick{display:flex;align-items:center;gap:10px;margin:6px 0 4px;font:800 14px 'Roboto Condensed',Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--or)}
+.hero .kick i{width:38px;height:3px;background:var(--or);box-shadow:0 0 12px var(--or)}
+.hero h1{font-size:clamp(26px,5.2vw,56px)!important;line-height:1!important;padding-left:14px;letter-spacing:.01em;text-transform:uppercase;text-shadow:0 3px 0 #0008,0 0 36px rgba(249,158,26,.25)}
+.hero h1 span{display:block}.hero h1 span:first-child{font-size:.62em;letter-spacing:.14em;color:#c9d6f2;margin-bottom:2px}
+.hero h1 em{background:linear-gradient(180deg,#ffd27a,#f99e1a 60%,#e07a00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(249,158,26,.55))}
 </style>
 <div id="flash"></div><div id="lvlup" aria-live="polite"></div><div id="rev"><div class="rays"></div><div class="halo"></div><div class="rcard"><em></em><div class="stars"></div><b></b><small></small><i></i><button class="btn" type="button"><span>Continuer</span></button></div></div>
 <section class="blk" id="training">
