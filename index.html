@@ -60,9 +60,9 @@ input[type=range]{width:90px;accent-color:var(--or)}
 <line x1="68" y1="150" x2="132" y2="150" stroke="#f99e1a" stroke-width="1.5"/>
 <text x="100" y="168" text-anchor="middle" font-family="Roboto" font-weight="700" font-size="11" fill="#f99e1a" letter-spacing="5" style="font-stretch:75%">QG</text>
 </svg><b class="cond">Glorious Team <em>QG</em></b></div>
- <div class="hb"><button class="btn ghost" id="b-mis" type="button"><span>Missions</span></button><button class="btn ghost" id="b-gift" type="button"><span>Cadeaux <b id="coins2">0</b></span></button><button class="btn ghost" id="b-set" type="button"><span>Réglages</span></button><button class="btn ghost" id="qm" type="button" aria-label="Couper ou remettre le son" aria-pressed="false"><span>Son</span></button></div>
+ <div class="hb"><button class="btn ghost" id="b-mis" type="button"><span>Missions</span></button><button class="btn ghost" id="b-set" type="button"><span>Réglages</span></button><button class="btn ghost" id="qm" type="button" aria-label="Couper ou remettre le son" aria-pressed="false"><span>Son</span></button></div>
 
-</div><nav class="snav" aria-label="Sections"><a href="#missions" data-s="missions"><i class="cond">01</i>Missions</a><a href="#lecteur" data-s="lecteur"><i class="cond">02</i>Guide</a><a href="#dico" data-s="dico"><i class="cond">03</i>Mots-clés</a><a href="#warm" data-s="warm"><i class="cond">04</i>Échauffement</a><a href="#duels" data-s="duels"><i class="cond">05</i>Scrims</a><a href="#training" data-s="training"><i class="cond">06</i>Entraînement</a><a href="#videos" data-s="videos"><i class="cond">07</i>Vidéos</a><a href="#about" data-s="about"><i class="cond">08</i>Musique</a><a href="#" data-open="dr-gift" class="gf">Noël</a></nav></header>
+</div><nav class="snav" aria-label="Sections"><a href="#missions" data-s="missions"><i class="cond">01</i>Missions</a><a href="#lecteur" data-s="lecteur"><i class="cond">02</i>Guide</a><a href="#dico" data-s="dico"><i class="cond">03</i>Mots-clés</a><a href="#warm" data-s="warm"><i class="cond">04</i>Échauffement</a><a href="#duels" data-s="duels"><i class="cond">05</i>Scrims</a><a href="#training" data-s="training"><i class="cond">06</i>Entraînement</a><a href="#videos" data-s="videos"><i class="cond">07</i>Vidéos</a><a href="#about" data-s="about"><i class="cond">08</i>Musique</a><button id="b-gift" type="button">Cadeaux <b id="coins2">0</b></button></nav></header>
 
 <main class="wrap">
 <style>
@@ -563,6 +563,28 @@ header.hud .hb .sep{width:1px;height:26px;background:var(--line);margin:0 2px}
 header.hud .snav{margin-top:0}@media(max-width:1200px){header.hud .xp .xpf{display:none}}header.hud .xp .xpf{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px}header.hud .xp .xpm{min-width:0;flex:1}
 @media(max-width:1060px){header.hud .in{max-width:none;padding:10px 14px 8px;flex-wrap:wrap;justify-content:center;gap:8px 14px}header.hud .xp{flex:1 1 260px;max-width:none}header.hud .hb{flex:1 1 100%;justify-content:center}}
 @media(max-width:700px){header.hud .logo{display:flex}header.hud .logo b{font-size:19px}header.hud .logo svg{width:34px;height:36px}header.hud .in{padding:6px 10px;gap:6px}header.hud .xp{flex:1 1 100%;min-height:0}header.hud .hb{gap:5px}header.hud .hb .btn{flex:1 1 0;padding:0 6px;min-height:36px;font-size:12px;letter-spacing:0}}
+
+/* barre du haut pleine largeur : niveau à gauche, logo au centre, options à droite */
+@media(min-width:1061px){
+ header.hud .in{display:grid;grid-template-columns:1fr auto 1fr;max-width:none;width:auto;padding:10px 28px 8px;gap:16px}
+ header.hud .xp{order:0;justify-self:start;flex:none;width:340px;max-width:100%}
+ header.hud .logo{order:1;justify-self:center}
+ header.hud .hb{order:2;justify-self:end}
+ header.hud .snav{width:calc(100% - 56px);max-width:none;justify-content:space-between}
+ header.hud .snav a{flex:1 1 auto;justify-content:center}
+}
+/* niveau sobre */
+header.hud .xp{border:0;background:none;box-shadow:none;padding:0;min-height:0;gap:12px}
+.hud .lvlb{clip-path:none;width:42px;height:42px;border-radius:8px;background:#0c1630;border:1px solid var(--tc);box-shadow:none;animation:none!important}
+.hud .lvlb::before{display:none}.hud .lvlb small{font-size:8px;margin:0}.hud .lvlb b{font-size:19px}
+header.hud .xp .xpt .ttl{font-size:15px;letter-spacing:.04em}header.hud .xp .xpt span:last-child{font-size:11px;color:#8ea2c8}
+header.hud .xp .bar{height:8px;border-radius:4px;border:0;background:#101c38;margin:5px 0 0}header.hud .xp .bar i{border-radius:4px}
+header.hud .xp .xpf{font-size:11px;color:#6f84ad}
+/* cadeaux dans la rangée du menu */
+.snav #b-gift{flex:none;margin-left:8px;cursor:pointer;padding:5px 14px;border:1px solid #f6d37a;border-bottom:3px solid transparent;border-radius:2px;background:linear-gradient(180deg,#a83232,#7a1f1f);color:#fff;font:700 13.5px 'Roboto Condensed',Arial,sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.snav #b-gift b{color:#ffd27a;margin-left:4px}.snav #b-gift:hover{filter:brightness(1.12)}.snav #b-gift.on{border-bottom-color:#ffd27a;box-shadow:0 0 12px rgba(255,208,100,.4)}
+.hud .hb .btn.on{background:var(--or);color:#101010}
+@media(max-width:1060px){.snav #b-gift{order:-1;margin:0 8px 0 0}}
 </style>
 <div id="flash"></div><div id="lvlup" aria-live="polite"></div><div id="rev"><div class="rays"></div><div class="halo"></div><div class="rcard"><em></em><div class="stars"></div><b></b><small></small><i></i><button class="btn" type="button"><span>Continuer</span></button></div></div>
 <section class="blk" id="training">
