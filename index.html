@@ -655,6 +655,15 @@ details.inf>*:not(summary){margin:8px 0 0;font-size:13.5px;line-height:1.5;color
 details.inf>.key,details.inf>.note{background:none;border:0;border-left:2px solid #2c3f6b;border-radius:0;padding:0 0 0 10px;margin:8px 0 0;box-shadow:none}
 #dico details.inf,#warm details.inf,#duels details.inf,#videos details.inf{margin:6px 0 12px}
 .dtabs{margin:10px 0 14px}.tgrp[hidden]{display:none}
+
+#klegend{display:none}
+#kb .kg{margin:0 0 8px;border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.03)}
+#kb .kgh{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;padding:10px 14px;margin:0;border:0}
+#kb .kgh::-webkit-details-marker{display:none}#kb .kgh h3{margin:0;font-size:18px;flex:1}#kb .kgh .kn{color:#8ea2c8;font-size:13px}
+#kb .kgh::after{content:"▸";color:var(--or);transition:transform .15s}#kb details[open]>.kgh::after{transform:rotate(90deg)}
+#kb .kgrid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));padding:0 10px 10px}
+#kb .kcard{cursor:pointer;padding:7px 10px}#kb .kh b{font-size:18px}#kb .ksn{margin:3px 0 0;font-size:13.5px;color:#c4d2f0}
+#kb .kex,#kb .kwho{display:none}#kb .kcard.open .kex,#kb .kcard.open .kwho{display:block}
 </style>
 <div id="flash"></div><div id="lvlup" aria-live="polite"></div><div id="rev"><div class="rays"></div><div class="halo"></div><div class="rcard"><em></em><div class="stars"></div><b></b><small></small><i></i><button class="btn" type="button"><span>Continuer</span></button></div></div>
 <section class="blk" id="training">
@@ -4018,7 +4027,7 @@ function bull(c,x,y,r,col){c.save();c.shadowColor=col;c.shadowBlur=10;c.beginPat
  var lg=document.getElementById('klegend');
  function mk(n){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=n||'Toutes';b.setAttribute('aria-pressed',(n||'')===act);b.addEventListener('click',function(){act=n||'';draw()});return b}
  function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML}
- var FV=[];try{FV=JSON.parse(localStorage.getItem('cg-fav')||'[]')}catch(e){}var onlyFav=false;window.cgKw=data;
+ var OP={};var FV=[];try{FV=JSON.parse(localStorage.getItem('cg-fav')||'[]')}catch(e){}var onlyFav=false;window.cgKw=data;
  function draw(){
   cats.innerHTML='';var fb=document.createElement('button');fb.type='button';fb.className='chip fav';fb.textContent='★ Mes favoris ('+FV.length+')';fb.setAttribute('aria-pressed',onlyFav);fb.addEventListener('click',function(){onlyFav=!onlyFav;draw()});cats.appendChild(mk(''));names.forEach(function(n){cats.appendChild(mk(n))});cats.appendChild(fb);
   lg.textContent=legend[act]||'';
@@ -4026,11 +4035,11 @@ function bull(c,x,y,r,col){c.save();c.shadowColor=col;c.shadowBlur=10;c.beginPat
   var rows=data.filter(function(d){return(!onlyFav||FV.indexOf(d.mot)>=0)&&(!act||d.situ===act)&&(!t||(d.mot+' '+d.fr+' '+d.sens+' '+d.ex).toLowerCase().indexOf(t)>=0)});
   var WHO={'Setup / respawn':'Le shotcaller ou le capitaine, avant le combat.','Engage':'Le tank ou le shotcaller lance, les autres suivent.','Combat en cours':'Tout le monde, en deux mots.','Défense':'Le tank ou celui qui voit la menace.','Repli / Reset':'Le tank annonce le repli, tous suivent.','Ultimes':'Chacun annonce la sienne ; un support ou le capitaine tient le compte.','Objectif / map':'Le shotcaller ou le capitaine.','Info rapide':'Celui qui voit l\'info, sans attendre.'};
   var html='';names.forEach(function(n){var g=rows.filter(function(d){return d.situ===n});if(!g.length)return;
-   html+='<div class="kg"><div class="kgh"><h3 class="cond">'+esc(n)+'</h3><p>'+esc(legend[n]||'')+'</p></div><div class="kgrid">'+g.map(function(d){return '<div class="kcard"><div class="kh"><b class="cond">'+esc(d.mot)+'</b><span>'+esc(d.fr)+'</span><button type="button" class="kfav'+(FV.indexOf(d.mot)>=0?' on':'')+'" data-m="'+esc(d.mot)+'" aria-label="Favori">★</button></div><p class="ksn">'+esc(d.sens)+'</p><p class="kex">'+esc(d.ex)+'</p><p class="kwho"><b>Qui le dit</b> '+esc(WHO[n]||'')+'</p></div>'}).join('')+'</div></div>'});
+   html+='<details class="kg"'+((act||t||onlyFav||OP[n])?' open':'')+' data-n="'+esc(n)+'"><summary class="kgh"><h3 class="cond">'+esc(n)+'</h3><span class="kn">'+g.length+' mot'+(g.length>1?'s':'')+'</span></summary><div class="kgrid">'+g.map(function(d){return '<div class="kcard"><div class="kh"><b class="cond">'+esc(d.mot)+'</b><span>'+esc(d.fr)+'</span><button type="button" class="kfav'+(FV.indexOf(d.mot)>=0?' on':'')+'" data-m="'+esc(d.mot)+'" aria-label="Favori">★</button></div><p class="ksn">'+esc(d.sens)+'</p><p class="kex">'+esc(d.ex)+'</p><p class="kwho"><b>Qui le dit</b> '+esc(WHO[n]||'')+'</p></div>'}).join('')+'</div></details>'});
   tb.innerHTML=html||'<p class="sub">Aucun mot ne correspond.</p>';
   cnt.textContent=rows.length+' / '+data.length+' mots';
  }
- tb.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.kfav');if(!b)return;var m=b.dataset.m,i=FV.indexOf(m);if(i>=0)FV.splice(i,1);else{FV.push(m);blip(900)}try{localStorage.setItem('cg-fav',JSON.stringify(FV))}catch(x){}draw()});
+ tb.addEventListener('click',function(e){var s=e.target.closest&&e.target.closest('summary.kgh');if(s){var dd=s.parentNode;OP[dd.dataset.n]=!dd.open;return}var cd=e.target.closest&&e.target.closest('.kcard');if(cd&&!e.target.closest('.kfav')){cd.classList.toggle('open');return}var b=e.target.closest&&e.target.closest('.kfav');if(!b)return;var m=b.dataset.m,i=FV.indexOf(m);if(i>=0)FV.splice(i,1);else{FV.push(m);blip(900)}try{localStorage.setItem('cg-fav',JSON.stringify(FV))}catch(x){}draw()});
  q.addEventListener('input',draw);draw();
 })();
 
