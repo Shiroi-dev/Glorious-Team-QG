@@ -1070,6 +1070,27 @@ html.tree{--or:#e8c15a;--bl:#3fbf7a;--poke:#e35a5a}html.tree body{background-ima
 .recap{margin:12px 0 4px;text-align:center}.recap b{font:700 12px 'Roboto Condensed',Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--or)}.rcl{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0}.rcl span{display:inline-flex;align-items:center;gap:6px;font-size:13px}.recap p{margin:4px 0;font-size:13px}.strk{color:#ffb35a;font-weight:700}
 .bestbox .bi{position:relative}.spk{display:block;margin-top:3px;opacity:.9}
 .tpar .chainw{display:flex;flex-direction:column;gap:10px}.tpar .chainw .btn{height:auto!important}
+
+/* réglages : refonte */
+#dr-set .setabs{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:10px 0 14px;padding:3px;border:1px solid #243558;border-radius:12px;background:rgba(8,14,30,.7)}#dr-set .setabs .chip{border:0;border-radius:9px;background:none;padding:8px 4px;font-size:13px;min-height:0}#dr-set .setabs .chip[aria-pressed="true"]{background:var(--or);color:#1a1000}
+.snew{display:grid;gap:12px}
+.sc{border:1px solid #243558;border-radius:14px;background:linear-gradient(180deg,rgba(18,30,62,.75),rgba(10,18,40,.75));padding:2px 14px 4px}
+.sch{display:flex;align-items:center;gap:8px;padding:12px 0 6px;font:800 12px/1 'Roboto Condensed',Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--or)}.sch i{font-style:normal;font-size:15px}
+.sr{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px solid #1d2c4d}.sr:first-of-type{border-top:0}
+.sr .st{min-width:0}.sr .st b{display:block;font:700 15px/1.2 Roboto,Arial,sans-serif;color:#fff;text-transform:none;letter-spacing:0}.sr .st small{display:block;margin-top:2px;font-size:12.5px;line-height:1.3;color:#8ea2c8}
+.swt{flex:none;position:relative;width:46px;height:26px;border-radius:999px;border:1px solid #3a4f80;background:#16213f;cursor:pointer;padding:0;transition:background .18s,border-color .18s}.swt::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#8ea2c8;transition:transform .18s,background .18s}
+.swt[aria-checked="true"]{background:#1f6b4d;border-color:#4be3a0}.swt[aria-checked="true"]::after{transform:translateX(20px);background:#4be3a0}.swt:disabled{opacity:.4;cursor:not-allowed}.swt:focus-visible,.seg button:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.seg{flex:none;display:inline-flex;padding:2px;border:1px solid #3a4f80;border-radius:999px;background:#0c1630}.seg button{border:0;background:none;color:#a9b9da;font:700 12.5px Roboto,Arial,sans-serif;padding:6px 11px;border-radius:999px;cursor:pointer}.seg button[aria-pressed="true"]{background:var(--or);color:#1a1000}
+.srg{flex:none;width:150px;accent-color:var(--or)}
+.sbtn{flex:none;border:1px solid #3a4f80;background:#16213f;color:#fff;border-radius:10px;padding:8px 12px;font:700 13px Roboto,Arial,sans-serif;cursor:pointer}.sbtn:hover{border-color:var(--or)}
+.sc details{border-top:1px solid #1d2c4d;padding:10px 0}.sc summary{cursor:pointer;font:700 14px Roboto,Arial,sans-serif;color:#fff}.kbds{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:10px 0 2px;font-size:13px;color:#c8d6f2}.kbds kbd{display:inline-block;min-width:24px;text-align:center;padding:2px 7px;border-radius:6px;border:1px solid #3a4f80;background:#0c1630;font:700 12px Roboto,Arial,sans-serif;color:var(--or)}
+#dr-set .setp>.lg{display:none!important}
+#dr-set .setp .gm{border:1px solid #243558;border-radius:14px;background:linear-gradient(180deg,rgba(18,30,62,.75),rgba(10,18,40,.75));padding:6px 14px 14px;margin:0 0 12px}#dr-set .setp .gm>h3{display:block;margin:8px 0 6px;font:800 12px/1 'Roboto Condensed',Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--or)}
+#dr-set .setp .gm p{font-size:13px;line-height:1.45;color:#a9b9da}#dr-set .setp .gm .fld{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}#dr-set .setp .gm label{display:grid;gap:4px;font-size:12px;color:#8ea2c8}#dr-set .setp .gm input,#dr-set .setp .gm select{width:100%;box-sizing:border-box}
+#dr-set .setp .gm .res{margin:8px 0;padding:10px 12px;border-radius:10px;background:#08101f;border:1px solid #243558;font-weight:700;color:#fff}
+.calc{margin-top:6px}.calc .res{white-space:normal;line-height:1.45;font-weight:500!important}.calc .res{display:block!important}.calc .res b{display:inline!important;color:var(--or)}
+.sensnote{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 12px;padding:12px 16px;border:2px solid #f99e1a;border-radius:14px;background:linear-gradient(135deg,#3a2606,#1c1204)}.sensnote .si{flex:1 1 260px;min-width:0}.sensnote b{display:block;font:800 17px 'Roboto Condensed',Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#ffd27a}.sensnote small{color:#e9d3a8;font-size:13.5px}.sensnote .btn{flex:none}
+html.hc{--mut:#d3def5;--line:#41588f}html.hc .sub,html.hc small{color:#dbe6ff}
 </style>
 <div id="flash"></div><div id="lvlup" aria-live="polite"></div><div id="rev"><div class="rays"></div><div class="halo"></div><div class="rcard"><em></em><div class="stars"></div><b></b><small></small><i></i><button class="btn" type="button"><span>Continuer</span></button></div></div>
 <section class="blk" id="training">
@@ -5454,8 +5475,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
  day.dataset.tip='Séance éducative · 4 étapes : quiz des calls, quiz situationnel, Simon calls, réflexe situationnel. Environ 4 min. +8 XP, +10 pièces, 1 coffre.';dayA.dataset.tip='Séance d\'aim · 4 étapes : aim normal, tracking, flick, réflexes. Environ 3 min. +8 XP, +10 pièces, 1 coffre.';
  var stk=document.createElement('div');stk.id='streak';stk.hidden=true;dock.appendChild(stk);var gl=document.createElement('button');gl.type='button';gl.id='goal';gl.className='dk';gl.innerHTML='<span class="pi">➜</span><span><b class="cond">Objectif</b><small></small></span>';dock.appendChild(gl);
  function jx(k){try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return {}}}
- function goal(){var d=new Date(),ad=jx('cg-advent'),todayN=d.getMonth()===11?d.getDate():0,open=0;for(var n=1;n<=Math.min(todayN,24);n++)if(!ad[n])open++;var cl=window.cgMisCount?cgMisCount():0,fc=0;try{fc=JSON.parse(localStorage.getItem('cg-fc')||'[]').length}catch(e){}var ed=localStorage.getItem('cg-daily')===today(),ai=localStorage.getItem('cg-dailyaim')===today(),t,a;
-  if(open){t=open>1?open+' cases du calendrier à ouvrir':'Ouvre la case du jour';a=function(){window.cgOpenDr&&cgOpenDr('dr-gift')}}else if(cl){t='Récupère tes récompenses de mission';a=function(){var m=document.getElementById('b-mis');m&&m.click()}}else if(fc){t='Ouvre ton coffre offert';a=function(){window.cgOpenDr&&cgOpenDr('dr-box')}}else if(!ed){t='Fais la séance éducative';a=function(){day.click()}}else if(!ai){t='Fais la séance d\'aim';a=function(){dayA.click()}}else{t='Tout est fait : place au scrim !';a=function(){var p=document.getElementById('b-pre');p&&p.click()}}
+ function goal(){var d=new Date(),ad=jx('cg-advent'),todayN=d.getMonth()===11?d.getDate():0,open=0;for(var n=1;n<=Math.min(todayN,24);n++)if(!ad[n])open++;var cl=window.cgMisCount?cgMisCount():0,fc=0;try{fc=JSON.parse(localStorage.getItem('cg-fc')||'[]').length}catch(e){}var ed=localStorage.getItem('cg-daily')===today(),ai=localStorage.getItem('cg-dailyaim')===today(),sc=localStorage.getItem('cg-senscal')==='1',t,a;
+  if(open){t=open>1?open+' cases du calendrier à ouvrir':'Ouvre la case du jour';a=function(){window.cgOpenDr&&cgOpenDr('dr-gift')}}else if(cl){t='Récupère tes récompenses de mission';a=function(){var m=document.getElementById('b-mis');m&&m.click()}}else if(!sc){t='Règle ta sensibilité (réglages)';a=function(){window.cgOpenDr&&cgOpenDr('dr-set');setTimeout(function(){var b=document.querySelector('.setabs [data-p=s]');b&&b.click()},120)}}else if(fc){t='Ouvre ton coffre offert';a=function(){window.cgOpenDr&&cgOpenDr('dr-box')}}else if(!ed){t='Fais la séance éducative';a=function(){day.click()}}else if(!ai){t='Fais la séance d\'aim';a=function(){dayA.click()}}else{t='Tout est fait : place au scrim !';a=function(){var p=document.getElementById('b-pre');p&&p.click()}}
   gl.querySelector('small').textContent=t;gl._a=a;var s=jx('cg-streak');if(s.n&&s.last){var y=new Date();y.setDate(y.getDate()-1);var live=s.last===today()||s.last===y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();stk.hidden=!live;stk.textContent='🔥 '+s.n+' jour'+(s.n>1?'s':'')+' d\'affilée'}else stk.hidden=true}
  gl.addEventListener('click',function(){if(window.blip)blip(700);gl._a&&gl._a()});
  function dn(){dn1(day,'cg-daily');dn1(dayA,'cg-dailyaim');goal()}
@@ -5582,7 +5603,7 @@ window.cgPop=function(k,n){var a=document.getElementById(k==='x'?'xpn':'coins2')
  function nb(){var d=due(),c=claim(),f=fcn();badge(document.getElementById('b-gift'),d);badge(document.querySelector('[data-gt="g-box"]'),f);badge(document.querySelector('[data-gt="g-cal"]'),d);badge(document.getElementById('b-mis'),c)}
  lockAdv();nb();setInterval(function(){lockAdv();nb()},1500);
  setTimeout(function(){var tut=true;try{tut=localStorage.getItem('cg-tut')==='1'}catch(e){}if(!tut)return;try{if(sessionStorage.getItem('cg-rem'))return;sessionStorage.setItem('cg-rem','1')}catch(e){}
-  var L=[],d=due(),c=claim();if(!dailyDone('cg-daily'))L.push('la séance éducative');if(!dailyDone('cg-dailyaim'))L.push('la séance d\'aim');var fq=fcn();if(fq)L.push(fq+' coffre'+(fq>1?'s':'')+' à ouvrir');if(d)L.push(d+' case'+(d>1?'s':'')+' du calendrier');if(c)L.push(c+' récompense'+(c>1?'s':'')+' de mission');
+  var L=[],d=due(),c=claim();if(localStorage.getItem('cg-nrem')==='1')return;if(localStorage.getItem('cg-senscal')!=='1')L.push('ta sensibilité à régler dans Réglages');if(!dailyDone('cg-daily'))L.push('la séance éducative');if(!dailyDone('cg-dailyaim'))L.push('la séance d\'aim');var fq=fcn();if(fq)L.push(fq+' coffre'+(fq>1?'s':'')+' à ouvrir');if(d)L.push(d+' case'+(d>1?'s':'')+' du calendrier');if(c)L.push(c+' récompense'+(c>1?'s':'')+' de mission');
   if(L.length)toast('À faire : '+L.join(', ')+'.')},3200);
  window.cgSkipFx=function(){try{return localStorage.getItem('cg-skipfx')==='1'}catch(e){return false}};
  /* réglages par onglets */
@@ -5747,6 +5768,62 @@ window.cgNotify=function(title,lines,col){var c=document.getElementById('ntfs');
   if(s.n>=2&&d>=0&&d<2){var nx=document.querySelector('[data-diff='+key+'] .chip[data-d="'+(d+1)+'"]');if(nx&&!nx.disabled){setTimeout(function(){nx.click();toast('Deux S d\'affilée : difficulté montée à « '+(nx.textContent.trim()||NM[d+1])+' ».')},3600);s={d:d+1,n:0}}}
   S[el.id]=s;localStorage.setItem('cg-adp',JSON.stringify(S))}}catch(e){}return r}
 })();
+
+/* réglages : interface refaite (interrupteurs, curseurs, cartes) + calibrage sensibilité OW2 */
+(function(){
+ function q(s,r){return (r||document).querySelector(s)}function qa(s,r){return [].slice.call((r||document).querySelectorAll(s))}
+ var ds=q('#dr-set');if(!ds)return;var panes=qa('.setp',ds);if(panes.length<4)return;var HT=document.documentElement;
+ function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+ if(ls('cg-hc')==='1')HT.classList.add('hc');
+ var SY=[];function sync(){if(ds.hidden)return;SY.forEach(function(f){f()})}setInterval(sync,700);
+ function H(h){var d=document.createElement('div');d.innerHTML=h;return d.firstElementChild}
+ function card(t,ic){var c=H('<div class="sc"><div class="sch"><i>'+ic+'</i><span>'+t+'</span></div></div>');return c}
+ function row(c,t,d,ctl){var r=H('<div class="sr"><div class="st"><b></b><small></small></div></div>');r.querySelector('b').textContent=t;if(d)r.querySelector('small').textContent=d;else r.querySelector('small').remove();if(ctl)r.appendChild(ctl);c.appendChild(r);return r}
+ function sw(get,fire,label,dis){var b=document.createElement('button');b.type='button';b.className='swt';b.setAttribute('role','switch');b.setAttribute('aria-label',label);function s(){b.setAttribute('aria-checked',get()?'true':'false');if(dis)b.disabled=dis()}b.addEventListener('click',function(){if(b.disabled)return;fire();if(window.blip)blip(get()?520:660);setTimeout(s,80)});SY.push(s);s();return b}
+ function seg(opts,get,fire){var w=document.createElement('div');w.className='seg';w.setAttribute('role','group');opts.forEach(function(o,i){var b=document.createElement('button');b.type='button';b.textContent=o;b.addEventListener('click',function(){fire(i);setTimeout(s,80)});w.appendChild(b)});function s(){var g=get();qa('button',w).forEach(function(b,i){b.setAttribute('aria-pressed',i===g?'true':'false')})}SY.push(s);s();return w}
+ function rng(id){var src=q('#'+id),r=document.createElement('input');r.type='range';r.min=0;r.max=100;r.className='srg';r.setAttribute('aria-label',id==='vol'?'Volume de la musique':'Volume des effets');r.value=src.value;r.addEventListener('input',function(){src.value=r.value;src.dispatchEvent(new Event('input'))});SY.push(function(){if(document.activeElement!==r)r.value=src.value});return r}
+ function press(id){var b=q('#'+id);b&&b.click()}
+ function mark(p){[].slice.call(p.children).forEach(function(c){if(!c.classList.contains('snew')&&!(p===panes[2]||p===panes[3]))c.classList.add('lg')})}
+ /* audio */
+ var pa=panes[0];mark(pa);var wa=H('<div class="snew"></div>');
+ var c1=card('Musique','♪');
+ row(c1,'Musique de fond','Elle ne démarre jamais toute seule.',sw(function(){return /Pause/.test((q('#play span')||{}).textContent||'')},function(){press('play')},'Musique'));
+ row(c1,'Style','Change l\'ambiance du morceau.',seg(['Normal','Épique','Noël'],function(){var t=(q('#style')||{}).textContent||'';return /pique/.test(t)?1:/No/.test(t)?2:0},function(i){var g=0;while(g++<3&&!new RegExp(['normal','pique','No'][i],'i').test((q('#style')||{}).textContent||''))press('style')}));
+ row(c1,'Volume de la musique','',rng('vol'));wa.appendChild(c1);
+ var c2=card('Effets sonores','♫');
+ row(c2,'Sons du site','Clics, jingles de rang, coffres.',sw(function(){return q('#sfx').getAttribute('aria-pressed')==='true'},function(){press('sfx')},'Sons du site'));
+ row(c2,'Volume des effets','',rng('sfxv'));
+ row(c2,'Tout couper','Coupe la musique et les effets d\'un coup.',sw(function(){return q('#mute').getAttribute('aria-pressed')==='true'},function(){press('mute')},'Tout couper'));wa.appendChild(c2);pa.appendChild(wa);
+ /* confort */
+ var pc=panes[1];mark(pc);var wc=H('<div class="snew"></div>');
+ var d1=card('Affichage et ambiance','✦');
+ row(d1,'Mode calme','Coupe neige, particules, secousses et animations d\'ouverture.',sw(function(){return HT.classList.contains('calm')},function(){press('calmb')},'Mode calme'));
+ row(d1,'Animations réduites','Moins de mouvements à l\'écran.',sw(function(){return HT.classList.contains('rm')},function(){press('rmb')},'Animations réduites'));
+ row(d1,'Neige','Les flocons en fond.',sw(function(){return /oui/.test((q('#snowbtn')||{}).textContent||'')},function(){press('snowbtn')},'Neige'));
+ row(d1,'Mode concentration','Cache les décors pour te concentrer (touche F).',sw(function(){return HT.classList.contains('fm')},function(){press('fmb')},'Mode concentration'));
+ row(d1,'Contraste élevé','Textes secondaires plus lisibles.',sw(function(){return HT.classList.contains('hc')},function(){var on=!HT.classList.contains('hc');HT.classList.toggle('hc',on);ls('cg-hc',on?'1':'0')},'Contraste élevé'));
+ function hasTree(){try{return !!JSON.parse(ls('cg-inv2')||'{}')['Thème sapin']}catch(e){return false}}
+ row(d1,'Thème sapin',hasTree()?'Rouge, vert et or.':'À trouver dans un coffre Rare.',sw(function(){return HT.classList.contains('tree')},function(){press('treeb')},'Thème sapin',function(){return !hasTree()}));wc.appendChild(d1);
+ var d2=card('Récompenses et rappels','★');
+ row(d2,'Animations d\'ouverture','Les scènes des coffres et du calendrier.',sw(function(){return !(window.cgSkipFx&&cgSkipFx())},function(){press('skipfxbtn')},'Animations d\'ouverture'));
+ row(d2,'Rappel au démarrage','Une ligne « à faire » à l\'ouverture du site.',sw(function(){return ls('cg-nrem')!=='1'},function(){ls('cg-nrem',ls('cg-nrem')==='1'?'0':'1')},'Rappel au démarrage'));wc.appendChild(d2);
+ var d3=card('Aide','?');
+ var tb=document.createElement('button');tb.type='button';tb.className='sbtn';tb.textContent='Revoir';tb.addEventListener('click',function(){press('tutb')});row(d3,'Tutoriel','Le tour guidé du QG.',tb);
+ var dt=H('<details><summary>Raccourcis clavier</summary><div class="kbds"><kbd>M</kbd><span>Musique</span><kbd>E</kbd><span>Séance éducative</span><kbd>A</kbd><span>Séance d\'aim</span><kbd>C</kbd><span>Coffres</span><kbd>I</kbd><span>Inventaire</span><kbd>N</kbd><span>Noël</span><kbd>R</kbd><span>Réglages</span><kbd>G</kbd><span>Cadeaux</span><kbd>L</kbd><span>Lancer le jeu visible</span><kbd>F</kbd><span>Mode concentration</span><kbd>Échap</kbd><span>Fermer</span></div></details>');d3.appendChild(dt);wc.appendChild(d3);pc.appendChild(wc);
+ /* sensibilité : calibrage OW2 */
+ var ps=panes[2];if(!q('.calc',ps)){
+  var g=H('<div class="gm calc"><h3 class="cond">Même sensibilité que sur Overwatch 2</h3><p>Les jeux du site suivent ton curseur Windows. Pour que ton geste ait la même amplitude que dans OW2, entre ta sensibilité et ton DPI dans la carte « Ta sensibilité » juste en dessous, puis ajuste ce qui suit.</p><div class="fld"><label>Largeur de ton écran (px)<input id="k-w" type="number" min="800" step="1"></label><label>Champ de vision OW2 (°)<input id="k-f" type="number" min="80" max="130" step="1" value="103"></label></div><div class="res" id="k-out">Entre ta sensibilité et ton DPI.</div><p>Désactive aussi « Améliorer la précision du pointeur » dans Windows. Valeurs approchées : sers-t\'en comme point de départ.</p><div class="fld" style="grid-template-columns:1fr"><button class="btn" id="k-ok" type="button"><span>J\'ai réglé ma sensibilité</span></button></div></div>');
+  ps.insertBefore(g,ps.firstChild);var kw=q('#k-w',g);kw.value=Math.round((screen.width||1920)*(window.devicePixelRatio||1));
+  var STEPS=[1/32,1/16,1/8,1/4,1/2,1,1.5,2,2.5,3,3.5];
+  function kc(){var s=+q('#s-sens').value,d=+q('#s-dpi').value,W=+kw.value,f=+q('#k-f').value||103,o=q('#k-out');if(!(s>0&&d>0&&W>0)){o.textContent='Entre ta sensibilité et ton DPI.';return}
+   var cm360=360/(s*0.0066*d)*2.54,edge=cm360*(f/2)/360,dn=(W/2)*2.54/edge,m=dn/d,bi=0,bd=1e9;STEPS.forEach(function(x,i){var e=Math.abs(Math.log(x/m));if(e<bd){bd=e;bi=i}});
+   o.innerHTML='Dans OW2, il te faut <b>'+edge.toFixed(1)+' cm</b> de souris du centre au bord de l\'écran ('+cm360.toFixed(1)+' cm pour 360°).<br>Sur le site, avec ton DPI actuel, règle la vitesse du pointeur Windows sur <b>'+(bi+1)+'/11</b> (×'+STEPS[bi]+')'+(bd>.25?', ou mets ta souris à environ <b>'+Math.round(dn/STEPS[5])+' DPI</b> avec le pointeur sur 6/11':'')+'.'}
+  [kw,q('#k-f',g),q('#s-sens'),q('#s-dpi')].forEach(function(e){e.addEventListener('input',kc)});kc();
+  q('#k-ok',g).addEventListener('click',function(){ls('cg-senscal','1');var n=q('.sensnote');if(n)n.remove();if(typeof toast==='function')toast('Sensibilité notée. Tu peux la modifier ici quand tu veux.');if(window.blip)blip(700)})}
+ /* bandeau dans Entraînement */
+ var tp=q('#training .tpar');if(tp&&ls('cg-senscal')!=='1'&&!q('.sensnote')){var n=H('<div class="sensnote"><div class="si"><b>Règle ta sensibilité</b><small>Pour t\'entraîner avec le même geste que dans Overwatch 2, entre ta sens et ton DPI dans Réglages.</small></div><button class="btn go" type="button"><span>Régler</span></button></div>');n.querySelector('button').addEventListener('click',function(){window.cgOpenDr&&cgOpenDr('dr-set');setTimeout(function(){var b=q('.setabs [data-p=s]');b&&b.click()},120)});tp.parentNode.insertBefore(n,tp)}
+})();
+
 
 
 
