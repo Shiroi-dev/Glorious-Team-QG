@@ -1094,6 +1094,7 @@ html.hc{--mut:#d3def5;--line:#41588f}html.hc .sub,html.hc small{color:#dbe6ff}
 .rklg{margin:0 0 12px;border:1px solid #243558;border-radius:12px;background:rgba(12,22,48,.6);padding:2px 14px}.rklg summary{cursor:pointer;padding:10px 0;font:800 14px 'Roboto Condensed',Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--or)}.rkb{padding:0 0 10px;font-size:14px;line-height:1.5;color:#c8d6f2}.rkb ul{margin:8px 0 0;padding-left:18px}.rkb li{margin:3px 0}.rkb b{display:inline}.rkb .rS{color:#ffd27a}.rkb .rA{color:#4be3a0}.rkb .rB{color:#6fb4ff}.rkb .rC{color:#ff9a9a}
 .tlw{margin-top:10px}.tlg{display:block;width:100%;max-width:600px;height:auto;border:1px solid #243558;border-radius:8px}.dh{display:block;flex:0 0 100%;margin:2px 0 8px;font-size:12.5px;color:var(--mut)}
 .recg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:10px}.rc{border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:10px 12px;background:rgba(255,255,255,.03)}.rc.empty{opacity:.55}.rc .rh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700}.rc .rt{font-size:13px;color:#c9d6ee;margin:6px 0}.rc .rt em{font-style:normal;color:var(--or);font-weight:700}.rc .rt small,.rc .rn{color:var(--mut);font-size:12px}.rc .rd{display:flex;gap:8px;margin:4px 0}.rc .rd span{display:flex;align-items:center;gap:4px}.rc .rd small{color:var(--mut);font-size:11px}.rc .hr{font-style:normal;font-weight:900;font-family:'Roboto Condensed',Arial,sans-serif;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#101010;background:#9fb0d0}.rc .hr.rS{background:#ffd27a}.rc .hr.rA{background:#f99e1a}.rc .hr.rB{background:#3aa8ff}.rc .rd .hr{width:20px;height:20px;font-size:12px}.rc .rd{align-items:center}.rc .rd span{flex-direction:row}
+.gm>.gdesc{color:#fff!important;font-size:15px;line-height:1.5}.dh{color:#fff!important;font-size:13.5px!important}.recl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:8px 0 0;padding:8px 10px;border:1px solid rgba(255,210,122,.35);border-radius:8px;background:rgba(255,210,122,.06);font-size:13px;color:#fff}.recl .rl{text-transform:uppercase;letter-spacing:.1em;font-size:11.5px;color:#ffd27a;font-weight:700}.recl .rv em{font-style:normal;color:var(--or);font-weight:700}.recl .rn{color:var(--mut);font-size:12px}.recl .rb{display:inline-flex;gap:8px;margin-left:auto}.recl .rb span{display:inline-flex;align-items:center;gap:4px}.recl .rb small{color:var(--mut);font-size:11px}.recl .hr{font-style:normal;font-weight:900;font-family:'Roboto Condensed',Arial,sans-serif;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#101010;background:#9fb0d0;font-size:13px}.recl .rb .hr{width:19px;height:19px;font-size:11px}.recl .hr.rS{background:#ffd27a}.recl .hr.rA{background:#f99e1a}.recl .hr.rB{background:#3aa8ff}
 </style>
 <div id="flash"></div><div id="lvlup" aria-live="polite"></div><div id="rev"><div class="rays"></div><div class="halo"></div><div class="rcard"><em></em><div class="stars"></div><b></b><small></small><i></i><button class="btn" type="button"><span>Continuer</span></button></div></div>
 <section class="blk" id="training">
@@ -5904,6 +5905,44 @@ window.cgNotify=function(title,lines,col){var c=document.getElementById('ntfs');
   bx.innerHTML=h+'</div>'}
  render();setTimeout(render,1500);
 })();
+
+/* textes simples en blanc, difficultés expliquées, record sous chaque entraînement */
+(function(){
+ var TX={'g-flick':'Des cibles apparaissent une par une pendant 20 secondes. Clique chacune le plus vite possible, le plus près du centre. Un clic dans le vide compte comme une erreur.',
+  'g-kick':'10 cibles. Clique le point du centre pour t\'armer : une cible apparaît loin. Fais un seul geste rapide jusqu\'à elle, sans corriger.',
+  'g-track':'Pendant 15 secondes, garde ton curseur sur la cible qui bouge. Plus tu restes dessus, meilleur est ton score. En mode Rétrécissant, elle rétrécit tant que tu la suis.',
+  'g-multi':'20 secondes. Couleurs : tire seulement les cibles de la couleur demandée en haut, la règle change. Ordre : clique les cibles numérotées de 1 à la dernière. Chaque erreur coûte 1 seconde.',
+  'g-proj':'12 tirs sur une cible qui bouge comme un vrai joueur. Il faut viser devant elle, parce que le projectile met du temps à arriver.',
+  'g-reac':'Attends que le cadre devienne vert, puis clique le plus vite possible. Ton temps de réaction est mesuré en millisecondes. Cliquer trop tôt est une faute.',
+  'g-rs':'5 situations de jeu s\'affichent. Choisis le bon call avant la fin du temps.',
+  'g-sm':'Le jeu joue une suite de calls, tu la répètes dans le même ordre. Elle s\'allonge à chaque réussite.',
+  'g-voc':'Un call s\'affiche (par exemple « Peel »). Tu choisis ce qu\'il veut dire. 5 questions pour apprendre le vocabulaire.',
+  'g-quiz':'Une situation de scrim s\'affiche : coche toutes les bonnes réponses. 5 questions.',
+  'g-draft':'On te tire une carte et un style adverse : coche les styles de jeu qui conviennent.'};
+ Object.keys(TX).forEach(function(id){var g=document.getElementById(id),p=g&&g.querySelector(':scope>.gdesc');if(p)p.textContent=TX[id]});
+ var DD={k:['Cible proche et grosse : geste court.','Cible plus loin et plus petite.','Cible très loin et petite : geste ample et précis.'],
+  p:['Cible grosse et lente. Tu vois sa direction et un trait qui montre où viser.','Cible plus petite et plus rapide. Tu vois sa direction, plus le trait.','Cible petite, très rapide, arrêts brusques. Aucune aide à l\'écran.'],
+  rs:['8 secondes pour répondre à chaque situation.','5 secondes par situation.','2,5 secondes par situation : tu dois décider vite.'],
+  sm:['Séquence jouée lentement.','Séquence à vitesse normale.','Séquence rapide : il faut mémoriser d\'un coup.'],
+  f:['Grosses cibles, sans limite de temps.','Cibles moyennes qui disparaissent après 1,7 s.','Petites cibles qui disparaissent après 1 s.'],
+  t:['Grosse cible lente, trajectoire calme.','Cible moyenne, virages rapides, petits arrêts.','Petite cible très rapide, demi-tours et arrêts brusques.'],
+  m:['5 cibles, immobiles.','8 cibles qui bougent doucement.','11 petites cibles rapides.']};
+ Object.keys(DD).forEach(function(k){var box=document.querySelector('[data-diff='+k+']');if(!box)return;var h=box.querySelector('.dh');if(!h){h=document.createElement('small');h.className='dh';box.appendChild(h)}function s(){var p=box.querySelector('.chip[aria-pressed="true"]');h.textContent=p?DD[k][+p.dataset.d]:''}if(!box.dataset.dhb){box.dataset.dhb=1;box.addEventListener('click',function(){setTimeout(s,0)})}s()});
+ /* record + historique sous chaque entraînement */
+ var KEY='cg-rec',CK='cg-cnt',DN=['Facile','Normal','Difficile'],MAPG={fres:'f',kres:'k',tres:'t',mres:'m',pres:'p',rsres:'rs',smres:'sm'},RES=['fres','kres','tres','mres','pres','rres','rsres','smres','qres','vres','dres'];
+ function ld(k){try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(e){return {}}}
+ function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+ function draw(){var rec=ld(KEY),cn=ld(CK);RES.forEach(function(id){var el=document.getElementById(id);if(!el)return;var d=el.nextElementSibling;while(d&&!(d.classList&&d.classList.contains('recl'))){if(d.classList&&d.classList.contains('hist')){d=d.nextElementSibling;continue}d=null}
+   if(!d){d=document.createElement('div');d.className='recl';var hs=el.parentNode.querySelector('.hist');(hs||el).after(d)}
+   var e=rec[id],b=e&&e.best,k=MAPG[id],h='<span class="rl">Record</span>';
+   if(!b)h+='<span class="rv">pas encore joué</span>';
+   else{h+='<i class="hr r'+b.r+'">'+b.r+'</i><span class="rv">'+(b.d>=0?'<em>'+DN[b.d]+'</em> · ':'')+esc(b.t)+'</span><span class="rn">'+(cn[id]||0)+' partie'+((cn[id]||0)>1?'s':'')+'</span>';
+    if(k){h+='<span class="rb">';for(var q=0;q<3;q++){var x=e.byD&&e.byD[q];h+='<span title="'+DN[q]+'"><small>'+DN[q].charAt(0)+'</small><i class="hr r'+(x?x.r:'')+'">'+(x?x.r:'–')+'</i></span>'}h+='</span>'}}
+   d.innerHTML=h})}
+ var o=window.cgHist;if(o)window.cgHist=function(){var r=o.apply(this,arguments);setTimeout(draw,420);return r};
+ draw();setTimeout(draw,1200);
+})();
+
 
 
 
