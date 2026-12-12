@@ -1093,6 +1093,7 @@ html.tree{--or:#e8c15a;--bl:#3fbf7a;--poke:#e35a5a}html.tree body{background-ima
 html.hc{--mut:#d3def5;--line:#41588f}html.hc .sub,html.hc small{color:#dbe6ff}
 .rklg{margin:0 0 12px;border:1px solid #243558;border-radius:12px;background:rgba(12,22,48,.6);padding:2px 14px}.rklg summary{cursor:pointer;padding:10px 0;font:800 14px 'Roboto Condensed',Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--or)}.rkb{padding:0 0 10px;font-size:14px;line-height:1.5;color:#c8d6f2}.rkb ul{margin:8px 0 0;padding-left:18px}.rkb li{margin:3px 0}.rkb b{display:inline}.rkb .rS{color:#ffd27a}.rkb .rA{color:#4be3a0}.rkb .rB{color:#6fb4ff}.rkb .rC{color:#ff9a9a}
 .tlw{margin-top:10px}.tlg{display:block;width:100%;max-width:600px;height:auto;border:1px solid #243558;border-radius:8px}.dh{display:block;flex:0 0 100%;margin:2px 0 8px;font-size:12.5px;color:var(--mut)}
+.recg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:10px}.rc{border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:10px 12px;background:rgba(255,255,255,.03)}.rc.empty{opacity:.55}.rc .rh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700}.rc .rt{font-size:13px;color:#c9d6ee;margin:6px 0}.rc .rt em{font-style:normal;color:var(--or);font-weight:700}.rc .rt small,.rc .rn{color:var(--mut);font-size:12px}.rc .rd{display:flex;gap:8px;margin:4px 0}.rc .rd span{display:flex;align-items:center;gap:4px}.rc .rd small{color:var(--mut);font-size:11px}.rc .hr{font-style:normal;font-weight:900;font-family:'Roboto Condensed',Arial,sans-serif;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#101010;background:#9fb0d0}.rc .hr.rS{background:#ffd27a}.rc .hr.rA{background:#f99e1a}.rc .hr.rB{background:#3aa8ff}.rc .rd .hr{width:20px;height:20px;font-size:12px}.rc .rd{align-items:center}.rc .rd span{flex-direction:row}
 </style>
 <div id="flash"></div><div id="lvlup" aria-live="polite"></div><div id="rev"><div class="rays"></div><div class="halo"></div><div class="rcard"><em></em><div class="stars"></div><b></b><small></small><i></i><button class="btn" type="button"><span>Continuer</span></button></div></div>
 <section class="blk" id="training">
@@ -5875,6 +5876,35 @@ window.cgNotify=function(title,lines,col){var c=document.getElementById('ntfs');
  var DD={f:['Grosses cibles, sans limite de temps.','Cibles moyennes qui disparaissent après 1,7 s.','Petites cibles qui disparaissent après 1 s.'],t:['Grosse cible lente, trajectoire calme.','Cible moyenne, virages rapides, petits arrêts.','Petite cible très rapide, demi-tours et arrêts brusques.'],m:['Peu de cibles, immobiles.','Plus de cibles, qui bougent.','Beaucoup de petites cibles rapides.']};
  Object.keys(DD).forEach(function(k){var box=document.querySelector('[data-diff='+k+']');if(!box||box.querySelector('.dh'))return;var h=document.createElement('small');h.className='dh';box.appendChild(h);function s(){var p=box.querySelector('.chip[aria-pressed="true"]');h.textContent=p?DD[k][+p.dataset.d]:''}box.addEventListener('click',function(){setTimeout(s,0)});s()})
 })();
+
+/* records de tous les temps */
+(function(){
+ var KEY='cg-rec',CK='cg-cnt',MAP={fres:'f',kres:'k',tres:'t',mres:'m',pres:'p',rsres:'rs',smres:'sm'},DN=['Facile','Normal','Difficile'],
+  NAMES=[['fres','Aim normal'],['kres','Aim flick'],['tres','Tracking'],['mres','Concentration'],['pres','Projectiles'],['rres','Réflexes'],['rsres','Réflexe situationnel'],['smres','Mémoire (Simon)'],['qres','Quiz situationnel'],['vres','Quiz des calls'],['dres','Draft']],V={S:4,A:3,B:2,C:1};
+ function ld(k){try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(e){return {}}}
+ function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+ function clean(t){return String(t||'').replace(/\s*Rang [SAB] dès[^.]*\.?/,'').replace(/\s*\(toi\s*:[^)]*\)/,'').replace(/\s+/g,' ').trim()}
+ function num(t){var m=/(\d+(?:[.,]\d+)?)/.exec(t||'');return m?parseFloat(m[1].replace(',','.')):0}
+ function better(id,a,b){if(!b)return true;if(a.p!==b.p)return a.p>b.p;if(V[a.r]!==V[b.r])return V[a.r]>V[b.r];var x=num(a.t),y=num(b.t);return id==='rres'?(x>0&&(y<=0||x<y)):x>y}
+ /* amorçage depuis l'historique existant (10 dernières parties) */
+ (function(){var rec=ld(KEY),h=ld('cg-hist'),ch=false;Object.keys(h).forEach(function(id){if(rec[id])return;var b=null;(h[id]||[]).forEach(function(x){var c={r:x.r,t:clean(x.t),d:-1,p:(V[x.r]||1)*5,ts:0};if(better(id,c,b))b=c});if(b){rec[id]={best:b,byD:{}};ch=true}});if(ch)sv(KEY,rec)})();
+ var o=window.cgHist;if(!o)return;
+ window.cgHist=function(el,rank,txt,xp){var r=o.apply(this,arguments);try{if(el&&el.id){var id=el.id,key=MAP[id],chip=key&&document.querySelector('[data-diff='+key+'] .chip[aria-pressed="true"]'),d=chip?+chip.dataset.d:-1,rec=ld(KEY),cn=ld(CK),e=rec[id]||{best:null,byD:{}},nw={r:rank,t:clean(txt),d:d,p:+xp||0,ts:Date.now()},was=e.best;cn[id]=(cn[id]||0)+1;sv(CK,cn);
+   if(d>=0){var od=e.byD[d];if(better(id,nw,od))e.byD[d]=nw}
+   if(better(id,nw,e.best)){e.best=nw;if(was&&(was.p!==nw.p||V[was.r]!==V[nw.r])){var nm=(NAMES.filter(function(n){return n[0]===id})[0]||[0,'Entraînement'])[1];setTimeout(function(){window.toast&&toast('Nouveau record : '+nm+', rang '+rank+(d>=0?' ('+DN[d]+')':'')+' !');window.blip&&(blip(1320),setTimeout(function(){blip(1760)},110))},900)}}
+   rec[id]=e;sv(KEY,rec);setTimeout(render,260)}}catch(err){}return r};
+ function dstr(ts){if(!ts)return '';var d=new Date(ts);return d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}
+ function render(){var tr=document.getElementById('training');if(!tr)return;var bx=tr.querySelector('.bestbox');if(!bx)return;var rec=ld(KEY),cn=ld(CK),h='<b class="cond">Mes records de tous les temps</b><div class="recg">';
+  NAMES.forEach(function(n){var e=rec[n[0]],b=e&&e.best,k=MAP[n[0]];h+='<div class="rc'+(b?'':' empty')+'"><div class="rh"><span>'+n[1]+'</span><i class="hr r'+(b?b.r:'')+'">'+(b?b.r:'–')+'</i></div>';
+   if(b){h+='<div class="rt">'+(b.d>=0?'<em>'+DN[b.d]+'</em> · ':'')+b.t.replace(/</g,'&lt;')+(b.ts?'<small> '+dstr(b.ts)+'</small>':'')+'</div>';
+    if(k){h+='<div class="rd">';for(var d=0;d<3;d++){var x=e.byD&&e.byD[d];h+='<span title="'+DN[d]+(x?' : '+x.r+' ('+x.t.replace(/"/g,'')+')':' : pas encore joué')+'"><small>'+DN[d].charAt(0)+'</small><i class="hr r'+(x?x.r:'')+'">'+(x?x.r:'–')+'</i></span>'}h+='</div>'}
+    h+='<div class="rn">'+(cn[n[0]]||0)+' partie'+((cn[n[0]]||0)>1?'s':'')+' au total</div>'}
+   else h+='<div class="rt">Pas encore joué.</div>';
+   h+='</div>'});
+  bx.innerHTML=h+'</div>'}
+ render();setTimeout(render,1500);
+})();
+
 
 
 
