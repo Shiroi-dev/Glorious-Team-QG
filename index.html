@@ -1069,7 +1069,7 @@ html.tree{--or:#e8c15a;--bl:#3fbf7a;--poke:#e35a5a}html.tree body{background-ima
 #streak{padding:2px 8px;font:700 12px 'Roboto Condensed',Arial,sans-serif;letter-spacing:.04em;color:#ffb35a;text-align:center}
 .recap{margin:12px 0 4px;text-align:center}.recap b{font:700 12px 'Roboto Condensed',Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--or)}.rcl{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0}.rcl span{display:inline-flex;align-items:center;gap:6px;font-size:13px}.recap p{margin:4px 0;font-size:13px}.strk{color:#ffb35a;font-weight:700}
 .bestbox .bi{position:relative}.spk{display:block;margin-top:3px;opacity:.9}
-#quickb{margin-top:8px;width:100%}
+.tpar .chainw{display:flex;flex-direction:column;gap:10px}.tpar .chainw .btn{height:auto!important}
 </style>
 <div id="flash"></div><div id="lvlup" aria-live="polite"></div><div id="rev"><div class="rays"></div><div class="halo"></div><div class="rcard"><em></em><div class="stars"></div><b></b><small></small><i></i><button class="btn" type="button"><span>Continuer</span></button></div></div>
 <section class="blk" id="training">
@@ -5219,7 +5219,7 @@ window.cgCoach=function(g,s){var bad=[],good=[];
   bar.querySelector('button').onclick=function(){['fgo','tgo','mgo','pgo','rsgo','smgo','kgo'].forEach(function(g){window.dispatchEvent(new CustomEvent('cg-stop-'+g))});close()};
   var c=document.getElementById(STEPS[i].card);if(c)c.scrollIntoView({block:'center',behavior:document.documentElement.classList.contains('rm')?'auto':'smooth'});
   setTimeout(function(){if(cur===i&&act===S)STEPS[i].go()},700)}
- var cw0=document.querySelector('.chainw');if(cw0&&!document.getElementById('quickb')){var qb0=document.createElement('button');qb0.className='btn ghost';qb0.id='quickb';qb0.type='button';qb0.innerHTML='<span>Échauffement express (environ 30 s)</span>';cw0.appendChild(qb0);qb0.addEventListener('click',function(){window.dispatchEvent(new CustomEvent('cg-stop'));act=SES.quick;act.rk=[];step(0)})}
+ var cw0=document.querySelector('.chainw');if(cw0&&!document.getElementById('quickb')){var qb0=document.createElement('button');qb0.className='btn go pkb pk-c';qb0.id='quickb';qb0.type='button';qb0.innerHTML='<span class="pk-i">⏱</span><span class="pk-t"><b>Échauffement express</b><small>Flick et tracking, juste avant une partie</small></span><span class="pk-p">30 s</span>';cw0.appendChild(qb0);qb0.addEventListener('click',function(){window.dispatchEvent(new CustomEvent('cg-stop'));act=SES.quick;act.rk=[];step(0)})}
  Object.keys(SES).forEach(function(k){var S=SES[k],b=S.btn&&document.getElementById(S.btn);if(!b)return;b.addEventListener('click',function(){window.dispatchEvent(new CustomEvent('cg-stop'));act=S;S.rk=[];step(0)})});
  window.addEventListener('cg-stop',function(){close()});
  var o3=window.cgHist;window.cgHist=function(el,rank,txt,xp){o3.apply(this,arguments);if(cur>=0&&act&&el&&el.id===act.steps[cur].res){var c=cur,S=act;S.rk=S.rk||[];S.rk[c]=rank;setTimeout(function(){if(cur===c&&act===S)step(c+1)},3400)}};
