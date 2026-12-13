@@ -4588,12 +4588,12 @@ function bull(c,x,y,r,col){c.save();c.shadowColor=col;c.shadowBlur=10;c.beginPat
  function rnext(){st='wait';rb.className='arena reac';rb.textContent=RW[Math.floor(Math.random()*RW.length)];tm=setTimeout(function(){st='go';rb.className='arena reac go';rb.textContent='TRINQUE !';t0=performance.now();requestAnimationFrame(function(ts){if(st==='go'&&ts>t0)t0=ts})},1000+Math.random()*2200)}
  function rclick(e){
   if(st==='idle'){rr.textContent='';rnext();return}
-  if(st==='wait'){clearTimeout(tm);rb.className='arena reac bad';rb.innerHTML='Trop tôt !<small>Tu as bu avant le toast. Clique pour resservir.</small>';st='early';blip(200);return}
+  if(st==='wait'){clearTimeout(tm);rb.className='arena reac bad';rb.innerHTML='<span>Trop tôt !<small>Tu as bu avant le toast. Clique pour resservir.</small></span>';st='early';blip(200);return}
   if(st==='early'){rr.textContent='';rnext();return}
   if(st==='go'){var d=Math.round(performance.now()-t0);window._rbest=Math.min(window._rbest||9999,d);
    if(e&&e.clientX!==undefined)burst(e.clientX,e.clientY,d<RTH.reac[1]?26:10,COL,4);blip(d<RTH.reac[1]?1000:700);
    var rk=d<RTH.reac[0]?'S':d<RTH.reac[1]?'A':d<RTH.reac[2]?'B':'C',nb=d===window._rbest&&window._rn>0;window._rn=(window._rn||0)+1;
-   rb.className='arena reac';var rj=RJ.filter(function(x){return d<x[0]})[0][1];rb.innerHTML=d+' ms<small>'+rj+' Clique pour resservir.</small>';st='idle';
+   rb.className='arena reac';var rj=RJ.filter(function(x){return d<x[0]})[0][1];rb.innerHTML='<span>'+d+' ms<small>'+rj+' Clique pour resservir.</small></span>';st='idle';
    window._coach=cgCoach('reac',{m:d,b:window._rbest,w:d});
    finish(rr,rk,BASE[rk],d+' ms'+(nb?' : nouveau meilleur de la session !':' (meilleur de la session : '+window._rbest+' ms).')+(rk==='S'?' Rang S : niveau pro.':' Rang '+(rk==='A'?'S sous '+RTH.reac[0]:rk==='B'?'A sous '+RTH.reac[1]:'B sous '+RTH.reac[2])+' ms.'));
    return}
