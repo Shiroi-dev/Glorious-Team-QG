@@ -1313,6 +1313,23 @@ h1 em,.hero h1 span{text-shadow:0 0 14px rgba(249,158,26,.8)}
 @keyframes rkin{0%{transform:scale(2.8) rotate(-10deg);opacity:0;filter:blur(7px)}55%{opacity:1}100%{transform:none;filter:none}}
 @keyframes rkr{from{transform:scale(.4) rotate(45deg);opacity:.95}to{transform:scale(2.6) rotate(45deg);opacity:0}}
 html.fm .rank,html.fm .rank::after{animation:none!important}
+
+/* ===== rangs de progression : écussons lumineux, lignes en verre ===== */
+.shd{overflow:visible}
+.shd.t5,.shd.t6,.shd.t7{animation:rkp 2.2s ease-in-out infinite}
+.pgrow{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 50%),#0c1630!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 6px rgba(0,0,0,.4);border-radius:4px!important}
+.pgrow.on{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 16px var(--rc),0 0 30px color-mix(in srgb,var(--rc) 50%,transparent)!important}
+.pgrow b{text-shadow:0 0 8px var(--rc)}
+.pgrow.ok b{color:#fff}
+.pgrow:not(.ok):not(.on){opacity:.55}
+.pgcur b{text-shadow:0 0 12px currentColor}
+.pgsh.lvn{border-radius:0!important;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);border:0!important;background:linear-gradient(180deg,#46c0ff,#14244a)!important;box-shadow:none;text-shadow:0 0 10px #fff,0 0 18px #37b8ff;filter:drop-shadow(0 0 10px #37b8ff)}
+.pgbar{height:12px;border-radius:7px;background:linear-gradient(180deg,#02060f,#0b1a36);box-shadow:inset 0 2px 4px #000,0 0 0 1px rgba(55,184,255,.45);overflow:hidden;margin:6px 0}
+.pgbar i{display:block;height:100%;border-radius:7px;background-image:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,.1) 48%,rgba(0,0,0,.2) 52%);box-shadow:0 0 10px currentColor}
+
+/* tuiles de badges / objets en verre lumineux */
+.bi{border-radius:4px!important;border-color:rgba(55,184,255,.3)!important;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 55%),#0c1630!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 6px rgba(0,0,0,.4)}
+.bi:not(:has(span:first-child:is(.q))) {transition:box-shadow .2s}
 </style>
 <div id="flash"></div><div id="lvlup" aria-live="polite"></div><div id="rev"><div class="rays"></div><div class="halo"></div><div class="rcard"><em></em><div class="stars"></div><b></b><small></small><i></i><button class="btn" type="button"><span>Continuer</span></button></div></div>
 <section class="blk" id="training">
@@ -6050,7 +6067,7 @@ window.cgPopChest=function(t){if(window._bulk)return;var a=document.getElementBy
  function cost(i){return 100+i*30}
  function emb(c){return '<svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="'+c+'" fill-opacity=".3" stroke="'+c+'" stroke-width="2"/></svg>'}
  function calc(xp){var s=0,c=xp;while(s<39&&c>=cost(s)){c-=cost(s);s++}var cap=s===39&&c>=cost(39);return{s:s,r:Math.floor(s/5),d:5-(s%5),p:cap?100:Math.floor(c/cost(s)*100)}}
- function shield(c,d,sz){return '<svg viewBox="0 0 100 116" width="'+sz+'" height="'+(sz*1.16)+'" aria-hidden="true"><defs><linearGradient id="rg'+sz+c.slice(1)+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c+'"/><stop offset="1" stop-color="#0a1020"/></linearGradient></defs><path d="M50 4l42 15v36c0 27-18 46-42 57C26 101 8 82 8 55V19z" fill="url(#rg'+sz+c.slice(1)+')" stroke="'+c+'" stroke-width="5"/><path d="M50 14l32 11v30c0 21-14 36-32 45-18-9-32-24-32-45V25z" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/><text x="50" y="72" text-anchor="middle" font-family="Roboto Condensed,Arial,sans-serif" font-weight="900" font-size="46" fill="#fff">'+d+'</text></svg>'}
+ function shield(c,d,sz){var T=['#c07a3c','#c3ccdc','#f2c14e','#7fd6e8','#6aa8ff','#c58bff','#ff9b4a','#ff4f6a'].indexOf(c);if(T<0)T=0;var id='rg'+sz+c.slice(1)+T,g=2+T*1.6;return '<svg class="shd t'+T+'" viewBox="0 0 100 116" width="'+sz+'" height="'+(sz*1.16)+'" aria-hidden="true" style="filter:drop-shadow(0 0 '+(g|0)+'px '+c+') drop-shadow(0 0 '+((g*2.2)|0)+'px '+c+'88)"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c+'"/><stop offset=".55" stop-color="'+c+'" stop-opacity=".45"/><stop offset="1" stop-color="#0a1020"/></linearGradient><linearGradient id="'+id+'g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>'+(T>=5?'<path d="M30 10L38 -2 50 8 62 -2 70 10" fill="none" stroke="'+c+'" stroke-width="4" stroke-linejoin="round"/>':'')+(T>=2?'<path d="M8 40L-2 56 8 72M92 40L102 56 92 72" fill="none" stroke="'+c+'" stroke-width="'+(T>=4?4:3)+'" stroke-linecap="round" stroke-linejoin="round"/>':'')+'<path d="M50 4l42 15v36c0 27-18 46-42 57C26 101 8 82 8 55V19z" fill="url(#'+id+')" stroke="'+c+'" stroke-width="5" stroke-linejoin="round"/><path d="M50 4l42 15v20C70 44 30 44 8 39V19z" fill="url(#'+id+'g)"/><path d="M50 14l32 11v30c0 21-14 36-32 45-18-9-32-24-32-45V25z" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M50 30l22 26-22 26-22-26z" fill="rgba(5,12,30,.55)" stroke="#fff" stroke-opacity=".7" stroke-width="2"/><text x="50" y="68" text-anchor="middle" font-family="Roboto Condensed,Arial,sans-serif" font-weight="900" font-style="italic" font-size="'+(String(d).length>1?30:40)+'" fill="#fff" style="filter:drop-shadow(0 0 4px '+c+')">'+d+'</text></svg>'}
  var RQ=[],RB=false;
  function rkFx(o){if(window.cgSkipFx&&cgSkipFx()){cgNotify(o.label,[{t:o.name,c:o.nc},{t:o.sub}],o.nc);return}
   if(RB){RQ.push(o);return}RB=true;
