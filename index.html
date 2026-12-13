@@ -1206,13 +1206,13 @@ h3.cond::before{content:none}
 #rbox.reac.go{background:#06101f;box-shadow:inset 0 0 70px rgba(255,77,77,.7),0 0 26px rgba(255,77,77,.6)!important}
 #rbox.reac.go .rt{color:#fff;text-shadow:0 0 14px #ff4d4d,0 0 3px #fff;font-size:clamp(30px,6vw,56px)}
 #rbox.reac.bad{background:#1b0a10}
-.glw .ddr{transform:translate(200px,170px);transform-box:view-box;filter:drop-shadow(0 0 6px #37b8ff)}
+.glw .ddr{transform:translate(200px,140px);transform-box:view-box;filter:drop-shadow(0 0 6px #37b8ff)}
 .glw .ddm{opacity:0;transform-box:fill-box;transform-origin:50% 50%;filter:drop-shadow(0 0 6px #ff4d4d)}
 .glw.shake .ddm{animation:ddm .3s forwards}
 .glw.shake .m1{animation-delay:.35s}.glw.shake .m2{animation-delay:.9s}.glw.shake .m3{animation-delay:1.5s}
 .glw.shake .ddr{animation:ddr 2.4s ease-in-out infinite}
 .glw.ready .ddm{opacity:1;animation:ddp .35s ease-in-out infinite alternate}
-.glw.ready .ddr{transform:translate(200px,150px) scale(1.25);filter:drop-shadow(0 0 10px #ff4d4d)}
+.glw.ready .ddr{transform:translate(200px,140px);filter:drop-shadow(0 0 10px #ff4d4d)}
 .glw.ready .ddr circle:first-child{stroke:#ff4d4d}
 .glw.open .ddt{animation:ddk .55s .05s ease-in forwards;transform-box:fill-box;transform-origin:50% 100%}
 .glw.open .ddm{opacity:0}.glw.open .ddr{filter:drop-shadow(0 0 14px #fff)}
@@ -1233,7 +1233,7 @@ html.fm .glw *{animation:none!important}
 .glw.shake .ddr{animation:none}
 .glw.shake .ddm{animation:ddm2 .25s forwards}
 .glw.ready .ddm{animation:none;opacity:1}
-.glw.ready .ddr{transform:translate(200px,170px);filter:drop-shadow(0 0 8px #fff)}
+.glw.ready .ddr{transform:translate(200px,140px);filter:drop-shadow(0 0 8px #fff)}
 .glw.ready .ddr circle:first-child{stroke:#fff}
 @keyframes ddm2{from{opacity:0}to{opacity:1}}
 
@@ -1364,6 +1364,32 @@ input[type=checkbox]{accent-color:#37b8ff}
 ::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#1f86ea,#6fd0ff);border-radius:6px;box-shadow:0 0 8px #37b8ff}
 .cgn,#cgnotes>*,.toast{border-radius:4px;box-shadow:0 0 18px rgba(55,184,255,.5),inset 0 1px 0 rgba(255,255,255,.3)}
 .xpfly{border-radius:4px!important;border:1px solid #bfeaff!important}
+
+/* Mort en un éclair v3 : fond hexagonal pulsant, contours verts au signal */
+.glw .hxs{stroke:rgba(55,184,255,.22)}.glw .hxl{stroke:rgba(55,184,255,.3)}
+.glw .mn{stroke:#37b8ff;stroke-width:2.5;fill:none;filter:drop-shadow(0 0 4px #37b8ff)}
+.glw .brt{stroke:#37b8ff;filter:drop-shadow(0 0 5px #37b8ff)}
+.glw .frm{stroke:rgba(55,184,255,.7);filter:drop-shadow(0 0 6px #37b8ff)}
+.glw .pls{opacity:.12;transform-box:fill-box;transform-origin:50% 50%}
+.glw.shake .pls{animation:plsA 1.3s ease-in-out infinite}
+@keyframes plsA{0%,100%{opacity:.08;transform:scale(.85)}50%{opacity:.4;transform:scale(1.12)}}
+.glw.shake .hxs{animation:hxA 1.3s ease-in-out infinite}
+@keyframes hxA{0%,100%{stroke:rgba(55,184,255,.18)}50%{stroke:rgba(110,210,255,.6)}}
+.glw.ready .hxs,.glw.ready .hxl{stroke:rgba(61,255,138,.65)}
+.glw.ready .mn,.glw.ready .brt,.glw.ready .frm{stroke:#3dff8a;filter:drop-shadow(0 0 8px #3dff8a)}
+.glw.ready .pls{fill:#3dff8a;opacity:.3}
+.glw.ready .ddg{opacity:0!important}
+#rbox.reac.go{background:#06101f!important;box-shadow:inset 0 0 50px rgba(61,255,138,.55),0 0 28px rgba(61,255,138,.7)!important;border-color:#3dff8a!important}
+#rbox.reac.go .rt{text-shadow:0 0 14px #3dff8a,0 0 3px #063a1c}
+/* fond hexagonal pour les exercices non-canvas */
+#qbox,#vbox,#g-sm .smp,#g-rs .rs,#g-draft .dr,.hexbg{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='35' height='60'><path d='M0 10L17.3 0L34.6 10M0 10V30M34.6 10V30M0 30L17.3 40L34.6 30M17.3 40V60' fill='none' stroke='%2337b8ff' stroke-opacity='.13'/></svg>"),radial-gradient(ellipse at 50% 0,rgba(55,184,255,.12),rgba(0,0,0,0) 70%);border-radius:10px}
+/* cadre HUD arrondi, moins plat */
+.hud .xp{border-radius:18px!important;border:1.5px solid rgba(120,210,255,.6)!important;background:linear-gradient(180deg,rgba(255,255,255,.16) 0,rgba(55,184,255,.1) 18%,rgba(8,20,46,.82) 60%,rgba(4,10,24,.9))!important;box-shadow:0 0 22px rgba(55,184,255,.3),0 6px 16px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -10px 18px rgba(0,0,0,.35)!important;padding-left:10px!important;padding-right:12px!important;overflow:visible}
+.hud .xp::before{left:50%!important;top:-1px!important;width:46%!important;height:2px!important;margin-left:-23%;border:0!important;border-radius:2px;background:linear-gradient(90deg,transparent,#ffb23f,transparent);filter:drop-shadow(0 0 5px #f99e1a)}
+.hud .xp::after{left:50%!important;right:auto!important;bottom:-1px!important;width:30%!important;height:2px!important;margin-left:-15%;border:0!important;border-radius:2px;background:linear-gradient(90deg,transparent,#6fd0ff,transparent)}
+.hud .xp .lvg{left:10px}
+.hud .xp .bar{border-radius:99px!important}
+.hud .xp .xpf #rk{border-radius:99px}
 </style>
 <div id="flash"></div><div id="lvlup" aria-live="polite"></div><div id="rev"><div class="rays"></div><div class="halo"></div><div class="rcard"><em></em><div class="stars"></div><b></b><small></small><i></i><button class="btn" type="button"><span>Continuer</span></button></div></div>
 <section class="blk" id="training">
@@ -4841,7 +4867,7 @@ function bullGum(c,x,y,r,on,now,p){p=p||0;var w=1+Math.sin(now/(130-p*60))*(.03+
  };
  /* réflexes */
 
- var rb=$('#rbox'),rr=$('#rres'),st='idle',times=[],tm,t0,pv=0,GL='<svg class="glw idle" viewBox="0 0 400 250" aria-hidden="true"><defs><linearGradient id="ddsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1a3c"/><stop offset=".7" stop-color="#2a3f7a"/><stop offset="1" stop-color="#6d8fe0"/></linearGradient><radialGradient id="ddsn" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff0"/></radialGradient></defs><rect x="0" y="0" width="400" height="250" fill="url(#ddsk)"/><circle cx="200" cy="170" r="70" fill="url(#ddsn)" opacity=".55"/><path d="M0 190 H400 V250 H0Z" fill="#0a1226"/><path d="M0 190 H400" stroke="#8fd3ff" stroke-width="1.5" opacity=".6"/><rect class="ddg" x="0" y="0" width="400" height="250" fill="#19c46a" opacity="0"/><g class="ddt t1"><circle cx="90" cy="150" r="11" fill="#06101f" stroke="#37b8ff" stroke-width="2"/><path d="M72 142 Q90 137 108 142 L99 141 Q90 125 81 141Z" fill="#06101f" stroke="#37b8ff" stroke-width="2"/><path d="M70 190 L76 162 Q90 156 104 162 L110 190Z" fill="#06101f" stroke="#37b8ff" stroke-width="2"/></g><g class="ddt t2"><circle cx="200" cy="140" r="12" fill="#06101f" stroke="#37b8ff" stroke-width="2"/><path d="M182 132 Q200 127 218 132 L209 131 Q200 115 191 131Z" fill="#06101f" stroke="#37b8ff" stroke-width="2"/><path d="M178 190 L185 153 Q200 146 215 153 L222 190Z" fill="#06101f" stroke="#37b8ff" stroke-width="2"/></g><g class="ddt t3"><circle cx="310" cy="150" r="11" fill="#06101f" stroke="#37b8ff" stroke-width="2"/><path d="M292 142 Q310 137 328 142 L319 141 Q310 125 301 141Z" fill="#06101f" stroke="#37b8ff" stroke-width="2"/><path d="M290 190 L296 162 Q310 156 324 162 L330 190Z" fill="#06101f" stroke="#37b8ff" stroke-width="2"/></g><g class="ddm m1"><path d="M90 128 l9 9 -9 9 -9 -9z" fill="none" stroke="#ff4d4d" stroke-width="3"/><path d="M90 133 l4 4 -4 4 -4 -4z" fill="#ff4d4d"/></g><g class="ddm m2"><path d="M200 116 l10 10 -10 10 -10 -10z" fill="none" stroke="#ff4d4d" stroke-width="3"/><path d="M200 121 l5 5 -5 5 -5 -5z" fill="#ff4d4d"/></g><g class="ddm m3"><path d="M310 128 l9 9 -9 9 -9 -9z" fill="none" stroke="#ff4d4d" stroke-width="3"/><path d="M310 133 l4 4 -4 4 -4 -4z" fill="#ff4d4d"/></g><g class="ddr"><circle cx="0" cy="0" r="26" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="0" cy="0" r="17" fill="none" stroke="#37b8ff" stroke-width="2" stroke-dasharray="6 5"/><path d="M-38 0H-12M12 0H38M0 -38V-12M0 12V38" stroke="#fff" stroke-width="2.5"/><path d="M0 -4l4 4 -4 4 -4 -4z" fill="#fff"/></g></svg><span class="rt"></span>';
+ var rb=$('#rbox'),rr=$('#rres'),st='idle',times=[],tm,t0,pv=0,GL='<svg class="glw idle" viewBox="0 0 400 250" aria-hidden="true"><defs><linearGradient id="ddsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1a3c"/><stop offset=".7" stop-color="#2a3f7a"/><stop offset="1" stop-color="#6d8fe0"/></linearGradient><radialGradient id="ddsn" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff0"/></radialGradient><pattern id="hxp" width="34.64" height="60" patternUnits="userSpaceOnUse"><path class="hxs" d="M0 10L17.32 0L34.64 10M0 10V30M34.64 10V30M0 30L17.32 40L34.64 30M17.32 40V60" fill="none" stroke-width="1.2"/></pattern></defs><rect width="400" height="250" fill="url(#ddsk)"/><rect class="hxf" width="400" height="250" fill="url(#hxp)"/><circle class="pls" cx="200" cy="140" r="150" fill="url(#ddsn)"/><g class="ddt t2"><path class="mn" d="M200 186 V168" /><circle class="mn" cx="200" cy="104" r="13" fill="#06101f"/><path class="mn" d="M181 96 Q200 91 219 96 L209 95 Q200 79 191 95Z" fill="#06101f"/><path class="mn" d="M176 168 L183 124 Q200 116 217 124 L224 168Z" fill="#06101f"/><path class="mn" d="M190 168 V178 M210 168 V178" fill="none"/></g><path d="M0 182 H400 V250 H0Z" fill="#0a1226"/><path class="brt" d="M0 182 H400" fill="none" stroke-width="3"/><path d="M0 182 H400 V192 H0Z" fill="#12244a" opacity=".8"/><path class="hxl" d="M0 214 H400 M0 236 H400" stroke-width="1" fill="none"/><g class="ddm m2"><path d="M200 128 l10 10 -10 10 -10 -10z" fill="none" stroke="#ff4d4d" stroke-width="3"/><path d="M200 133 l5 5 -5 5 -5 -5z" fill="#ff4d4d"/></g><rect class="frm" x="3" y="3" width="394" height="244" rx="6" fill="none" stroke-width="3"/><g class="ddr"><circle cx="0" cy="0" r="26" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="0" cy="0" r="17" fill="none" stroke="#37b8ff" stroke-width="2" stroke-dasharray="6 5"/><path d="M-38 0H-12M12 0H38M0 -38V-12M0 12V38" stroke="#fff" stroke-width="2.5"/><path d="M0 -4l4 4 -4 4 -4 -4z" fill="#fff"/></g></svg><span class="rt"></span>';
  rb.innerHTML=GL;var gw=rb.querySelector('.glw'),rt=rb.querySelector('.rt');
  function gset(c,lv,dt){gw.setAttribute('class','glw '+c);gw.style.setProperty('--lv',lv);gw.style.setProperty('--dt',(dt||0)+'ms')}
  function rtx(h){rt.innerHTML=h}
