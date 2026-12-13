@@ -1115,6 +1115,7 @@ html.hc{--mut:#d3def5;--line:#41588f}html.hc .sub,html.hc small{color:#dbe6ff}
 #training .gm .arena{max-width:1000px;margin-left:auto;margin-right:auto}
 #training .gm .optbox,#training .gm .fld:has(>.btn[id$="go"]),#training .gm .res,#training .gm .hist,#training .gm .recl{max-width:1000px;margin-left:auto;margin-right:auto}
 @media(max-width:600px){.zl{margin:20px 0 8px}#training .tgrp .gm{padding:14px!important}#training .tpar,#tmenu{padding:8px!important}}
+.rkb h4{margin:14px 0 6px;font:700 13px 'Roboto Condensed',Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--or)}.rkb h4 small{text-transform:none;letter-spacing:0;color:var(--mut);font-weight:400}.rkt{overflow-x:auto}.rkt table{border-collapse:collapse;width:100%;font-size:13.5px}.rkt th,.rkt td{padding:6px 10px;border-bottom:1px solid #243558;text-align:left;white-space:nowrap}.rkt th{color:#8ea2c8;font-size:11.5px;text-transform:uppercase;letter-spacing:.1em}
 </style>
 <div id="flash"></div><div id="lvlup" aria-live="polite"></div><div id="rev"><div class="rays"></div><div class="halo"></div><div class="rcard"><em></em><div class="stars"></div><b></b><small></small><i></i><button class="btn" type="button"><span>Continuer</span></button></div></div>
 <section class="blk" id="training">
@@ -5141,7 +5142,7 @@ window.cgCoach=function(g,s){var bad=[],good=[];
   L.forEach(function(n){var f=document.createDocumentFragment(),t=n.nodeValue,m,last=0;re.lastIndex=0;while(m=re.exec(t)){f.appendChild(document.createTextNode(t.slice(last,m.index)));var a=document.createElement('span');a.className='tip';a.tabIndex=0;a.textContent=m[0];a.setAttribute('data-tip',TIP[m[0].toLowerCase()]);f.appendChild(a);last=m.index+m[0].length}f.appendChild(document.createTextNode(t.slice(last)));n.parentNode.replaceChild(f,n)});el._w=0}
  ['dsit','dans','dfree'].forEach(function(id){var el=document.getElementById(id);if(!el)return;new MutationObserver(function(){wrapTips(el)}).observe(el,{childList:true,subtree:true,characterData:false})});
  /* aide rangs */
- var tr=document.getElementById('training');if(tr){var f=tr.querySelector('.tgrp');if(f){var d=document.createElement('details');d.className='dfree rankhelp';d.innerHTML='<summary>Comment ça marche ? Rangs et XP</summary><p>Chaque jeu te note de <b>S</b> (excellent) à <b>C</b> (on progresse). Plus la difficulté est haute, plus l\'XP est grosse : le rang S en Difficile rapporte le plus. Chaque point d\'XP te donne aussi une pièce pour le coffre. Le « centrage » mesure à quel point tu touches près du milieu de la cible : plus il est haut, plus ton aim est propre. Raccourci : appuie sur <b>L</b> pour lancer le jeu visible à l\'écran.</p>';f.parentNode.insertBefore(d,f)}
+ var tr=document.getElementById('training');if(tr){var f=tr.querySelector('.tgrp');if(f){var d=document.createElement('details');d.className='dfree rankhelp';d.innerHTML='<summary>Comment ça marche ? Rangs et XP</summary><p>Chaque jeu te note de <b>C</b> (on progresse) à <b>S</b> (excellent), puis <b>SS</b>, <b>SSS</b>, <b>US</b> et <b>GOAT</b> pour les scores hors norme. Plus la difficulté est haute, plus l\'XP est grosse. Le détail des seuils est dans « Rangs, XP et détail des notes », en bas de la page. Chaque point d\'XP te donne aussi une pièce pour le coffre. Le « centrage » mesure à quel point tu touches près du milieu de la cible : plus il est haut, plus ton aim est propre. Raccourcis : <b>Espace</b> ou <b>L</b> lance le jeu visible, les flèches gauche et droite changent d\'exercice, <b>Échap</b> quitte le plein écran.</p>';f.parentNode.insertBefore(d,f)}
   if(window.matchMedia&&matchMedia('(pointer:coarse)').matches){var m=document.createElement('div');m.className='note';m.textContent='Les jeux d\'aim se jouent bien mieux à la souris, sur PC. Sur téléphone, le guide et le dictionnaire restent confortables.';var h=tr.querySelector('.sub');(h||tr.firstElementChild).after(m)}}
  /* réglages du site */
  var sb=document.getElementById('setbox');
@@ -5880,18 +5881,44 @@ window.cgNotify=function(title,lines,col){var c=document.getElementById('ntfs');
  var tp=q('#training .tpar');if(tp&&ls('cg-senscal')!=='1'&&!q('.sensnote')){var n=H('<div class="sensnote"><div class="si"><b>Règle ta sensibilité</b><small>Pour t\'entraîner avec le même geste que dans Overwatch 2, entre ta sens et ton DPI dans Réglages.</small></div><button class="btn go" type="button"><span>Régler</span></button></div>');n.querySelector('button').addEventListener('click',function(){window.cgOpenDr&&cgOpenDr('dr-set');setTimeout(function(){var b=q('.setabs [data-p=s]');b&&b.click()},120)});tp.parentNode.insertBefore(n,tp)}
 })();
 
-/* légende des rangs */
+/* légende des rangs, XP et détails des notes */
 (function(){
- var tp=document.querySelector('#training .tpar'),T=window.cgRTH;if(!tp||!T||document.getElementById('rklg'))return;
+ var tp=document.querySelector('#training .tpar'),T=window.cgRTH,G=window.cgT;if(!tp||!T||!G||document.getElementById('rklg'))return;
  var d=document.createElement('details');d.id='rklg';d.className='rklg';
- d.innerHTML='<summary>Comment sont notés les rangs ?</summary><div class="rkb"><p><b class="rS">S</b> = niveau pro, rare. <b class="rA">A</b> = très bon. <b class="rB">B</b> = correct. <b class="rC">C</b> = à travailler. Un S rapporte environ 15 fois plus d\'XP qu\'un C, multiplié par la difficulté (×1, ×2, ×3,5).</p><ul>'
+ function j(a,f){return a.map(f).join(' / ')}
+ var xp=function(r,m,k){var s=Math.round(G.BASE.S*G.MUL[m]);return r==='S'?s:r==='SS'?Math.round(s*1.5):r==='SSS'?Math.round(s*2.3):r==='US'?Math.round(s*3.3):r==='GOAT'?Math.round(s*6.6):Math.round(G.BASE[r]*G.MUL[m])};
+ var RK=[['C','à travailler','#9fb0d0'],['B','correct','#3aa8ff'],['A','très bon','#f99e1a'],['S','niveau pro','#ffd27a'],['SS','au-dessus du S','#fff0b3'],['SSS','score légendaire','#c58bff'],['US','inhumain','#ff6bd6'],['GOAT','le sommet (réflexes ≤ 10 ms)','#ffd700']];
+ var tx='<tr><th>Rang</th><th>Sens</th><th>Facile ×1</th><th>Normal ×2</th><th>Difficile ×3,5</th></tr>';
+ RK.forEach(function(r){tx+='<tr><td><b style="color:'+r[2]+'">'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+xp(r[0],0)+' XP</td><td>'+xp(r[0],1)+' XP</td><td>'+xp(r[0],2)+' XP</td></tr>'});
+ var f=T.flick.map(function(x){return x[0]}),mu=T.multi.map(function(x){return x[0]});
+ function mx(a,k){return j(a,function(x){return Math.round(x*k)})}
+ d.innerHTML='<summary>Rangs, XP et détail des notes</summary><div class="rkb">'
+ +'<p>Chaque partie te donne un rang, de <b class="rC">C</b> (à travailler) à <b class="rS">S</b> (niveau pro), puis <b>SS</b>, <b>SSS</b>, <b>US</b> et enfin <b>GOAT</b> pour les scores hors norme. L\'XP dépend du rang et de la difficulté. Chaque point d\'XP te donne aussi une pièce pour les coffres.</p>'
+ +'<h4>XP par rang et difficulté</h4><div class="rkt"><table>'+tx+'</table></div>'
+ +'<h4>Seuils pour S, A et B <small>(facile / normal / difficile)</small></h4><ul>'
  +'<li><b>Réflexes</b> : S sous '+T.reac[0]+' ms, A sous '+T.reac[1]+', B sous '+T.reac[2]+'.</li>'
- +'<li><b>Aim normal</b> (cibles × précision, 20 s) : S '+T.flick.map(function(x){return x[0]}).join(' / ')+', A '+T.flick.map(function(x){return x[1]}).join(' / ')+', B '+T.flick.map(function(x){return x[2]}).join(' / ')+' (facile / normal / difficile).</li>'
- +'<li><b>Concentration</b> : S '+T.multi.map(function(x){return x[0]}).join(' / ')+', A '+T.multi.map(function(x){return x[1]}).join(' / ')+', B '+T.multi.map(function(x){return x[2]}).join(' / ')+'.</li>'
- +'<li><b>Tracking</b> (temps passé sur la cible) : S '+T.track.map(function(x){return x[0]+' %'}).join(' / ')+', A '+T.track.map(function(x){return x[1]+' %'}).join(' / ')+', B '+T.track.map(function(x){return x[2]+' %'}).join(' / ')+'.</li>'
+ +'<li><b>Aim normal</b> (cibles × précision, 20 s) : S '+j(T.flick,function(x){return x[0]})+', A '+j(T.flick,function(x){return x[1]})+', B '+j(T.flick,function(x){return x[2]})+'.</li>'
+ +'<li><b>Concentration</b> (couleurs ou ordre) : S '+j(T.multi,function(x){return x[0]})+', A '+j(T.multi,function(x){return x[1]})+', B '+j(T.multi,function(x){return x[2]})+'. En mode Ordre le score compte 80 %.</li>'
+ +'<li><b>Tracking</b> (temps passé sur la cible) : S '+j(T.track,function(x){return x[0]+' %'})+', A '+j(T.track,function(x){return x[1]+' %'})+', B '+j(T.track,function(x){return x[2]+' %'})+'.</li>'
  +'<li><b>Projectiles</b> : S '+T.proj[0]+' touchés sur 12, A '+T.proj[1]+', B '+T.proj[2]+'.</li>'
- +'<li><b>Quiz, situations, flick</b> : S dès '+T.qpc[0]+' % des points, A '+T.qpc[1]+' %, B '+T.qpc[2]+' %.</li>'
- +'<li><b>Simon</b> (série libre) : S '+T.sm[0]+' étapes, A '+T.sm[1]+', B '+T.sm[2]+'. Une grande série complète donne S.</li></ul></div>';
+ +'<li><b>Flick, quiz, situationnel</b> : S dès '+T.qpc[0]+' % des points, A '+T.qpc[1]+' %, B '+T.qpc[2]+' %.</li>'
+ +'<li><b>Simon</b> (série libre) : S '+T.sm[0]+' étapes, A '+T.sm[1]+', B '+T.sm[2]+'. Une grande série complète donne S.</li></ul>'
+ +'<h4>Au-dessus du S</h4><ul>'
+ +'<li><b>Réflexes</b> : SS à 168 ms ou moins, SSS à 150 ms, US à 125 ms, GOAT à 10 ms ou moins.</li>'
+ +'<li><b>Aim normal</b> : SS à '+mx(f,1.25)+' points, SSS à '+mx(f,1.5)+', US à '+mx(f,1.8)+'.</li>'
+ +'<li><b>Concentration</b> : SS à '+mx(mu,1.25)+' points, SSS à '+mx(mu,1.5)+', US à '+mx(mu,1.8)+'.</li>'
+ +'<li><b>Tracking</b> : SS à 92 %, SSS à 96 %, US à 99 %.</li>'
+ +'<li><b>Projectiles</b> : SS à 11 touchés, SSS à 12, US à 12 en Difficile.</li>'
+ +'<li><b>Flick</b> : SS avec 10 cibles sur 10 et 90 % de précision, SSS avec 95 % et un temps moyen court, US avec 100 % et un temps très court.</li>'
+ +'<li><b>Situationnel</b> : SS avec 5 bonnes sur 5, SSS en répondant en moins de 40 % du temps, US en moins de 22 %.</li>'
+ +'<li><b>Simon</b> : SS à 14 étapes, SSS à 18, US à 24.</li>'
+ +'<li><b>Quiz situationnel</b> : SS à 97 %, SSS à 100 %, US à 100 % en mode stress.</li></ul>'
+ +'<h4>Autres gains et récompenses</h4><ul>'
+ +'<li>Séance éducative ou séance d\'aim terminée : +8 XP, +10 pièces et un coffre Commun. Échauffement express : +2 XP.</li>'
+ +'<li>Série de jours : un coffre Rare tous les 7 jours de suite.</li>'
+ +'<li>Deux rangs S d\'affilée à la même difficulté : le site te propose la difficulté du dessus.</li>'
+ +'<li>Les rangs SS, SSS, US et GOAT débloquent des badges. Le GOAT donne aussi le Trophée GOAT dans l\'inventaire et 500 pièces.</li>'
+ +'<li>Le centrage (à quel point tu touches près du milieu de la cible) n\'ajoute pas d\'XP : c\'est un indicateur pour le coach.</li></ul></div>';
  tp.parentNode.insertBefore(d,tp);
 })();
 
