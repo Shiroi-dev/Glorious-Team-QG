@@ -5028,6 +5028,8 @@ function bullGum(c,x,y,r,on,now,p){p=p||0;var w=1+Math.sin(now/(130-p*60))*(.03+
  rb.innerHTML=GL;var gw=rb.querySelector('.glw'),rt=rb.querySelector('.rt');
  function gset(c,lv,dt){gw.setAttribute('class','glw '+c);gw.style.setProperty('--lv',lv);gw.style.setProperty('--dt',(dt||0)+'ms')}
  function rtx(h){rt.innerHTML=h}
+ function rreset(){if(st==='idle'&&!rb.classList.contains('bad'))return;clearTimeout(tm);pst();st='idle';rb.className='arena reac';gset('idle',0,0);rtx('Clique pour lancer Mort en un éclair');rr.textContent=''}
+ window.addEventListener('cg-stop',rreset);window.addEventListener('cg-stop-reac',rreset);
  gset('idle',0,0);rtx('Clique pour lancer Mort en un éclair');
  var RW=['Mort en un éclair... ne tire pas encore.','Il marque ses cibles...','Les cibles se verrouillent une à une.','Attends le signal pour tirer...'],RJ=[[150,'Tu as tiré avant que Cassidy lève le bras.'],[190,'Mort en un éclair : réflexes de pro, flingue en main.'],[240,'Un tir propre : tu es dans le coup.'],[300,'Honnête, mais la cible a eu le temps de cligner.'],[400,'Les cibles avaient déjà dégainé quand tu as réagi.'],[99999,'C\'était midi depuis longtemps.']],RE=['Tu as tiré avant le signal.','La cible n\'était même pas verrouillée !','Tout le saloon te regarde. Toi, tu rates.','Patience, cow-boy : attends le signal.'];
  function pst(){clearInterval(pv);pv=0}
@@ -5981,7 +5983,8 @@ function weed(c,px,py,r,age){c.save();c.translate(px,py);var s=Math.min(1,age/12
   function run(on){gm.classList.toggle('running',on);if(on&&arena)ov.classList.remove('on')}
   if(go)go.addEventListener('click',function(){run(true)});
   var res=gm.querySelector('.res');if(res)new MutationObserver(function(){if(res.textContent.trim())run(false)}).observe(res,{childList:true,subtree:true,characterData:true});
-  window.addEventListener('cg-stop',function(){run(false)});if(go)window.addEventListener('cg-stop-'+go.id,function(){run(false)});
+  function idle(){if(!gm.classList.contains('running'))return;run(false);if(arena){render(false);ov.classList.add('on')}}
+  window.addEventListener('cg-stop',idle);if(go)window.addEventListener('cg-stop-'+go.id,idle);
  });
 })();
 /* carte du débrief : la fenêtre se clique aussi */
@@ -6335,7 +6338,7 @@ window.cgNotify=function(title,lines,col){var c=document.getElementById('ntfs');
 
 /* arrêt automatique des jeux : changement d'exercice ou d'onglet du navigateur (pas au défilement) */
 (function(){
- window.cgStopGames=function(keep){var k=keep||[];Array.prototype.forEach.call(document.querySelectorAll('#training .gm[id]'),function(g){if(k.indexOf(g.id)>=0)return;var sb=g.querySelector('.stopb');if(sb&&!sb.hidden)sb.click()})};
+ window.cgStopGames=function(keep){var k=keep||[];Array.prototype.forEach.call(document.querySelectorAll('#training .gm[id]'),function(g){if(k.indexOf(g.id)>=0)return;var sb=g.querySelector('.stopb');if(sb&&!sb.hidden)sb.click()});if(k.indexOf('g-reac')<0)window.dispatchEvent(new CustomEvent('cg-stop-reac'))};
  document.addEventListener('visibilitychange',function(){if(document.hidden){window.cgStopGames([]);window.dispatchEvent(new CustomEvent('cg-stop'))}});
 })();
 
