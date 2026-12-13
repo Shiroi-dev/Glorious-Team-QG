@@ -1551,9 +1551,11 @@ html.fm .lb.open::after,html.fm .lb.open svg{animation:none}
     <div class="gm" data-cat="aim" id="g-kick" style="--c:var(--dmg)"><h3 class="cond">Dégaine<small class="rn">Flick · Cassidy</small></h3><p><b>Dégaine de Cassidy :</b> 10 cibles. Clique le centre pour t'armer, puis une cible apparaît loin : tu fais un seul mouvement rapide jusqu'à elle, comme un vrai flick. On mesure ton temps et si tu dépasses la cible ou t'arrêtes avant.</p><div class="arena"><canvas id="kfc" width="640" height="360"></canvas></div><div class="fld modefld"><span class="dl">Mode</span><button class="chip" type="button" data-fm="0" aria-pressed="false">Normal</button><button class="chip" type="button" data-fm="2" aria-pressed="true">Flick</button></div><div class="fld" data-diff="k"><span class="dl">Difficulté</span><button class="chip" type="button" data-d="0" aria-pressed="true">Facile</button><button class="chip" type="button" data-d="1" aria-pressed="false">Moyen</button><button class="chip" type="button" data-d="2" aria-pressed="false">Difficile</button></div><div class="fld"><button class="btn" id="kgo" type="button"><span>Lancer</span></button></div><div class="res" id="kres"></div></div>
   <div class="gm" data-cat="aim" id="g-track" style="--c:var(--bl)"><h3 class="cond">Visière tactique<small class="rn">Tracking · Soldat 76</small></h3><p><b>Soldat 76 :</b> garde le viseur collé à la cible. 15 secondes. Classique : garde le curseur sur la cible. Surcharge : plus tu suis, plus l'orbe se charge, puis il explose et un autre, plus petit, apparaît. Tir : tu suis, et quand un anneau se resserre sur la cible, tu cliques dessus avant qu'il se ferme.</p><div class="arena"><canvas id="tc" width="640" height="360"></canvas></div><div class="fld" data-mode="t"><span class="dl">Mode</span><button class="chip" type="button" data-d="0" aria-pressed="true">Classique</button><button class="chip" type="button" data-d="1" aria-pressed="false">Surcharge</button><button class="chip" type="button" data-d="2" aria-pressed="false">Tir</button></div><div class="fld" data-diff="t"><span class="dl">Difficulté</span><button class="chip" type="button" data-d="0" aria-pressed="true">Facile</button><button class="chip" type="button" data-d="1" aria-pressed="false">Moyen</button><button class="chip" type="button" data-d="2" aria-pressed="false">Difficile</button></div><div class="fld"><button class="btn" id="tgo" type="button"><span>Lancer</span></button></div><div class="res" id="tres"></div></div>
   <div class="gm" data-cat="aim" id="g-proj" style="--c:var(--sup)"><h3 class="cond">Fléchette d'Ana<small class="rn">Projectiles · Ana</small></h3><p><b>Ana, fléchette et grenade :</b> vise là où la cible va être. 12 tirs. La cible fait des strafes comme un vrai joueur : gauche, droite, arrêts brusques. Fléchette (sleep d'Ana) : tire devant elle, la fléchette met du temps. Grenade : elle explose où tu cliques après un court délai, place-la là où la cible va passer.</p><div class="arena"><canvas id="pc" width="640" height="360"></canvas></div><div class="fld" data-mode="p"><span class="dl">Projectile</span><button class="chip" type="button" data-d="0" aria-pressed="true">Fléchette</button><button class="chip" type="button" data-d="1" aria-pressed="false">Grenade</button></div><div class="fld" data-diff="p"><span class="dl">Difficulté</span><button class="chip" type="button" data-d="0" aria-pressed="true">Facile</button><button class="chip" type="button" data-d="1" aria-pressed="false">Moyen</button><button class="chip" type="button" data-d="2" aria-pressed="false">Difficile</button></div><div class="fld"><button class="btn" id="pgo" type="button"><span>Lancer</span></button></div><div class="res" id="pres"></div></div>
+  <div class="gm" data-cat="aim" id="g-mole" style="--c:var(--dmg)"><h3 class="cond">Taupe-là<small class="rn">Précision · Practice Range</small></h3><p><b>Les bots surgissent de leurs trappes :</b> abats-les avant qu'ils replongent. 20 secondes. Les mines de Junkrat (rouges) sont des pièges : les toucher te coûte cher. Score : bots touchés moins 2 par piège.</p><div class="arena"><canvas id="mlc" width="640" height="360"></canvas></div><div class="fld" data-diff="ml"><span class="dl">Difficulté</span><button class="chip" type="button" data-d="0" aria-pressed="true">Facile</button><button class="chip" type="button" data-d="1" aria-pressed="false">Moyen</button><button class="chip" type="button" data-d="2" aria-pressed="false">Difficile</button></div><div class="fld"><button class="btn" id="mlgo" type="button"><span>Lancer</span></button></div><div class="res" id="mlres"></div></div>
 </div></div>
 <div class="tgrp" style="--c:var(--ok)"><div class="tgh"><b class="cond">Réflexes et mémoire</b><span>Réagir vite, décider vite, retenir une séquence.</span></div><div class="tr">
   <div class="gm" data-cat="ref" id="g-reac" style="--c:var(--ok)"><h3 class="cond">Mort en un éclair<small class="rn">Réflexe · Cassidy (ult)</small></h3><p>Cassidy marque ses cibles : tire dès que le signal TIRE ! apparaît, l'attente est aléatoire. Le temps est mesuré à l'appui du bouton. Un essai, une note, et tu peux relancer autant que tu veux. Tirer avant le signal, c'est une faute.</p><div class="arena reac" id="rbox" tabindex="0" role="button" aria-label="Mort en un éclair : zone de test de réflexes">Clique pour lancer Mort en un éclair</div><div class="res" id="rres"></div></div>
+  <div class="gm" data-cat="ref" id="g-duel" style="--c:var(--ok)"><h3 class="cond">Duel au saloon<small class="rn">Réflexe · Cassidy</small></h3><p><b>Cinq duels, un seul geste :</b> attends le signal FEU !, puis clique avant que ton adversaire ne dégaine. Tirer trop tôt, c'est perdre la manche. Plus tu es rapide par rapport à lui, plus ta marge est grande.</p><div class="arena"><canvas id="dlc" width="640" height="360"></canvas></div><div class="fld" data-diff="dl"><span class="dl">Difficulté</span><button class="chip" type="button" data-d="0" aria-pressed="true">Facile</button><button class="chip" type="button" data-d="1" aria-pressed="false">Moyen</button><button class="chip" type="button" data-d="2" aria-pressed="false">Difficile</button></div><div class="fld"><button class="btn" id="dlgo" type="button"><span>Lancer</span></button></div><div class="res" id="dlres"></div></div>
   <div class="gm" data-cat="ref" id="g-rs" style="--c:var(--dmg)"><h3 class="cond">Call express<small class="rn">Réflexe situationnel</small></h3><p>5 situations. Une scène apparaît, tu choisis le bon call avant la fin du temps (touches 1 à 4 possibles). Tu as un retour à chaque réponse.</p><div class="rsarea" id="rsarea"><p class="rsfb">Choisis la difficulté, puis lance.</p></div><div class="fld" data-diff="rs"><span class="dl">Difficulté (temps par situation)</span><button class="chip" type="button" data-d="0" aria-pressed="true">Facile 8 s</button><button class="chip" type="button" data-d="1" aria-pressed="false">Moyen 5 s</button><button class="chip" type="button" data-d="2" aria-pressed="false">Difficile 2,5 s</button></div><div class="fld"><button class="btn" id="rsgo" type="button"><span>Lancer</span></button></div><div class="res" id="rsres"></div></div>
   <div class="gm" data-cat="ref" id="g-sm" style="--c:var(--sup)"><h3 class="cond">Piratage de Sombra<small class="rn">Mémoire Simon</small></h3><p>Le jeu joue une séquence, tu la répètes dans le même ordre. Elle s'allonge à chaque réussite, sans limite. Chaque séquence réussie donne de l'XP : 1 au début, puis 2 dès la séquence 8, 3 dès la 16, et ainsi de suite, multiplié par la vitesse choisie. Mode Calls : les pads portent des calls au lieu de couleurs, pour retenir le vocabulaire. Tes scores sont gardés. Clique ou utilise les touches 1 à 4. Ça entraîne la mémoire de travail, utile pour retenir un call et un timer en plein combat.</p><div class="smarea" id="smarea"></div><div class="fld" data-mode="smm"><span class="dl">Mode</span><button class="chip" type="button" data-d="0" aria-pressed="true">Couleurs</button><button class="chip" type="button" data-d="1" aria-pressed="false">Calls</button></div><div class="fld" data-mode="sml"><span class="dl">Longueur</span><button class="chip" type="button" data-d="0" aria-pressed="true">8</button><button class="chip" type="button" data-d="1" aria-pressed="false">12</button><button class="chip" type="button" data-d="2" aria-pressed="false">16</button><button class="chip" type="button" data-d="3" aria-pressed="false">Infini</button></div><div class="fld" data-diff="sm"><span class="dl">Vitesse</span><button class="chip" type="button" data-d="0" aria-pressed="true">Calme</button><button class="chip" type="button" data-d="1" aria-pressed="false">Normal</button><button class="chip" type="button" data-d="2" aria-pressed="false">Rapide</button></div><div class="fld"><button class="btn" id="smgo" type="button"><span>Lancer</span></button></div><div class="res" id="smres"></div></div>
 </div></div>
@@ -4877,7 +4879,7 @@ $('#sfxv').addEventListener('input',function(){sfxv=this.value/100;try{localStor
 $('#style').addEventListener('click',function(){mode=(mode+1)%3;this.textContent='Style : '+['normal','épique','Noël'][mode];BPM=BPMS[mode];SP=60/BPM/2;step=0;if(ctx)nextT=ctx.currentTime+.05;blip(700)});
 $('#sfx').addEventListener('click',function(){sfxOn=!sfxOn;this.setAttribute('aria-pressed',sfxOn);this.textContent=sfxOn?'Sons : oui':'Sons : non';blip(520)});
 $$('.q,.v,.mis summary').forEach(function(e){e.addEventListener('mouseenter',function(){blip(1200)})});
-(function(){var og=HTMLCanvasElement.prototype.getContext,ID={fc:1,mc:1,zc:1,kfc:1,tc:1,pc:1};HTMLCanvasElement.prototype.getContext=function(t,o){if(t==='2d'&&ID[this.id]&&!this._s){this._s=2;this.width=1280;this.height=720;var c=og.call(this,t,o);c.scale(2,2);return c}return og.apply(this,arguments)};
+(function(){var og=HTMLCanvasElement.prototype.getContext,ID={fc:1,mc:1,zc:1,kfc:1,tc:1,pc:1,mlc:1,dlc:1};HTMLCanvasElement.prototype.getContext=function(t,o){if(t==='2d'&&ID[this.id]&&!this._s){this._s=2;this.width=1280;this.height=720;var c=og.call(this,t,o);c.scale(2,2);return c}return og.apply(this,arguments)};
 var ft=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(t,x,y,m){if(!this.canvas._s)return ft.apply(this,arguments);this.save();var f=this.font;if(/sans-serif/.test(f)){f=f.replace(/sans-serif/,'"Roboto Condensed",Arial,sans-serif');if(!/^\s*(\d{3}|bold)/.test(f))f='700 '+f;this.font=f}if(!this.shadowBlur){this.shadowColor='rgba(0,0,0,.9)';this.shadowBlur=5}ft.call(this,t,x,y,m);this.restore()}})();
 window.cgCoachHtml=function(bad,good){var h='<b>Le coach dit</b><p class="cq"><!--Q--></p>';
  if(good.length){h+='<div class="cg"><span class="ct ok">Ce qui va bien</span><ul>';good.forEach(function(x){h+='<li class="good">'+x+'</li>'});h+='</ul></div>'}
@@ -4978,7 +4980,7 @@ function bullGum(c,x,y,r,on,now,p){p=p||0;var w=1+Math.sin(now/(130-p*60))*(.03+
  function finish(el,rank,xp,txt){window._flySrc=el;var rb=rank;if(rank==='S'&&window.cgTierOf){var Tr=cgTierOf(el.id,txt);if(Tr){rank=Tr.r;xp=Math.round(xp*Tr.m);txt=String(txt).replace(/\s*Rang S : niveau pro\./,'')+Tr.note}}if(window.cgBadge){if(rank==='GOAT'){cgBadge('goat');cgBadge('us');cgBadge('ss');window.cgGoatReward&&cgGoatReward()}else if(rank==='SSS'||rank==='US'){cgBadge('us');cgBadge('ss')}else if(rank==='SS')cgBadge('ss')}window.cgHist&&cgHist(el,rank,txt,xp);window.cgStat&&(cgStat('games',1),rank!=='C'&&cgStat('good',1),rb==='S'&&cgStat('S',1),(el.id==='qres'||el.id==='vres')&&cgStat('quiz',1));el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');el.innerHTML='<span class="rank r'+rank+'">'+rank+'</span><span>'+txt+'</span><b class="gain">+'+xp+' XP</b>';var r=el.getBoundingClientRect();burst(r.left+30,r.top+10,rank==='US'?260:rank==='SSS'?180:rank==='SS'?130:rb==='S'?90:rb==='A'?55:rb==='B'?32:14,COL,rb==='S'?7:5);if(rb==='S'||rb==='A'){blip(880);setTimeout(function(){blip(1180)},90)}if(rank==='GOAT'&&window.cgGoat){var gm0=/^(\d+) ms/.exec(txt);setTimeout(function(){cgGoat(gm0?gm0[1]+' ms':'',"LE GOAT DES RÉFLEXES")},500)}if(rank==='SS'||rank==='SSS'||rank==='US'){[1320,1568,1760,2093].forEach(function(f,i){setTimeout(function(){blip(f)},200+i*90)})}addXp(xp)}
  function pickDiff(id){var box=$('[data-diff='+id+']'),d=0;$$('.chip',box).forEach(function(c){c.addEventListener('click',function(){d=+c.dataset.d;$$('.chip',box).forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')})})});return function(){return d}}
  var BASE={GOAT:200,US:100,SSS:70,SS:45,S:30,A:15,B:7,C:2},MUL=[1,2,3.5];
- var RTH={reac:[170,215,270],flick:[[40,29,17],[34,24,13],[26,17,9]],multi:[[24,16,9],[22,15,8],[17,11,6]],proj:[11,8,5],track:[[88,70,50],[77,56,38],[64,42,26]],qpc:[96,76,50],sm:[15,10,7]};
+ var RTH={reac:[170,215,270],flick:[[40,29,17],[34,24,13],[26,17,9]],multi:[[24,16,9],[22,15,8],[17,11,6]],proj:[11,8,5],mole:[[22,17,11],[26,19,12],[30,22,14]],duel:[42,28,12],track:[[88,70,50],[77,56,38],[64,42,26]],qpc:[96,76,50],sm:[15,10,7]};
  window.cgRTH=RTH;
  function rkT(v,t){return v>=t[0]?'S':v>=t[1]?'A':v>=t[2]?'B':'C'}
  function nxt(rk,v,t,u){if(rk==='S')return ' Rang S atteint.';var i=rk==='A'?0:rk==='B'?1:2;return ' Rang '+'SAB'.charAt(i)+' dès '+t[i]+(u||'')+' (toi : '+Math.round(v*10)/10+').'}
@@ -5687,7 +5689,7 @@ window.cgCoach=function(g,s){var bad=[],good=[];
  return window.cgCoachHtml(bad,good)};
 (function(){var o=window.cgHist;window.cgHist=function(el,rank,txt,xp){var c=window._coach;window._coach=null;o(el,rank,txt,xp);setTimeout(function(){var h=el.parentNode.querySelector('.coach');if(!c){if(h)h.remove();return}if(!h){h=document.createElement('div');h.className='coach';var hs=el.parentNode.querySelector('.hist');(hs||el).after(h)}var qs=(window.cgCoachQ||{})[rank]||window.cgCoachQ.B;var hi={SS:1,SSS:1,US:1,GOAT:1}[rank];var ch=c.replace('<!--Q-->','« '+qs[Math.floor(Math.random()*qs.length)]+' »');if(hi){ch=ch.replace('À travailler','Pour aller encore plus loin').replace('Rien de grave à corriger : monte la difficulté.','Rien à corriger : passe à la difficulté du dessus.')}h.innerHTML=ch},60)}})();
 /* boutons de lancement + navigation */
-['tgo','fgo','mgo','zgo','pgo','rsgo','smgo','kgo','vgo','qgo','dgo2','dgo'].forEach(function(id){var b=document.getElementById(id);if(b)b.classList.add('go')});
+['tgo','fgo','mgo','zgo','pgo','mlgo','dlgo','rsgo','smgo','kgo','vgo','qgo','dgo2','dgo'].forEach(function(id){var b=document.getElementById(id);if(b)b.classList.add('go')});
 (function(){var L=$$('.snav a[data-s]'),S=L.map(function(a){return document.getElementById(a.dataset.s)}),lock=0;
  function set(i){L.forEach(function(a,k){a.classList.toggle('on',k===i)});var a=L[i];if(a&&a.offsetParent){var n=a.parentNode;n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.clientWidth/2}}
  L.forEach(function(a,i){a.addEventListener('click',function(){lock=Date.now()+1100;set(i)})});
@@ -5754,7 +5756,7 @@ window.cgCoach=function(g,s){var bad=[],good=[];
  applyFM();
  document.addEventListener('keydown',function(e){var tg=e.target&&e.target.tagName;if(e.ctrlKey||e.metaKey||e.altKey||tg==='INPUT'||tg==='SELECT'||tg==='TEXTAREA')return;if(e.key.toLowerCase()==='f'){FM=!FM;try{localStorage.setItem('cg-fm',FM?'1':'0')}catch(x){}applyFM()}});
  /* meilleurs rangs */
- var NAMES=[['fres','Tir de la Veuve (aim normal)'],['tres','Visière tactique (tracking)'],['mres','Repérage (tri visuel)'],['zres','Garde le cap (concentration)'],['kres','Dégaine (flick)'],['pres','Fléchette d\'Ana (projectiles)'],['rres','Mort en un éclair (réflexes)'],['rsres','Call express (réflexe situationnel)'],['smres','Piratage de Sombra (mémoire Simon)'],['qres','Le dilemme du tank (quiz situationnel)'],['vres','Call me maybe (quiz des calls)'],['dres','La pioche (draft)']],V={GOAT:8,US:7,SSS:6,SS:5,S:4,A:3,B:2,C:1};
+ var NAMES=[['fres','Tir de la Veuve (aim normal)'],['tres','Visière tactique (tracking)'],['mres','Repérage (tri visuel)'],['zres','Garde le cap (concentration)'],['kres','Dégaine (flick)'],['pres','Fléchette d\'Ana (projectiles)'],['mlres','Taupe-là (précision)'],['dlres','Duel au saloon (réflexe)'],['rres','Mort en un éclair (réflexes)'],['rsres','Call express (réflexe situationnel)'],['smres','Piratage de Sombra (mémoire Simon)'],['qres','Le dilemme du tank (quiz situationnel)'],['vres','Call me maybe (quiz des calls)'],['dres','La pioche (draft)']],V={GOAT:8,US:7,SSS:6,SS:5,S:4,A:3,B:2,C:1};
  var tr=document.getElementById('training'),bx=null;
  function spk(a){a=a.slice(-10);if(a.length<2)return '';var w=64,hh=16,p=a.map(function(x,i){return (i*w/(a.length-1)).toFixed(1)+','+(hh-2-((V[x.r]||1)-1)/3*(hh-4)).toFixed(1)}).join(' ');return '<svg class="spk" viewBox="0 0 '+w+' '+hh+'" width="'+w+'" height="'+hh+'" aria-label="Tes '+a.length+' dernières parties"><polyline points="'+p+'" fill="none" stroke="#f99e1a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>'}
  function best(){var H={};try{H=JSON.parse(localStorage.getItem('cg-hist')||'{}')}catch(e){}if(!tr)return;var f=tr.querySelector('.rankhelp');if(!bx){bx=document.createElement('div');bx.className='bestbox';if(f)f.after(bx);else tr.insertBefore(bx,tr.querySelector('.tgrp'))}
@@ -5801,7 +5803,7 @@ window.cgCoach=function(g,s){var bad=[],good=[];
 
 /* options verrouillées pendant une partie */
 (function(){
- var G=[['fgo','fres'],['kgo','kres'],['tgo','tres'],['mgo','mres'],['zgo','zres'],['pgo','pres'],['rsgo','rsres'],['smgo','smres']];
+ var G=[['fgo','fres'],['kgo','kres'],['tgo','tres'],['mgo','mres'],['zgo','zres'],['pgo','pres'],['mlgo','mlres'],['dlgo','dlres'],['rsgo','rsres'],['smgo','smres']];
  G.forEach(function(p){var go=document.getElementById(p[0]),res=document.getElementById(p[1]);if(!go||!res)return;var gm=go.closest('.gm');if(!gm)return;
   var sb=document.createElement('button');sb.type='button';sb.className='btn ghost stopb';sb.hidden=true;sb.innerHTML='<span>Arrêter</span>';go.parentNode.appendChild(sb);sb.addEventListener('click',function(){window.dispatchEvent(new CustomEvent('cg-stop-'+p[0]));window.dispatchEvent(new CustomEvent('cg-stop'));res.textContent='';lock(false)});
   var note=document.createElement('p');note.className='lockmsg';note.hidden=true;note.textContent='Partie en cours : les options sont verrouillées et s\'appliqueront à la prochaine partie.';go.parentNode.parentNode.insertBefore(note,go.parentNode);
@@ -5852,7 +5854,7 @@ window.cgCoach=function(g,s){var bad=[],good=[];
   window.cgShowGame&&cgShowGame(STEPS[i].card);cur=i;act=S;
   if(!bar){bar=document.createElement('div');bar.id='chainbar';document.body.appendChild(bar)}
   bar.innerHTML='<b></b><span></span><button class="btn ghost" type="button"><span>Arrêter</span></button>';bar.querySelector('b').textContent=S.name+' '+(i+1)+' / '+STEPS.length;bar.querySelector('span').textContent=STEPS[i].label;
-  bar.querySelector('button').onclick=function(){['fgo','tgo','mgo','zgo','pgo','rsgo','smgo','kgo'].forEach(function(g){window.dispatchEvent(new CustomEvent('cg-stop-'+g))});close()};
+  bar.querySelector('button').onclick=function(){['fgo','tgo','mgo','zgo','pgo','mlgo','dlgo','rsgo','smgo','kgo'].forEach(function(g){window.dispatchEvent(new CustomEvent('cg-stop-'+g))});close()};
   var c=document.getElementById(STEPS[i].card);if(c)c.scrollIntoView({block:'center',behavior:document.documentElement.classList.contains('rm')?'auto':'smooth'});
   setTimeout(function(){if(cur===i&&act===S)STEPS[i].go()},700)}
  var cw0=document.querySelector('.chainw');if(cw0&&!document.getElementById('quickb')){var qb0=document.createElement('button');qb0.className='btn go pkb pk-c';qb0.id='quickb';qb0.type='button';qb0.innerHTML='<span class="pk-i">⏱</span><span class="pk-t"><b>Échauffement express</b><small>Flick et tracking, juste avant une partie</small></span><span class="pk-p">30 s</span>';cw0.appendChild(qb0);qb0.addEventListener('click',function(){window.dispatchEvent(new CustomEvent('cg-stop'));act=SES.quick;act.rk=[];step(0)})}
@@ -5956,6 +5958,8 @@ function weed(c,px,py,r,age){c.save();c.translate(px,py);var s=Math.min(1,age/12
   'g-kick':{t:'Dégaine · aim flick',m:null,d:['Distance 140 px, grande cible. XP ×1.','Distance 210 px, cible moyenne. XP ×2.','Distance 270 px, petite cible. XP ×3,5.'],dot:1,x:'Clique le centre, attends la cible, puis un seul geste rapide jusqu\'à elle.'},
   'g-track':{t:'Visière tactique · tracking',m:['Classique : garde le curseur sur l\'orbe qui bouge.','Surcharge : l\'orbe se charge tant que tu le suis, puis explose. Le suivant est plus petit.','Tir : tu suis, et quand un anneau se resserre sur la cible, clique dessus avant qu\'il se ferme.'],d:AD,dot:1},
   'g-proj':{t:'Fléchette d\'Ana · projectiles',m:['Fléchette (sleep d\'Ana) : tire devant la cible, la fléchette met du temps.','Grenade : elle explose où tu cliques après un court délai, place-la où la cible va passer.'],d:AD,dot:1},
+  'g-mole':{t:'Taupe-là · bots à abattre',m:null,d:['Bots lents, pas de piège. XP ×1.','Bots plus rapides, quelques mines. XP ×2.','Bots très brefs, beaucoup de mines. XP ×3,5.'],dot:1,x:'20 secondes. Touche les bots bleus, évite les mines rouges.'},
+  'g-duel':{t:'Duel au saloon · dégaine',m:null,d:['Adversaire lent (750 ms). XP ×1.','Adversaire normal (560 ms). XP ×2.','Adversaire rapide (440 ms). XP ×3,5.'],x:'5 duels. Attends FEU !, clique avant lui. Trop tôt, c\'est perdu.'},
   'g-rs':{t:'Call express · réflexe situationnel',m:null,d:['8 s par situation, le temps de bien lire. XP ×1.','5 s par situation. XP ×2.','2,5 s par situation. XP ×3,5.'],x:'5 situations, choisis le bon call (touches 1 à 4).'},
   'g-sm':{t:'Piratage de Sombra · mémoire Simon',m:['Couleurs : Tank, DPS, Support, Ult.','Calls : les pads portent des calls tirés au hasard.'],d:['Calme : une touche toutes les 800 ms. XP ×1.','Normal : une touche toutes les 600 ms. XP ×1,5.','Rapide : une touche toutes les 340 ms. XP ×2.']},
   'g-quiz':{t:'Le dilemme du tank · quiz situationnel',m:['Normal : pas de limite de temps. XP ×1,5.','Stress : 30 à 55 s par question selon la longueur du texte, validation automatique. XP ×2,5.'],d:null}
@@ -6057,9 +6061,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 /* salle d'entraînement : choisir un exercice, un seul affiché à la fois */
 (function(){
  var tr=document.getElementById('training'),bar=document.getElementById('ttabs');if(!tr||!bar)return;
- var CAT=[['aim','Aim',[[['g-flick','g-kick'],'Aim','Normal ou flick'],[['g-track'],'Tracking','Suivre la cible'],[['g-proj'],'Projectiles','Anticiper un tir']]],
+ var CAT=[['aim','Aim',[[['g-flick','g-kick'],'Aim','Normal ou flick'],[['g-track'],'Tracking','Suivre la cible'],[['g-proj'],'Projectiles','Anticiper un tir'],[['g-mole'],'Taupe-là','Abattre les bots qui surgissent']]],
   ['conc','Concentration',[[['g-multi'],'Repérage','Formes ou ordre'],[['g-focus'],'Concentration','Garder sa cible']]],
-  ['ref','Réflexes',[[['g-reac'],'Mort en un éclair','Tire dès que le signal passe au vert'],[['g-rs'],'Situationnel','Le bon call, vite'],[['g-sm'],'Simon','Mémoire de séquence']]],
+  ['ref','Réflexes',[[['g-reac'],'Mort en un éclair','Tire dès que le signal passe au vert'],[['g-duel'],'Duel au saloon','Dégaine plus vite que lui'],[['g-rs'],'Situationnel','Le bon call, vite'],[['g-sm'],'Simon','Mémoire de séquence']]],
   ['quiz','Quiz et draft',[[['g-voc'],'Quiz des calls','Apprendre le vocabulaire'],[['g-quiz'],'Quiz situationnel','Que faire ?'],[['g-draft'],'Tirage de draft','Une carte, un style'],[['g-deb'],'Débrief','Cartes à voix haute']]],
   ['jr','Carnet de cartes',[[['g-jr'],'Carnet de cartes','Note ce que tu vois en scrim']]]];
  bar.innerHTML='';CAT.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='chip';b.dataset.tc=c[0];b.textContent=c[1];b.setAttribute('aria-pressed','false');bar.appendChild(b)});
@@ -6385,7 +6389,7 @@ window.cgNotify=function(title,lines,col){var c=document.getElementById('ntfs');
 
 /* difficulté adaptative : deux S d'affilée = un cran de plus */
 (function(){
- var MAP={fres:'f',tres:'t',mres:'m',zres:'z',kres:'k',pres:'p',rsres:'rs',smres:'sm'},NM=['Facile','Normal','Difficile'];
+ var MAP={fres:'f',tres:'t',mres:'m',zres:'z',kres:'k',pres:'p',mlres:'ml',dlres:'dl',rsres:'rs',smres:'sm'},NM=['Facile','Normal','Difficile'];
  var o=window.cgHist;if(!o)return;
  window.cgHist=function(el,rank){var r=o.apply(this,arguments);try{var key=el&&MAP[el.id];if(key&&!document.getElementById('chainbar')){var chip=document.querySelector('[data-diff='+key+'] .chip[aria-pressed="true"]'),d=chip?+chip.dataset.d:-1,S={};try{S=JSON.parse(localStorage.getItem('cg-adp')||'{}')}catch(e){}var s=S[el.id]||{d:d,n:0};var rS=/^(S|SS|SSS|US)$/.test(rank);if(rS&&s.d===d)s.n++;else s={d:d,n:rS?1:0};
   if(s.n>=2&&d>=0&&d<2){var nx=document.querySelector('[data-diff='+key+'] .chip[data-d="'+(d+1)+'"]');if(nx&&!nx.disabled){setTimeout(function(){nx.click();toast('Deux S d\'affilée : difficulté montée à « '+(nx.textContent.trim()||NM[d+1])+' ».')},3600);s={d:d+1,n:0}}}
@@ -6518,8 +6522,8 @@ window.cgNotify=function(title,lines,col){var c=document.getElementById('ntfs');
   m:['5 cibles, immobiles.','8 cibles qui bougent doucement.','11 petites cibles rapides.']};
  var XPM={sm:['×1','×1,5','×2']};Object.keys(DD).forEach(function(k){var box=document.querySelector('[data-diff='+k+']');if(!box)return;var h=box.querySelector('.dh');if(!h){h=document.createElement('small');h.className='dh';box.appendChild(h)}function s(){var p=box.querySelector('.chip[aria-pressed="true"]');h.textContent=p?DD[k][+p.dataset.d]+' XP '+((XPM[k]||['×1','×2','×3,5'])[+p.dataset.d]):''}if(!box.dataset.dhb){box.dataset.dhb=1;box.addEventListener('click',function(){setTimeout(s,0)})}s()});
  /* scores réels : record par difficulté + historique avec score */
- var KEY='cg-rec3',CK='cg-cnt',DN=['Facile','Normal','Difficile'],MAPG={fres:'f',kres:'k',tres:'t',mres:'m',zres:'z',pres:'p',rsres:'rs',smres:'sm'},RES=['fres','kres','tres','mres','zres','pres','rres','rsres','smres','qres','vres','dres'],V={GOAT:8,US:7,SSS:6,SS:5,S:4,A:3,B:2,C:1},
-  NM={fres:'Tir de la Veuve',kres:'Dégaine',tres:'Visière tactique',mres:'Repérage',zres:'Garde le cap',pres:'Fléchette d\'Ana',rres:'Mort en un éclair',rsres:'Call express',smres:'Piratage de Sombra',qres:'Le dilemme du tank',vres:'Call me maybe',dres:'La pioche'};
+ var KEY='cg-rec3',CK='cg-cnt',DN=['Facile','Normal','Difficile'],MAPG={fres:'f',kres:'k',tres:'t',mres:'m',zres:'z',pres:'p',mlres:'ml',dlres:'dl',rsres:'rs',smres:'sm'},RES=['fres','kres','tres','mres','zres','pres','mlres','dlres','rres','rsres','smres','qres','vres','dres'],V={GOAT:8,US:7,SSS:6,SS:5,S:4,A:3,B:2,C:1},
+  NM={fres:'Tir de la Veuve',kres:'Dégaine',tres:'Visière tactique',mres:'Repérage',zres:'Garde le cap',pres:'Fléchette d\'Ana',mlres:'Taupe-là',dlres:'Duel au saloon',rres:'Mort en un éclair',rsres:'Call express',smres:'Piratage de Sombra',qres:'Le dilemme du tank',vres:'Call me maybe',dres:'La pioche'};
  function ld(k){try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(e){return {}}}
  function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
  function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
@@ -6530,6 +6534,8 @@ window.cgNotify=function(title,lines,col){var c=document.getElementById('ntfs');
   if(id==='tres'&&(m=/(\d+) % du temps/.exec(t))){var k=/(\d+) cibles détruites/.exec(t);return{v:+m[1],lab:(k?k[1]+' tuées · ':'')+m[1]+' %'}}
   if((id==='mres'||id==='zres')&&(m=/(\d+) bonnes cibles, (\d+) erreur.*précision (\d+)/.exec(t))){var o=/^Ordre/.test(t);return{v:m[1]*m[3]/100*(o?.8:1),lab:(o?'Ordre ':'')+m[1]+' bonnes · '+m[3]+' %'}}
   if(id==='pres'&&(m=/(\d+) touchés sur (\d+)/.exec(t)))return{v:+m[1],lab:m[1]+'/'+m[2]}
+  if(id==='mlres'&&(m=/(\d+) bots touchés, (\d+) pièges?, score (\d+)/.exec(t)))return{v:+m[3]+m[1]/1000,lab:'Score '+m[3]+' · '+m[1]+' bots'}
+  if(id==='dlres'&&(m=/(\d) manches? gagnées? sur 5, marge moyenne (\d+) %/.exec(t)))return{v:+m[2]+m[1]/10,lab:m[1]+'/5 · marge '+m[2]+' %'}
   if(id==='rres'&&(m=/^(\d+) ms/.exec(t)))return{v:-m[1],lab:m[1]+' ms'}
   if(id==='rsres'&&(m=/(\d+) bonnes sur (\d+)(?:, réponse moyenne ([\d.]+) s)?/.exec(t)))return{v:+m[1]-(m[3]?m[3]/1000:0),lab:m[1]+'/'+m[2]+(m[3]?' · '+m[3]+' s':'')}
   if(id==='smres'&&(m=/maximale : (\d+)/.exec(t)))return{v:+m[1],lab:'Séquence '+m[1]}
@@ -6574,7 +6580,7 @@ window.cgNotify=function(title,lines,col){var c=document.getElementById('ntfs');
 
 /* rangs au-dessus de S : SS, SSS, US */
 (function(){
- var MAPG={fres:'f',kres:'k',tres:'t',mres:'m',zres:'z',pres:'p',rsres:'rs',smres:'sm'};
+ var MAPG={fres:'f',kres:'k',tres:'t',mres:'m',zres:'z',pres:'p',mlres:'ml',dlres:'dl',rsres:'rs',smres:'sm'};
  function dif(id){var k=MAPG[id],c=k&&document.querySelector('[data-diff='+k+'] .chip[aria-pressed="true"]');return c?+c.dataset.d:0}
  function lv(v,s){return v>=s*1.8?'US':v>=s*1.5?'SSS':v>=s*1.25?'SS':''}
  window.cgTierOf=function(id,txt){txt=String(txt||'');var m,d=dif(id),G=window.cgT,t='';
@@ -6587,6 +6593,8 @@ window.cgNotify=function(title,lines,col){var c=document.getElementById('ntfs');
   if(id==='fres'&&(m=/(\d+) cibles, précision (\d+)/.exec(txt)))t=lv(m[1]*m[2]/100*(/^Lancé/.test(txt)?.85:1),G.RTH.flick[d][0]);
   else if((id==='mres'||id==='zres')&&(m=/(\d+) bonnes cibles.*précision (\d+)/.exec(txt)))t=lv(m[1]*m[2]/100*(/^Ordre/.test(txt)?.8:1),G.RTH.multi[d][0]);
   else if(id==='tres'&&(m=/(\d+) % du temps/.exec(txt)))t=+m[1]>=99?'US':+m[1]>=97?'SSS':+m[1]>=94?'SS':'';
+  else if(id==='mlres'&&(m=/score (\d+)/.exec(txt)))t=lv(+m[1],G.RTH.mole[d][0]);
+  else if(id==='dlres'&&(m=/(\d) manches? gagnées? sur 5, marge moyenne (\d+) %/.exec(txt)))t=+m[1]<5?'':lv(+m[2],G.RTH.duel[0]);
   else if(id==='pres'&&(m=/(\d+) touchés sur 12/.exec(txt)))t=+m[1]>=12?(d===2?'US':d===1?'SSS':'SS'):'';
   else if(id==='kres'&&(m=/(\d+) cibles sur 10, temps moyen (\d+) ms.*précision (\d+)/.exec(txt))){var h=+m[1],av=+m[2],ac=+m[3];t=h<10?'':(ac>=100&&av<=[430,360,305][d])?'US':(ac>=95&&av<=[520,440,370][d])?'SSS':(ac>=90&&av<=[640,560,480][d])?'SS':''}
   else if(id==='rsres'&&(m=/(\d+) bonnes sur (\d+), réponse moyenne ([\d.]+) s/.exec(txt))){var RT=[8,5,2.5][d],av2=+m[3];t=(+m[1]<+m[2])?'':av2<=RT*.22?'US':av2<=RT*.35?'SSS':av2<=RT*.5?'SS':''}
@@ -6620,9 +6628,9 @@ window.cgNotify=function(title,lines,col){var c=document.getElementById('ntfs');
 /* training v2 : menu de tous les exercices, ordre de la page, clavier, plein écran */
 (function(){
  var tr=document.getElementById('training');if(!tr)return;
- var G=[['Aim','#ff5a5a',[['g-flick','Tir de la Veuve','Flick · Widowmaker · cibles une par une','fres'],['g-kick','Dégaine','Flick · Cassidy · 10 cibles, un geste','kres'],['g-track','Visière tactique','Tracking · Soldat 76 · suivre la cible','tres'],['g-proj','Fléchette d\'Ana','Projectiles · Ana · anticiper un tir','pres']]],
+ var G=[['Aim','#ff5a5a',[['g-flick','Tir de la Veuve','Flick · Widowmaker · cibles une par une','fres'],['g-kick','Dégaine','Flick · Cassidy · 10 cibles, un geste','kres'],['g-track','Visière tactique','Tracking · Soldat 76 · suivre la cible','tres'],['g-proj','Fléchette d\'Ana','Projectiles · Ana · anticiper un tir','pres'],['g-mole','Taupe-là','Précision · Practice Range · abattre les bots','mlres']]],
   ['Concentration et mémoire','#4be3a0',[['g-multi','Repérage','Visière · Widowmaker · la bonne cible','mres'],['g-focus','Garde le cap','Concentration · Mercy · garder sa cible','zres'],['g-sm','Piratage de Sombra','Mémoire Simon · répéter la séquence','smres']]],
-  ['Réflexes','#37b8ff',[['g-reac','Mort en un éclair','Réflexe · Cassidy · ult : tire au signal','rres'],['g-rs','Call express','Réflexe situationnel · le bon call, vite','rsres']]],
+  ['Réflexes','#37b8ff',[['g-reac','Mort en un éclair','Réflexe · Cassidy · ult : tire au signal','rres'],['g-duel','Duel au saloon','Réflexe · Cassidy · dégaine avant lui','dlres'],['g-rs','Call express','Réflexe situationnel · le bon call, vite','rsres']]],
   ['Quiz et draft','#a67cff',[['g-voc','Call me maybe','Quiz des calls · vocabulaire','vres'],['g-quiz','Le dilemme du tank','Quiz situationnel · que faire ?','qres'],['g-draft','La pioche','Tirage de draft · une carte, un style','dres'],['g-deb','Le café du débrief','Débrief · cartes à voix haute','']]],
   ['Carnet','#3aa8ff',[['g-jr','Le carnet secret','Carnet de cartes · note ce que tu vois','']]]];
  var menu=document.createElement('nav');menu.id='tmenu';menu.setAttribute('aria-label','Tous les entraînements');var ORDER=[];
@@ -6649,7 +6657,7 @@ window.cgNotify=function(title,lines,col){var c=document.getElementById('ntfs');
  Array.prototype.forEach.call(tr.querySelectorAll('[data-diff]'),function(box){var k=box.dataset.diff;box.addEventListener('click',function(e){var c=e.target.closest('.chip');if(!c||c.dataset.d===undefined)return;S[k]=+c.dataset.d;try{localStorage.setItem(DK,JSON.stringify(S))}catch(x){}});
   if(S[k]!==undefined){var c=box.querySelector('.chip[data-d="'+S[k]+'"]');if(c&&c.getAttribute('aria-pressed')!=='true')c.click()}});
  /* plein écran par exercice */
- var FS=['g-flick','g-kick','g-track','g-multi','g-focus','g-proj','g-reac','g-rs','g-sm'],fsOn=null;
+ var FS=['g-flick','g-kick','g-track','g-multi','g-focus','g-proj','g-mole','g-duel','g-reac','g-rs','g-sm'],fsOn=null;
  function fs(gm,on){gm.classList.toggle('fscr',on);document.body.classList.toggle('fscr-on',on);fsOn=on?gm:null;var b=gm.querySelector('.fbtn');if(b){b.textContent=on?'✕':'⛶';b.title=on?'Quitter le plein écran (Échap)':'Plein écran'}}
  FS.forEach(function(id){var gm=document.getElementById(id);if(!gm)return;var b=document.createElement('button');b.type='button';b.className='fbtn';b.textContent='⛶';b.title='Plein écran';b.setAttribute('aria-label','Plein écran');b.addEventListener('click',function(){fs(gm,!gm.classList.contains('fscr'))});gm.appendChild(b)});
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&fsOn){e.preventDefault();e.stopPropagation();fs(fsOn,false)}},true);
@@ -6779,7 +6787,7 @@ window.cgNotify=function(title,lines,col){var c=document.getElementById('ntfs');
 /* partage de score + défi du jour */
 (function(){
  var URL_='https://claude.ai/artifact/V1t1he3rjcazDfhLw435Hw',DN=['Facile','Normal','Difficile'],V={GOAT:8,US:7,SSS:6,SS:5,S:4,A:3,B:2,C:1},
-  NMS={fres:'Tir de la Veuve',kres:'Dégaine',tres:'Visière tactique',mres:'Repérage',zres:'Garde le cap',pres:"Fléchette d'Ana",rres:'Mort en un éclair',rsres:'Call express',smres:'Piratage de Sombra',qres:'Le dilemme du tank',vres:'Call me maybe'};
+  NMS={fres:'Tir de la Veuve',kres:'Dégaine',tres:'Visière tactique',mres:'Repérage',zres:'Garde le cap',pres:"Fléchette d'Ana",mlres:'Taupe-là',dlres:'Duel au saloon',rres:'Mort en un éclair',rsres:'Call express',smres:'Piratage de Sombra',qres:'Le dilemme du tank',vres:'Call me maybe'};
  function ld(k){try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}}
  function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -6808,6 +6816,8 @@ window.cgNotify=function(title,lines,col){var c=document.getElementById('ntfs');
   {id:'mres',card:'g-multi',go:function(){window.cgFM&&cgFM(1);pk('[data-diff=m] .chip[data-d="1"]');gb('mgo')}},
   {id:'zres',card:'g-focus',go:function(){pk('[data-diff=z] .chip[data-d="1"]');gb('zgo')}},
   {id:'pres',card:'g-proj',go:function(){pk('[data-diff=p] .chip[data-d="1"]');gb('pgo')}},
+  {id:'mlres',card:'g-mole',go:function(){pk('[data-diff=ml] .chip[data-d="1"]');gb('mlgo')}},
+  {id:'dlres',card:'g-duel',go:function(){pk('[data-diff=dl] .chip[data-d="1"]');gb('dlgo')}},
   {id:'rres',card:'g-reac',go:function(){var a=document.querySelector('#g-reac .arena');a&&a.click()}}];
  function gb(id){setTimeout(function(){var b=document.getElementById(id);if(b)b.click()},450)}
  function dkey(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
@@ -6820,11 +6830,105 @@ window.cgNotify=function(title,lines,col){var c=document.getElementById('ntfs');
  function build(){var a=document.getElementById('dailyab');if(!a||document.getElementById('dchb'))return;var r=a.closest('.dailyrow');if(!r)return;
   var n=document.createElement('div');n.className='fld dailyrow';n.innerHTML='<button class="btn go" id="dchb" type="button"><span>Défi du jour : '+esc(NMS[CH.id])+'</span></button><span id="dchs" class="sub"></span>';r.after(n);
   n.querySelector('button').onclick=function(){active=true;if(window.cgShowGame)cgShowGame(CH.card);var g=document.getElementById(CH.card);g&&g.scrollIntoView&&g.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(function(){CH.go()},700)};stat()}
- var o=window.cgHist;window.cgHist=function(el,rank,txt,xp){var r=o.apply(this,arguments);try{if(el&&el.id&&NMS[el.id]){var L=lab(el.id,txt),chip=document.querySelector('[data-diff='+({fres:'f',kres:'k',tres:'t',mres:'m',zres:'z',pres:'p',rsres:'rs',smres:'sm'}[el.id]||'-')+'] .chip[aria-pressed="true"]');
+ var o=window.cgHist;window.cgHist=function(el,rank,txt,xp){var r=o.apply(this,arguments);try{if(el&&el.id&&NMS[el.id]){var L=lab(el.id,txt),chip=document.querySelector('[data-diff='+({fres:'f',kres:'k',tres:'t',mres:'m',zres:'z',pres:'p',mlres:'ml',dlres:'dl',rsres:'rs',smres:'sm'}[el.id]||'-')+'] .chip[aria-pressed="true"]');
    LAST[el.id]={r:rank,l:L.lab||String(txt),d:chip?+chip.dataset.d:-1};
    if(active&&el.id===CH.id){var s=cur(),nv=(V[rank]||0)*1e6+(L.v||0);if(!s||nv>(s.k||0)){sv('cg-dchall',{day:dkey(),r:rank,l:L.lab||String(txt),k:nv});window.toast&&toast('Défi du jour : rang '+rank+' !')}active=false;stat()}}}catch(e){}setTimeout(all,700);return r};
  window.addEventListener('cg-stop',function(){active=false});
  setTimeout(function(){build();all()},1500);setTimeout(function(){build();all()},3500);
+})();
+
+/* Taupe-là + Duel au saloon */
+(function(){
+ var G=window.cgT;if(!G)return;var F='"Roboto Condensed",Arial,sans-serif';
+ function bg(x){if(typeof owBg==='function')owBg(x);else{x.fillStyle='#050c1d';x.fillRect(0,0,640,360)}}
+ function hex(x,cx,cy,r,rot){x.beginPath();for(var i=0;i<6;i++){var a=Math.PI/3*i+(rot||0);x[i?'lineTo':'moveTo'](cx+Math.cos(a)*r,cy+Math.sin(a)*r)}x.closePath()}
+ function pt(cv,e){var b=cv.getBoundingClientRect();return{x:(e.clientX-b.left)*640/b.width,y:(e.clientY-b.top)*360/b.height}}
+ function parts(x,P){P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.l-=.035;x.globalAlpha=Math.max(0,p.l);x.fillStyle=p.c;x.fillRect(p.x,p.y,p.s,p.s)});x.globalAlpha=1;for(var i=P.length-1;i>=0;i--)if(P[i].l<=0)P.splice(i,1)}
+ function spark(P,px,py,n,cols){for(var i=0;i<n;i++){var a=Math.random()*6.283,v=1+Math.random()*4;P.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.5,l:1,c:cols[i%cols.length],s:2+Math.random()*3})}}
+ function labels(x,L){L.forEach(function(l){l.y-=.6;l.l-=.02;x.globalAlpha=Math.max(0,Math.min(1,l.l*2));x.fillStyle=l.c;x.font='900 20px '+F;x.textAlign='center';x.shadowColor='#000';x.shadowBlur=6;x.fillText(l.t,l.x,l.y);x.shadowBlur=0});x.globalAlpha=1;x.textAlign='left';for(var i=L.length-1;i>=0;i--)if(L[i].l<=0)L.splice(i,1)}
+ function hud(x,a,b){x.fillStyle='rgba(6,14,34,.9)';x.fillRect(0,0,640,44);x.fillStyle='rgba(55,184,255,.5)';x.fillRect(0,44,640,1.5);x.fillStyle='#bfeaff';x.font='800 20px '+F;x.textBaseline='middle';x.textAlign='left';x.fillText(a,16,23);x.textAlign='right';x.fillStyle='#ffd27a';x.fillText(b,626,23);x.textAlign='left';x.textBaseline='alphabetic'}
+
+ /* ---------- Taupe-là ---------- */
+ (function(){
+  var cv=document.getElementById('mlc'),res=document.getElementById('mlres'),go=document.getElementById('mlgo');if(!cv||!res||!go)return;
+  var x=cv.getContext('2d'),pd=G.pickDiff('ml'),M=null,CX=[130,320,510],CY=[120,202,284],
+   D=[{life:1150,gap:720,dec:0,max:1,v:'Facile'},{life:880,gap:560,dec:.18,max:2},{life:680,gap:450,dec:.26,max:2}],H=[];
+  for(var r=0;r<3;r++)for(var c=0;c<3;c++)H.push({x:CX[c],y:CY[r],t:null});
+  function draw(now){bg(x);
+   var left=Math.max(0,Math.ceil((M.end-now)/1000));hud(x,'Bots : '+M.hit+'   ·   Pièges : '+M.err,left+' s');
+   H.forEach(function(h){
+    x.save();x.translate(h.x,h.y);
+    x.beginPath();x.ellipse(0,18,50,15,0,0,7);x.fillStyle='rgba(0,0,0,.65)';x.fill();x.strokeStyle='rgba(55,184,255,.7)';x.lineWidth=2.5;x.shadowColor='#37b8ff';x.shadowBlur=12;x.stroke();x.shadowBlur=0;
+    var t=h.t;
+    if(t){var a=now-t.b,out=Math.min(1,a/130),inn=t.hit?Math.min(1,(now-t.hb)/160):(a>t.life-130?Math.min(1,(a-(t.life-130))/130):0),k=Math.max(0,out*(1-inn));
+     x.save();x.beginPath();x.rect(-60,-74,120,74+18);x.clip();x.translate(0,36-k*(36+22));
+     var col=t.k?'#ff5a5a':'#37b8ff';
+     if(t.k){x.beginPath();for(var i=0;i<12;i++){var an=Math.PI/6*i,rr=i%2?20:30;x[i?'lineTo':'moveTo'](Math.cos(an)*rr,-Math.sin(an)*rr)}x.closePath();x.fillStyle='#2a0c14';x.fill();x.strokeStyle=col;x.lineWidth=3;x.shadowColor=col;x.shadowBlur=14;x.stroke();x.shadowBlur=0;x.fillStyle='#ff9a9a';x.font='900 20px '+F;x.textAlign='center';x.textBaseline='middle';x.fillText('!',0,1);x.textBaseline='alphabetic';x.textAlign='left'}
+     else{hex(x,0,-6,30,Math.PI/6);var g=x.createRadialGradient(-8,-16,4,0,-6,32);g.addColorStop(0,'rgba(255,255,255,.4)');g.addColorStop(.5,'rgba(14,32,70,.95)');g.addColorStop(1,'rgba(8,18,44,.98)');x.fillStyle=g;x.fill();x.strokeStyle=col;x.lineWidth=3.4;x.shadowColor=col;x.shadowBlur=16;x.stroke();x.shadowBlur=0;hex(x,0,-6,20,Math.PI/6);x.strokeStyle='rgba(255,255,255,.8)';x.lineWidth=1.2;x.stroke();x.beginPath();x.arc(0,-6,6,0,7);x.fillStyle='#fff';x.shadowColor=col;x.shadowBlur=10;x.fill();x.shadowBlur=0}
+     x.restore()}
+    x.restore()});
+   parts(x,M.P);labels(x,M.L)}
+  function spawn(now){var D1=M.D,free=H.filter(function(h){return!h.t}),act=H.length-free.length;if(!free.length||act>=D1.max)return;var h=free[Math.floor(Math.random()*free.length)];h.t={b:now,life:D1.life,k:Math.random()<D1.dec?1:0,hit:0}}
+  function loop(now){if(!M||!M.on)return;
+   if(now>=M.end){M.on=0;H.forEach(function(h){h.t=null});finishG(now);return}
+   H.forEach(function(h){if(h.t){var a=now-h.t.b;if(h.t.hit&&now-h.t.hb>170)h.t=null;else if(!h.t.hit&&a>h.t.life){if(!h.t.k)M.miss++;h.t=null}}});
+   if(now>=M.next){spawn(now);M.next=now+M.D.gap*(.8+Math.random()*.45)}
+   draw(now);requestAnimationFrame(loop)}
+  function finishG(now){draw(now);var net=Math.max(0,M.hit-2*M.err),t=G.RTH.mole[M.d],rk=G.rkT(net,t);go.firstChild.textContent='Rejouer';
+   G.finish(res,rk,Math.round(G.BASE[rk]*G.MUL[M.d]),M.hit+' bots touchés, '+M.err+' piège'+(M.err>1?'s':'')+', score '+net+'.'+G.nxt(rk,net,t,' points'));window.cgStat&&cgStat('mole',1)}
+  cv.addEventListener('pointerdown',function(e){if(!M||!M.on)return;var p=pt(cv,e),best=null,bd=1e9;H.forEach(function(h){var d=Math.hypot(p.x-h.x,p.y-(h.y-8));if(h.t&&!h.t.hit&&d<46&&d<bd){bd=d;best=h}});
+   if(!best){M.L.push({x:p.x,y:p.y-10,t:'Raté',c:'#9fb0d0',l:.7});return}
+   var t=best.t;t.hit=1;t.hb=performance.now();
+   if(t.k){M.err++;spark(M.P,best.x,best.y-10,26,['#ff5a5a','#ffb0b0','#fff']);M.L.push({x:best.x,y:best.y-60,t:'Piège ! −2',c:'#ff7a7a',l:1.1});window.blip&&blip(200);cv.parentNode.classList.remove('shk');void cv.offsetWidth;cv.parentNode.classList.add('shk')}
+   else{M.hit++;spark(M.P,best.x,best.y-10,18,['#37b8ff','#bfeaff','#fff']);M.L.push({x:best.x,y:best.y-60,t:'+1',c:'#7fe3ff',l:.9});window.cgSfx&&cgSfx.smallpop&&cgSfx.smallpop()}});
+  go.addEventListener('click',function(){var n=performance.now(),d=pd();M={on:1,d:d,D:D[d],hit:0,err:0,miss:0,P:[],L:[],end:n+20000,next:n+500};H.forEach(function(h){h.t=null});res.textContent='';requestAnimationFrame(loop)});
+  function stop(){if(M)M.on=0}window.addEventListener('cg-stop-mlgo',stop);window.addEventListener('cg-stop',stop);
+ })();
+
+ /* ---------- Duel au saloon ---------- */
+ (function(){
+  var cv=document.getElementById('dlc'),res=document.getElementById('dlres'),go=document.getElementById('dlgo');if(!cv||!res||!go)return;
+  var x=cv.getContext('2d'),pd=G.pickDiff('dl'),S=null,EN=[750,560,440];
+  function man(cx,col,flip,draw,dead,fire){x.save();x.translate(cx,300);x.scale(flip,1);
+   x.shadowColor=col;x.shadowBlur=14;x.fillStyle='rgba(8,18,44,.96)';x.strokeStyle=col;x.lineWidth=3;x.lineJoin='round';
+   x.beginPath();x.moveTo(-26,0);x.lineTo(-20,-90);x.lineTo(20,-90);x.lineTo(26,0);x.closePath();x.fill();x.stroke();
+   x.beginPath();x.arc(0,-112,17,0,7);x.fill();x.stroke();
+   x.beginPath();x.moveTo(-36,-118);x.lineTo(36,-118);x.lineTo(24,-124);x.lineTo(20,-146);x.lineTo(-20,-146);x.lineTo(-24,-124);x.closePath();x.fill();x.stroke();
+   x.shadowBlur=0;x.strokeStyle=col;x.lineWidth=5;x.lineCap='round';
+   var p=dead?-.25:draw,an=(80-80*p)*Math.PI/180,dx=Math.cos(an),dy=Math.sin(an),sx=14,sy=-82,hx=sx+34*dx,hy=sy+34*dy;
+   x.strokeStyle=col;x.lineWidth=6;x.lineCap='round';x.beginPath();x.moveTo(sx,sy);x.lineTo(hx,hy);x.stroke();
+   x.strokeStyle='#e6f0ff';x.lineWidth=5;x.beginPath();x.moveTo(hx,hy);x.lineTo(hx+26*dx,hy+26*dy);x.stroke();
+   if(fire){x.fillStyle='#ffd27a';x.shadowColor='#ff9d2e';x.shadowBlur=26;x.beginPath();x.arc(hx+40*dx,hy+40*dy,12,0,7);x.fill();x.shadowBlur=0}
+   x.restore()}
+  function draw(now){bg(x);
+   x.fillStyle='rgba(2,6,16,.5)';x.fillRect(0,300,640,60);x.fillStyle='rgba(55,184,255,.4)';x.fillRect(0,300,640,1.5);
+   hud(x,'Manche '+Math.min(5,S.r+1)+' / 5',S.w+' gagnée'+(S.w>1?'s':''));
+   var ph=S.ph,dr=0,edr=0,pf=0,ef=0;
+   if(ph==='draw'){edr=Math.min(1,(now-S.t0)/S.en)}
+   if(ph==='res'){if(S.win){dr=1;edr=Math.min(1,S.rt/S.en);pf=now-S.tr<140}else if(S.foul){dr=0;edr=0}else{edr=1;ef=now-S.tr<140;dr=Math.min(1,(S.rt||S.en)/S.en)}}
+   if(ph==='draw'&&S.pre){dr=Math.min(1,(now-S.pt)/160)}
+   man(170,'#37b8ff',1,ph==='res'&&S.win?1:dr,ph==='res'&&!S.win&&!S.foul,pf);man(470,'#ff9d2e',-1,edr,ph==='res'&&S.win,ef);
+   x.textAlign='center';x.shadowColor='#000';x.shadowBlur=10;
+   if(ph==='wait'){x.fillStyle='#9fb0d0';x.font='800 34px '+F;x.fillText('Reste prêt…',320,130);x.font='600 16px '+F;x.fillStyle='#7f93b8';x.fillText('Ne clique pas avant le signal',320,158)}
+   else if(ph==='draw'){var a=.7+.3*Math.sin(now/60);x.globalAlpha=a;x.fillStyle='#ff9d2e';x.shadowColor='#ff9d2e';x.shadowBlur=30;x.font='900 78px '+F;x.fillText('FEU !',320,150);x.globalAlpha=1}
+   else if(ph==='res'){x.fillStyle=S.win?'#4be3a0':'#ff6a6a';x.font='900 40px '+F;x.shadowColor=S.win?'#4be3a0':'#ff5a5a';x.shadowBlur=22;x.fillText(S.foul?'Trop tôt !':S.win?'Touché ! '+S.rt+' ms':'Trop lent !',320,124);x.shadowBlur=0;x.fillStyle='#b9cdf0';x.font='600 17px '+F;x.fillText(S.foul?'Tu as tiré avant le signal : manche perdue.':S.win?'Il dégainait en '+S.en+' ms : marge '+S.m+' %.':'Il a dégainé en '+S.en+' ms.',320,152)}
+   x.shadowBlur=0;x.textAlign='left';parts(x,S.P)}
+  function next(now){if(S.r>=5){S.on=0;return fin()}S.ph='wait';S.pre=0;S.tw=now+1300+Math.random()*2600;S.en=EN[S.d]+Math.round((Math.random()-.5)*60)}
+  function fin(){draw(performance.now());var avg=Math.round(S.sum/5),rk=G.rkT(avg,G.RTH.duel);go.firstChild.textContent='Rejouer';
+   var bt=S.best<1e9?S.best+' ms':'aucun';G.finish(res,rk,Math.round(G.BASE[rk]*G.MUL[S.d]),S.w+(S.w>1?' manches gagnées':' manche gagnée')+' sur 5, marge moyenne '+avg+' %, meilleur temps '+bt+'.'+G.nxt(rk,avg,G.RTH.duel,' %'));window.cgStat&&cgStat('duel',1)}
+  function loop(now){if(!S||!S.on)return;
+   if(S.ph==='wait'&&now>=S.tw){S.ph='draw';S.t0=now;window.cgSfx&&cgSfx.swish&&cgSfx.swish();window.blip&&blip(900)}
+   else if(S.ph==='draw'&&now-S.t0>=S.en){S.ph='res';S.win=0;S.foul=0;S.tr=now;S.rt=0;S.r++;S.nr=now+1500;window.cgSfx&&cgSfx.shot&&cgSfx.shot();spark(S.P,170,200,20,['#ff5a5a','#fff']);window.blip&&blip(180)}
+   else if(S.ph==='res'&&now>=S.nr)next(now);
+   draw(now);requestAnimationFrame(loop)}
+  function shoot(){if(!S||!S.on)return;var now=performance.now();
+   if(S.ph==='wait'){S.ph='res';S.foul=1;S.win=0;S.tr=now;S.r++;S.nr=now+1500;window.blip&&blip(150)}
+   else if(S.ph==='draw'){var rt=Math.round(now-S.t0);S.ph='res';S.win=1;S.foul=0;S.rt=rt;S.tr=now;S.m=Math.round((S.en-rt)/S.en*100);S.w++;S.sum+=S.m;S.best=Math.min(S.best,rt);S.r++;S.nr=now+1500;window.cgSfx&&cgSfx.shot&&cgSfx.shot();spark(S.P,470,200,22,['#37b8ff','#fff','#ffd27a'])}}
+  cv.addEventListener('pointerdown',function(e){e.preventDefault();shoot()});
+  window.addEventListener('keydown',function(e){if(S&&S.on&&e.code==='Space'&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#g-duel')){e.preventDefault();shoot()}});
+  go.addEventListener('click',function(){var n=performance.now();S={on:1,d:pd(),r:0,w:0,sum:0,best:1e9,P:[],ph:'wait',pre:0,t0:0};res.textContent='';next(n);requestAnimationFrame(loop)});
+  function stop(){if(S)S.on=0}window.addEventListener('cg-stop-dlgo',stop);window.addEventListener('cg-stop',stop);
+ })();
 })();
 
 })();
