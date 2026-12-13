@@ -1504,6 +1504,12 @@ html.fm .glw .ddr *{animation:none!important}
 .glw.spill .hxw{opacity:0!important}
 #rbox.reac.bad{background:#06101f!important;box-shadow:inset 0 0 50px rgba(255,77,77,.55),0 0 24px rgba(255,77,77,.6)!important;border-color:#ff4d4d!important}
 #rbox.reac.go .rt{top:8px!important;bottom:auto!important;background:none!important;padding-top:6px!important}
+
+.xpfly{width:max-content;max-width:min(520px,92vw)!important;border-radius:14px!important;padding:10px 20px!important;font-size:clamp(15px,2.4vw,18px)!important;line-height:1.3;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 45%),linear-gradient(180deg,#3aa8ff,#1456c8)!important;box-shadow:0 0 22px rgba(55,184,255,.6),0 8px 24px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.5)!important;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+
+#ldock .dmis{border-radius:999px!important;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 50%),linear-gradient(180deg,#14284f,#0a1530)!important;border:2px solid rgba(110,190,255,.55)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 6px 18px rgba(0,0,0,.45)!important}
+#ldock .dmis b{color:#fff}
+@media(min-width:1061px){header.hud .snav a{padding-left:11px!important;padding-right:11px!important;letter-spacing:.06em!important}}
 </style>
 <div id="flash"></div><div id="lvlup" aria-live="polite"></div><div id="rev"><div class="rays"></div><div class="halo"></div><div class="rcard"><em></em><div class="stars"></div><b></b><small></small><i></i><button class="btn" type="button"><span>Continuer</span></button></div></div>
 <section class="blk" id="training">
@@ -4953,7 +4959,7 @@ function bullGum(c,x,y,r,on,now,p){p=p||0;var w=1+Math.sin(now/(130-p*60))*(.03+
  function pickM(sel){var box=$(sel),d=0;$$('.chip',box).forEach(function(c){c.addEventListener('click',function(){d=+c.dataset.d;$$('.chip',box).forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')})})});return function(){return d}}
  window.cgT={finish:finish,COL:COL,BASE:BASE,MUL:MUL,RTH:RTH,rkT:rkT,nxt:nxt,pickDiff:pickDiff,pickM:pickM};
 
- /* sons maison (Web Audio) : verre, mousse, pop-corn, visière tactique, fouet, pigeon */
+ /* sons maison (Web Audio) : verre, mousse, tir, visière tactique, dégaine, fléchette */
  var _nb=null;
  function nbuf(){if(!_nb){_nb=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);var d=_nb.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1}return _nb}
  function nz(dur,ft,f0,f1,g,q,dl){if(!sfxOn||!ensure())return;try{if(ctx.state==='suspended')ctx.resume();var t=ctx.currentTime+(dl||0),s=ctx.createBufferSource();s.buffer=nbuf();s.loop=true;var f=ctx.createBiquadFilter();f.type=ft;f.Q.value=q||1;f.frequency.setValueAtTime(f0,t);if(f1)f.frequency.exponentialRampToValueAtTime(f1,t+dur);var a=ctx.createGain();a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(g,t+Math.min(.012,dur/4));a.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(a);a.connect(sfxg);s.start(t);s.stop(t+dur+.05)}catch(e){}}
@@ -5275,7 +5281,7 @@ var z_MD=[{n:5,r:30,k:3,v:0},{n:8,r:23,k:4,v:22},{n:11,r:18,k:4,v:42}],z_SHP=[2,
   fx(px,Pj.P,Pj.R);
   Pj.L=Pj.L.filter(function(l){return l.l>0});Pj.L.forEach(function(l){l.y-=.5;l.l-=.012;px.globalAlpha=Math.max(0,l.l);px.fillStyle=l.c;px.font='bold 17px sans-serif';px.textAlign='center';px.fillText(l.t,l.x,l.y);px.textAlign='left'});px.globalAlpha=1;
   px.fillStyle='#9fb0d0';px.font='16px sans-serif';px.fillText('Tirs restants : '+(Pj.left||0)+'   Touchés : '+(Pj.h||0),10,22)}
-var TAUNT=['Tu vises où ?','Il est derrière toi !','Même le pigeon rigole.','Les yeux, c\'est pour voir !','Pas de pain pour toi.','Tu tires sur les nuages ?','Il t\'a salué en passant.'];
+var TAUNT=['Tu vises où ?','Il est derrière toi !','Même Hanzo rigole.','Les yeux, c\'est pour voir !','Pas de bonus pour toi.','Tu tires sur les nuages ?','Il t\'a salué en passant.'];
  function lead(t,x,y){var sp=Math.hypot(t.vx,t.vy);if(sp<1)return null;return((t.x-x)*t.vx+(t.y-y)*t.vy)/sp}
  function near(x,y){var b=null,bd=1e9;Pj.T.forEach(function(t){var d=Math.hypot(t.x-x,t.y-y);if(d<bd){bd=d;b=t}});return b}
  function missTxt(t,l,d){var px2=Math.max(40,Math.min(600,t.x)),py2=Math.max(60,t.y-t.r-12);if(Pj.nm++%2===0&&d>t.r*2.2){Pj.L.push({x:px2,y:py2,t:TAUNT[Math.floor(Math.random()*TAUNT.length)],c:'#ffb3dc',l:1.4});return}
@@ -5290,7 +5296,7 @@ var TAUNT=['Tu vises où ?','Il est derrière toi !','Même le pigeon rigole.','
     if(s.x<-20||s.x>660||s.y<-20||s.y>380){var mt=s.mt||Pj.T[0];if(s.ld===null||s.ld===undefined){Pj.E.push({s:0,d:s.min})}else{Pj.E.push({s:s.ld>0?1:-1,d:Math.abs(s.ld)})}missTxt(mt,s.ld,s.min);blip(250);return false}return true}
    if(now-s.b>=s.fuse){boom(Pj.P,Pj.R,s.tx,s.ty,50,'#4be3a0');Pj.R.push({x:s.tx,y:s.ty,r:Pj.D.g*.3,v:Pj.D.g*.12,l:1,c:'#4be3a0'});blip(420);var bt=null,bd=1e9;Pj.T.forEach(function(t){var d2=Math.hypot(s.tx-t.x,s.ty-t.y);if(d2<=Pj.D.g+t.r*.3&&d2<bd){bd=d2;bt=t}});
     if(bt){Pj.off.push(Math.min(1,bd/(Pj.D.g+bt.r*.3)));var q2=cvPt(pc,bt.x,bt.y);ctrLabel(q2[0],q2[1]-bt.r-24,bd/(Pj.D.g+bt.r*.3));hitFx(bt)}else{var nt=near(s.tx,s.ty);judge(s.tx,s.ty,Math.hypot(s.tx-nt.x,s.ty-nt.y));blip(250)}return false}return true});
-  if(Pj.left<=0&&!Pj.S.length){Pj.on=0;pdraw(now);var rk=G.rkT(Pj.h,G.RTH.proj);$('#pgo').firstChild.textContent='Rejouer';window._coach=cgCoach('proj',{off:Pj.off,h:Pj.h,E:Pj.E,k:Pj.k,d:Pj.d});fin(pres,rk,Math.round(G.BASE[rk]*G.MUL[Pj.d]),Pj.h+' pigeons touchés sur 12 tirs ('+(Pj.k?'grenade':'fléchette')+').'+G.nxt(rk,Pj.h,G.RTH.proj,' touchés'));window.cgStat&&cgStat('proj',1);return}
+  if(Pj.left<=0&&!Pj.S.length){Pj.on=0;pdraw(now);var rk=G.rkT(Pj.h,G.RTH.proj);$('#pgo').firstChild.textContent='Rejouer';window._coach=cgCoach('proj',{off:Pj.off,h:Pj.h,E:Pj.E,k:Pj.k,d:Pj.d});fin(pres,rk,Math.round(G.BASE[rk]*G.MUL[Pj.d]),Pj.h+' touchés sur 12 tirs ('+(Pj.k?'grenade':'fléchette')+').'+G.nxt(rk,Pj.h,G.RTH.proj,' touchés'));window.cgStat&&cgStat('proj',1);return}
   pdraw(now);requestAnimationFrame(ploop)}
  function mkT(D,n){return{f:1,sd:Math.random()*6,x:80+Math.random()*480,y:70+Math.random()*200,r:D.r,vx:(Math.random()<.5?-1:1)*D.v,vy:0,dir:Math.random()<.5?-1:1,turn:n+300+Math.random()*600}}
  function respawn(t){var D=Pj.D,n=performance.now(),k=Pj.T.indexOf(t),m=mkT(D,n);for(var i=0;i<8&&Math.hypot(m.x-t.x,m.y-t.y)<120;i++)m=mkT(D,n);Pj.T[k]=m}
@@ -6677,8 +6683,8 @@ window.cgNotify=function(title,lines,col){var c=document.getElementById('ntfs');
    if(s.avg&&s.avg<=[420,360,300][s.d||0])good.push('Dégaine de Cassidy : '+s.avg+' ms par cible.');else if(s.avg>[800,700,600][s.d||0])bad.push('Tu dégaines au ralenti ('+s.avg+' ms) : plus fluide, moins de pause.')}
   if(g==='multi'){if(s.m>(s.h||0)*.3)bad.push('Respire. Un bon trieur ne clique pas dans la panique : une forme, un coup d\'œil, un clic.');else good.push('Tri propre : ton mental reste calme malgré le bazar à l\'écran.');
    if(s.rt>1500)bad.push('Tu mets '+s.rt+' ms à trouver la bonne cible : l\'illumination se fait attendre.');else if(s.rt&&s.rt<1000)good.push('L\'illumination en '+s.rt+' ms : tu repères la bonne cible avant de la chercher.')}
-  if(g==='sm'){if(s.L>=14)good.push('Mémoire d\'éléphant ('+s.L+' étapes) : le poisson rouge demande ton secret.');else if(s.L<6)bad.push('Séquence maximale de '+(s.L||0)+' : un poisson rouge fait mieux, mais lui, il a déjà oublié.');
-   bad.push('Astuce de poisson rouge : récite la suite à voix basse (« tank, DPS, DPS… »), comme un refrain.')}
+  if(g==='sm'){if(s.L>=14)good.push('Mémoire d\'éléphant ('+s.L+' étapes) : Sombra demande ton secret.');else if(s.L<6)bad.push('Séquence maximale de '+(s.L||0)+' : même un bot de Sombra fait mieux.');
+   bad.push('Astuce de hackeuse : récite la suite à voix basse (« tank, DPS, DPS… »), comme un refrain.')}
   if(g==='rs'){if(s.ok===s.n)good.push('Tous les calls justes : le shotcaller peut enfin dormir.');else bad.push((s.n-s.ok)+' call'+(s.n-s.ok>1?'s':'')+' à côté : en vrai, ça se paie en wipe. Relis l\'explication.');
    if(s.avg>4)bad.push('Tu mets '+s.avg.toFixed(1)+' s : le temps que tu décides, la team a déjà wipe.');else if(s.avg&&s.avg<2)good.push('Call express en '+s.avg.toFixed(1)+' s : la team te suit sans discuter.')}
   if(g==='quiz'){if(s.pc>=90)good.push('Cerveau de tank : tu protèges la team avant même de parler.');else if(s.pc<60)bad.push('Le tank a pris la mauvaise décision : relis les explications, puis retente.');else good.push('Décisions correctes : encore un dilemme ou deux et tu tiens la ligne.');
@@ -6701,7 +6707,7 @@ window.cgNotify=function(title,lines,col){var c=document.getElementById('ntfs');
   dres:all({S:['Pioche parfaite : tu aurais gagné la draft les yeux fermés.','Quel flair ! Tu joues déjà comme un coach.'],A:['Bonne pioche, avec d\'autres cartes jouables. Bien lu.','Presque parfait : encore une carte, et c\'est la pioche de rêve.'],B:['Pioche valable, mais pas la plus sûre. Relis l\'explication.','Ça passe. Le style est bon, la lecture un peu rapide.'],C:['Mauvaise pioche : tout le monde en a une. Relis et retire.','La carte ne te veut pas du bien. Lis l\'explication, tente à nouveau.']}),
   mres:all({S:['Tri parfait. Même la déchetterie te demande conseil.','Rapide, propre, précis. Le tri, c\'est toi.'],A:['Presque parfait. Une forme de travers, et c\'est tout.','Beau tri. Encore un effort et c\'est impeccable.'],B:['Le mental flotte, une forme t\'a distrait. Respire.','Correct. Quelques erreurs de poubelle, mais ça passe.'],C:['Ton esprit est parti en vacances. Reviens, respire, relance.','Trop de formes dans la tête. Un souffle, et on repart.']}),
   zres:all({S:['Tri parfait. Même la déchetterie te demande conseil.','Rapide, propre, précis. Le tri, c\'est toi.'],A:['Presque parfait. Une forme de travers, et c\'est tout.','Beau tri. Encore un effort et c\'est impeccable.'],B:['Le mental flotte, une forme t\'a distrait. Respire.','Correct. Quelques erreurs de poubelle, mais ça passe.'],C:['Ton esprit est parti en vacances. Reviens, respire, relance.','Trop de formes dans la tête. Un souffle, et on repart.']}),
-  smres:all({S:['Mémoire d\'éléphant ! Le poisson rouge est jaloux.','Tu as retenu tout ça ? Le poisson rouge fait un malaise.'],A:['Beau score, le poisson rouge est impressionné, et il oublie déjà pourquoi.','Presque parfait. Un petit tour de bocal et c\'est bon.'],B:['Pas mal pour un poisson... rouge, un peu pâle.','Ça va, tu t\'es souvenu. Plus ou moins.'],C:['Alors, c\'était quoi, déjà la séquence ? Voilà, bienvenue dans le bocal.','Mémoire de poisson rouge, version courte. On recommence.']})
+  smres:all({S:['Mémoire d\'éléphant ! Sombra est jalouse.','Tu as retenu tout ça ? Sombra perd le contrôle.'],A:['Beau score, Sombra est impressionnée, et te surveille déjà.','Presque parfait. Encore un piratage et c\'est bon.'],B:['Pas mal pour un hack... encore un peu pâle.','Ça va, tu t\'es souvenu. Plus ou moins.'],C:['Alors, c\'était quoi, déjà la séquence ? Sombra a repris le contrôle.','Piratage raté, version courte. On recommence.']})
  };
  window.cgHist=function(el,rank,txt,xp){var th=QT[el&&el.id];if(th)window.cgCoachQ=th;var r=oH.apply(this,arguments);if(th)setTimeout(function(){window.cgCoachQ=oq},400);return r};
 })();
