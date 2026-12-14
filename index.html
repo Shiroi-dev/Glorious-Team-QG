@@ -77,7 +77,7 @@ input[type=range]{width:90px;accent-color:var(--or)}
 .q small{color:var(--mut)}
 .note{font-size:14px;color:var(--mut);background:rgba(55,184,255,.08);border:1px dashed rgba(55,184,255,.7);padding:10px 12px;border-radius:3px}
 </style>
-<section class="hero">
+<section class="hero" id="hero">
  <button class="prebtn" id="b-pre" type="button"><span class="pi">▶</span><span><b class="cond">Avant de jouer</b><small>Échauffement des poignets, puis quoi faire avant de lancer</small></span></button>
  <div class="kick"><i></i>Le QG de la progression</div>
  <h1><span>La Glorious Team</span><span>n'attend plus que <em>vous</em></span><small class="sig">— Le manager</small></h1>
@@ -1636,6 +1636,28 @@ html.calm .hc:hover,html.rm .hc:hover{transform:none}
 .snav a[href="#training"] i{background:rgba(26,13,0,.35)!important;color:#fff0d0!important}
 .snav a[href="#training"].on{background:linear-gradient(180deg,#ffb02e,#f08a00)!important;color:#1a1000!important;text-shadow:none}
 .snav a[href="#training"].on i{background:#1a1000!important;color:#ffd27a!important}
+
+/* onglets */
+.tabhid{height:0!important;min-height:0!important;overflow:hidden!important;padding:0!important;margin:0!important;border:0!important;visibility:hidden!important;pointer-events:none!important;opacity:0}
+.tabon{animation:tabin .42s cubic-bezier(.2,.8,.3,1) backwards}
+@keyframes tabin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+html.rm .tabon,html.calm .tabon{animation:none}
+/* bande des sous-catégories : violette, avec apparition */
+.subnav{background:linear-gradient(180deg,rgba(104,64,230,.5),rgba(52,28,130,.55))!important;border-top:2px solid #9a7bff!important;border-bottom:2px solid #6a45e8;box-shadow:0 0 18px rgba(130,90,255,.45),inset 0 1px 0 rgba(255,255,255,.18);padding:8px 10px 9px!important;transform-origin:top}
+.subnav a{border-color:rgba(190,170,255,.5)!important;background:rgba(30,16,80,.75)!important;color:#efe9ff!important}
+.subnav a:hover,.subnav a:focus-visible{border-color:#fff!important;background:rgba(120,90,255,.55)!important}
+.subnav a.on{background:linear-gradient(180deg,#ffe08a,#ffb02e)!important;border-color:#fff3c8!important;color:#1a1000!important;box-shadow:0 0 14px rgba(255,200,80,.65)!important}
+.subnav.pop{animation:subin .5s cubic-bezier(.2,.9,.3,1.15)}
+.subnav.pop a{animation:pillin .45s cubic-bezier(.2,.9,.3,1.3) backwards}
+.subnav.pop a:nth-child(2){animation-delay:.07s}.subnav.pop a:nth-child(3){animation-delay:.14s}.subnav.pop a:nth-child(4){animation-delay:.21s}
+@keyframes subin{from{opacity:0;transform:translateY(-12px) scaleY(.55)}to{opacity:1;transform:none}}
+@keyframes pillin{from{opacity:0;transform:translateY(-8px) scale(.85)}to{opacity:1;transform:none}}
+html.rm .subnav.pop,html.rm .subnav.pop a,html.calm .subnav.pop,html.calm .subnav.pop a{animation:none}
+/* call du jour : bande verte avec bord */
+.news{background:linear-gradient(90deg,rgba(20,150,110,.42),rgba(6,40,36,.7))!important;border-top:2px solid #3ee0a8!important;border-bottom:2px solid #1fae83;box-shadow:0 0 16px rgba(50,220,160,.35),inset 0 1px 0 rgba(255,255,255,.14);height:36px!important}
+.news .nl{background:linear-gradient(180deg,#46e8b0,#17b085)!important;color:#03231a!important;box-shadow:2px 0 10px rgba(50,220,160,.5)}
+.news .nm b{color:#eafff6!important}.news .nm em{color:#b8ffe3!important}
+.news:hover{background:linear-gradient(90deg,rgba(40,190,140,.55),rgba(8,50,44,.75))!important}
 </style>
 <div id="flash"></div><div id="lvlup" aria-live="polite"></div><div id="rev"><div class="rays"></div><div class="halo"></div><div class="rcard"><em></em><div class="stars"></div><b></b><small></small><i></i><button class="btn" type="button"><span>Continuer</span></button></div></div>
 <section class="blk" id="training">
@@ -5776,18 +5798,31 @@ window.cgCoach=function(g,s){var bad=[],good=[];
 (function(){var o=window.cgHist;window.cgHist=function(el,rank,txt,xp){var c=window._coach;window._coach=null;o(el,rank,txt,xp);setTimeout(function(){var h=el.parentNode.querySelector('.coach');if(!c){if(h)h.remove();return}if(!h){h=document.createElement('div');h.className='coach';var hs=el.parentNode.querySelector('.hist');(hs||el).after(h)}var qs=(window.cgCoachQ||{})[rank]||window.cgCoachQ.B;var hi={SS:1,SSS:1,US:1,GOAT:1}[rank];var ch=c.replace('<!--Q-->','« '+qs[Math.floor(Math.random()*qs.length)]+' »');if(hi){ch=ch.replace('À travailler','Pour aller encore plus loin').replace('Rien de grave à corriger : monte la difficulté.','Rien à corriger : passe à la difficulté du dessus.')}h.innerHTML=ch},60)}})();
 /* boutons de lancement + navigation */
 ['tgo','fgo','mgo','zgo','pgo','mlgo','dlgo','rsgo','smgo','kgo','vgo','qgo','dgo2','dgo'].forEach(function(id){var b=document.getElementById(id);if(b)b.classList.add('go')});
-(function(){var L=$$('.snav a[data-g]'),sb=document.getElementById('subnav'),lock=0;
- var GR={guide:[['lecteur','Guide'],['missions','Missions']],heros:[['heros','Héros et comps']],scrims:[['duels','Scrims'],['warm','Échauffement'],['videos','Vidéos'],['dico','Mots-clés']],training:[['training','Entraînement']],music:[['about','Musique']]};
- var SG={};Object.keys(GR).forEach(function(g){GR[g].forEach(function(s){SG[s[0]]=g})});
- var ids=[];['guide','heros','scrims','training','music'].forEach(function(g){GR[g].forEach(function(s){ids.push(s[0])})});
- var shown='';
- function drawSub(g){if(shown===g)return;shown=g;var l=GR[g]||[];if(l.length<2){sb.hidden=true;sb.innerHTML=''}else{sb.hidden=false;sb.innerHTML=l.map(function(s){return '<a href="#'+s[0]+'" data-sub="'+s[0]+'">'+s[1]+'</a>'}).join('')}}
- function mark(id){var g=SG[id];if(!g)return;drawSub(g);L.forEach(function(a){a.classList.toggle('on',a.dataset.g===g)});[].forEach.call(sb.querySelectorAll('a'),function(a){a.classList.toggle('on',a.dataset.sub===id)});var a=L.filter(function(x){return x.dataset.g===g})[0];if(a&&a.offsetParent){var n=a.parentNode;n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.clientWidth/2}}
- function none(){shown='';sb.hidden=true;sb.innerHTML='';L.forEach(function(a){a.classList.remove('on')})}
- L.forEach(function(a){a.addEventListener('click',function(){lock=Date.now()+1100;mark(a.dataset.s)})});
- sb.addEventListener('click',function(e){var a=e.target.closest('a[data-sub]');if(a){lock=Date.now()+1100;mark(a.dataset.sub)}});
- function spy(){if(Date.now()<lock)return;var y=document.querySelector('.hud').offsetHeight+60,cur=null;ids.forEach(function(id){var e=document.getElementById(id);if(e&&e.getBoundingClientRect().top<=y)cur=id});if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-6)cur='about';if(cur)mark(cur);else none()}
- window.addEventListener('scroll',spy,{passive:true});spy()})();
+(function(){var L=$$('.snav a[data-g]'),sb=document.getElementById('subnav');
+ var GR={guide:[['lecteur','Guide'],['missions','Missions']],heros:[['heros','Héros et comps']],scrims:[['duels','Scrims'],['warm','Échauffement'],['videos','Vidéos'],['dico','Mots-clés']],training:[['training','Entraînement']],music:[['about','Musique'],['pl','Ta playlist']]};
+ var SG={},ALL=[];Object.keys(GR).forEach(function(g){GR[g].forEach(function(s){SG[s[0]]=g;ALL.push(s[0])})});
+ var last={},cur='',shown='';
+ function ST(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
+ function secOf(el){var s=el&&el.closest&&el.closest('section.blk[id],section.hero');if(!s)return '';return s.id==='hero'?'lecteur':s.id}
+ function drawSub(g){if(shown===g)return;shown=g;var l=GR[g]||[];if(l.length<2){sb.hidden=true;sb.innerHTML='';sb.classList.remove('pop')}else{sb.hidden=false;sb.innerHTML=l.map(function(s){return '<a href="#'+s[0]+'" data-sub="'+s[0]+'">'+s[1]+'</a>'}).join('');sb.classList.remove('pop');void sb.offsetWidth;sb.classList.add('pop')}}
+ function go(id,quiet){if(!SG[id])return false;var g=SG[id];
+  if(cur==='training'&&id!=='training'&&window.cgStopGames)try{cgStopGames([])}catch(e){}
+  var same=cur===id;cur=id;last[g]=id;ST('cg-tab',id);
+  ALL.forEach(function(s){var e=document.getElementById(s);if(!e)return;var on=s===id;e.classList.toggle('tabhid',!on);if(on&&!same){e.classList.remove('tabon');void e.offsetWidth;e.classList.add('tabon')}if(!on)e.classList.remove('tabon')});
+    drawSub(g);L.forEach(function(a){a.classList.toggle('on',a.dataset.g===g)});[].forEach.call(sb.querySelectorAll('a'),function(a){a.classList.toggle('on',a.dataset.sub===id)});
+  var a=L.filter(function(x){return x.dataset.g===g})[0];if(a&&a.offsetParent){var n=a.parentNode;n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.clientWidth/2}
+  if(!quiet&&!same){var se=document.getElementById(id),hh=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hudh'))||130;if(se)window.scrollTo({top:Math.max(0,se.getBoundingClientRect().top+window.scrollY-hh-12),behavior:'instant'})}
+  window.dispatchEvent(new CustomEvent('cg-tab',{detail:id}));return true}
+ window.cgGo=go;
+ function reveal(el){var s=secOf(el);if(s&&s!==cur)go(s,true)}
+ var _si=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(a){reveal(this);return _si.call(this,a)};
+ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var h=a.getAttribute('href');if(h.length<2)return;
+  if(a.dataset.g){e.preventDefault();go(a.dataset.s);return}
+  var t=document.getElementById(h.slice(1));if(!t)return;var s=secOf(t);if(!s)return;e.preventDefault();if(t.id==='hero'){go(s,true);window.scrollTo({top:0,behavior:'instant'})}else if(t.id===s){go(s)}else{go(s,true);t.scrollIntoView({behavior:'smooth',block:'start'})}},true);
+ window.addEventListener('hashchange',function(){var t=document.getElementById(location.hash.slice(1));if(t){var s=secOf(t);if(s){go(s,true);t.scrollIntoView({block:'start'})}}});
+ var h0=location.hash&&document.getElementById(location.hash.slice(1)),s0=h0&&secOf(h0),sv=ST('cg-tab');
+ go(s0||(SG[sv]?sv:'lecteur'),true);
+ if(s0&&h0&&h0.id!==s0)setTimeout(function(){h0.scrollIntoView({block:'start'})},200)})();
 
 /* aides, réglages, raccourcis, tutoriel */
 (function(){
@@ -5817,7 +5852,7 @@ window.cgCoach=function(g,s){var bad=[],good=[];
   else if(k==='l'){var best=null,bd=1e9;$$('#training .btn.go').forEach(function(b){var r=b.getBoundingClientRect(),c=Math.abs((r.top+r.bottom)/2-innerHeight/2);if(r.bottom>0&&r.top<innerHeight&&c<bd&&!b.disabled&&!b.hidden){bd=c;best=b}});if(best){best.click();e.preventDefault()}}});
  /* tutoriel */
  var TS=[['#lvlb','Ton niveau et ton XP','Ici : ton niveau, ton titre et ta barre d\'XP. Chaque jeu terminé, chaque mission cochée et chaque case du calendrier la fait avancer.',0],
- ['.snav','Le sommaire','Cette barre te téléporte vers chaque section : guide et missions, héros, scrims (avec échauffement, vidéos et mots-clés), entraînement, musique. Les sous-sections apparaissent juste dessous, et la section où tu es s\'allume en orange.',0],
+ ['.snav','Le sommaire','Chaque bouton ouvre sa propre fenêtre : guide et missions, héros, scrims (avec échauffement, vidéos et mots-clés), entraînement, musique. Les sous-onglets apparaissent juste dessous dans une bande violette.',0],
  ['#b-gift','Le calendrier de Noël','Une case par jour jusqu\'au 24 décembre, avec de l\'XP, des pièces et des coffres.',0],
  ['#b-box','Coffres et inventaire','Chaque point d\'XP gagné donne une pièce : dépense-les en coffres, et retrouve objets, badges et titres dans l\'inventaire.',0],
  ['#lecteur','Le guide','Le guide complet de 80 pages est lisible ici, avec son sommaire et ses chapitres : contres, draft, scrims, mental, matchs pros.',1],
@@ -6479,7 +6514,7 @@ window.cgNotify=function(title,lines,col){var c=document.getElementById('ntfs');
  /* reprise : on te ramène à la section où tu étais */
  var secs=[].slice.call(document.querySelectorAll('section.blk[id]'));
  var st;window.addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(function(){var y=window.scrollY+160,cur='';secs.forEach(function(s){if(s.offsetTop<=y)cur=s.id});ls('cg-pos',window.scrollY<300?'':cur)},400)},{passive:true});
- if(!location.hash&&window.scrollY<50){var p=ls('cg-pos'),tut=ls('cg-tut')==='1';var tg=p&&document.getElementById(p);if(tut&&tg)setTimeout(function(){if(window.scrollY<50){tg.scrollIntoView({behavior:'auto',block:'start'});var hh=parseInt(getComputedStyle(HT).getPropertyValue('--hudh'))||130;window.scrollBy(0,-hh-8);if(typeof toast==='function')toast('On reprend où tu étais.')}},900)}
+ if(!location.hash&&window.scrollY<50){var p=ls('cg-pos'),tut=ls('cg-tut')==='1';var tg=null;if(tut&&tg)setTimeout(function(){if(window.scrollY<50){tg.scrollIntoView({behavior:'auto',block:'start'});var hh=parseInt(getComputedStyle(HT).getPropertyValue('--hudh'))||130;window.scrollBy(0,-hh-8);if(typeof toast==='function')toast('On reprend où tu étais.')}},900)}
 })();
 
 /* difficulté adaptative : deux S d'affilée = un cran de plus */
