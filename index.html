@@ -1696,6 +1696,17 @@ html.rm #g-sm .pad.want{animation:none}
 #g-sm .smarea{background-color:#0a0418!important;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='35' height='60'><path d='M0 10L17.3 0L34.6 10M0 10V30M34.6 10V30M0 30L17.3 40L34.6 30M17.3 40V60' fill='none' stroke='%23a56bff' stroke-opacity='.22' stroke-width='1'/></svg>")!important;background-size:35px 60px!important}
 #g-sm .smarea::before{background:radial-gradient(ellipse at center,transparent 40%,rgba(8,2,22,.7) 100%)}
 #g-sm .smp{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important}
+
+/* Mort en un éclair : feeling */
+#rbox.fxa{animation:rfa .5s ease-out}
+#rbox.fxa .rt{animation:rtpop .38s cubic-bezier(.2,1.6,.4,1)}
+#rbox.fxb{animation:rfb .45s ease-out}
+#rbox.fxc{animation:rfc .5s ease-out}
+@keyframes rfa{0%{filter:brightness(3.2) saturate(1.4);transform:scale(1.015)}35%{filter:brightness(1.6)}100%{filter:none;transform:none}}
+@keyframes rtpop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.25);opacity:1}100%{transform:scale(1)}}
+@keyframes rfb{0%,100%{transform:translateX(0)}15%{transform:translateX(-9px)}30%{transform:translateX(8px)}45%{transform:translateX(-6px)}60%{transform:translateX(4px)}}
+@keyframes rfc{0%{box-shadow:inset 0 0 0 0 rgba(255,210,100,0)}30%{box-shadow:inset 0 0 90px rgba(255,210,100,.8)}100%{box-shadow:inset 0 0 0 0 rgba(255,210,100,0)}}
+html.rm #rbox.fxa,html.rm #rbox.fxb,html.rm #rbox.fxc,html.rm #rbox.fxa .rt,html.calm #rbox.fxa,html.calm #rbox.fxb,html.calm #rbox.fxc,html.calm #rbox.fxa .rt{animation:none}
 </style>
 <div id="flash"></div><div id="lvlup" aria-live="polite"></div><div id="rev"><div class="rays"></div><div class="halo"></div><div class="rcard"><em></em><div class="stars"></div><b></b><small></small><i></i><button class="btn" type="button"><span>Continuer</span></button></div></div>
 <section class="blk" id="training">
@@ -5182,16 +5193,19 @@ function bullGum(c,x,y,r,on,now,p){p=p||0;var w=1+Math.sin(now/(130-p*60))*(.03+
  gset('idle',0,0);rtx('Clique pour lancer Mort en un éclair');
  var RW=['Mort en un éclair... ne tire pas encore.','Il marque ses cibles...','Les cibles se verrouillent une à une.','Attends le signal pour tirer...'],RJ=[[150,'Tu as tiré avant que Cassidy lève le bras.'],[190,'Mort en un éclair : réflexes de pro, flingue en main.'],[240,'Un tir propre : tu es dans le coup.'],[300,'Honnête, mais la cible a eu le temps de cligner.'],[400,'Les cibles avaient déjà dégainé quand tu as réagi.'],[99999,'C\'était midi depuis longtemps.']],RE=['Tu as tiré avant le signal.','La cible n\'était même pas verrouillée !','Tout le saloon te regarde. Toi, tu rates.','Patience, cow-boy : attends le signal.'];
  function pst(){clearInterval(pv);pv=0}
+ function rfl(c){rb.classList.remove('fxa','fxb','fxc');void rb.offsetWidth;rb.classList.add(c);setTimeout(function(){rb.classList.remove(c)},520)}
+ function rcue(){try{tone(1046,.07,'square',.2);setTimeout(function(){tone(1568,.11,'square',.2)},55);setTimeout(function(){tone(2093,.2,'triangle',.18)},110);tone(90,.18,'sine',.3)}catch(e){}try{navigator.vibrate&&navigator.vibrate(35)}catch(e){}rfl('fxa')}
+ function rsting(rk){try{var n={S:[784,988,1175,1568],A:[659,880,1047],B:[523,659],C:[392]}[rk];n.forEach(function(f,i){setTimeout(function(){tone(f,.16,'triangle',.2)},120+i*85)})}catch(e){}if(rk==='S'||rk==='A')rfl('fxc')}
  function rnext(){var w=1000+Math.random()*2200;st='wait';rb.className='arena reac';gset('shake',0,0);rtx('');pst();pv=setInterval(function(){window.cgSfx.tick(1+Math.floor(Math.random()*3))},420);
-  tm=setTimeout(function(){pst();st='go';rb.className='arena reac go';gset('ready',0,0);rtx('TIRE !');t0=performance.now();requestAnimationFrame(function(ts){if(st==='go'&&ts>t0)t0=ts})},w)}
+  tm=setTimeout(function(){pst();st='go';rb.className='arena reac go';gset('ready',0,0);rtx('TIRE !');t0=performance.now();rcue();requestAnimationFrame(function(ts){if(st==='go'&&ts>t0)t0=ts})},w)}
  function rclick(e){
   if(st==='idle'){rr.textContent='';rnext();return}
-  if(st==='wait'){clearTimeout(tm);pst();rb.className='arena reac bad';gset('spill',0,0);rtx('<span>Trop tôt !<small>'+RE[Math.floor(Math.random()*RE.length)]+' </small><em class="again">▶ Clique pour rejouer</em></span>');st='early';window.cgSfx.crack();return}
+  if(st==='wait'){clearTimeout(tm);pst();rb.className='arena reac bad';gset('spill',0,0);rtx('<span>Trop tôt !<small>'+RE[Math.floor(Math.random()*RE.length)]+' </small><em class="again">▶ Clique pour rejouer</em></span>');st='early';window.cgSfx.crack();try{tone(130,.28,'sawtooth',.22);setTimeout(function(){tone(98,.3,'sawtooth',.2)},120);navigator.vibrate&&navigator.vibrate([40,40,60])}catch(e){}rfl('fxb');return}
   if(st==='early'){rr.textContent='';rnext();return}
   if(st==='go'){var d=Math.round(performance.now()-t0);window._rbest=Math.min(window._rbest||9999,d);
    if(e&&e.clientX!==undefined)burst(e.clientX,e.clientY,d<RTH.reac[1]?26:10,COL,4);window.cgSfx.shot();
    var rk=d<RTH.reac[0]?'S':d<RTH.reac[1]?'A':d<RTH.reac[2]?'B':'C',nb=d===window._rbest&&window._rn>0;window._rn=(window._rn||0)+1;
-   rb.className='arena reac';gset('open',0,0);var rj=RJ.filter(function(x){return d<x[0]})[0][1];rtx('<span>'+d+' ms<small>'+rj+' </small><em class="again">▶ Clique pour rejouer</em></span>');st='idle';
+   rb.className='arena reac';rsting(rk);gset('open',0,0);var rj=RJ.filter(function(x){return d<x[0]})[0][1];rtx('<span>'+d+' ms<small>'+rj+' </small><em class="again">▶ Clique pour rejouer</em></span>');st='idle';
    window._coach=cgCoach('reac',{m:d,b:window._rbest,w:d});
    finish(rr,rk,BASE[rk],d+' ms'+(nb?' : nouveau meilleur de la session !':' (meilleur de la session : '+window._rbest+' ms).')+(rk==='S'?' Rang S : niveau pro.':' Rang '+(rk==='A'?'S sous '+RTH.reac[0]:rk==='B'?'A sous '+RTH.reac[1]:'B sous '+RTH.reac[2])+' ms.'));
    return}
